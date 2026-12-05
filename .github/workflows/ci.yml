@@ -35,3 +35,53 @@ jobs:
           node-version: '24'
       - run: npm install
       - run: npm run build
+      - name: Validate local Compose configuration
+        run: docker compose config --quiet
+      - name: Start Next.js and check Payload login
+        timeout-minutes: 3
+        env:
+          BOOTSTRAP_ADMIN_EMAIL: admin@example.test
+          BOOTSTRAP_ADMIN_PASSWORD: local-ci-admin-password-only
+        run: |
+          NODE_ENV=development npm run payload -- run ./src/scripts/bootstrap-admin.ts
+          npm run start -- --hostname 127.0.0.1 > /tmp/gametoollab-next.log 2>&1 &
+          trap 'cat /tmp/gametoollab-next.log' EXIT
+          curl --retry 20 --retry-connrefused --retry-delay 1 --max-time 10 --fail --silent --show-error http://127.0.0.1:3000/ > /dev/null
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+
+          const origin = 'http://127.0.0.1:3000'
+
+          async function request(path, { body, cookie } = {}) {
+            return fetch(origin + path, {
+              method: body ? 'POST' : 'GET',
+              headers: {
+                ...(body && { 'Content-Type': 'application/json' }),
+                ...(cookie && { Cookie: cookie }),
+              },
+              body: body && JSON.stringify(body),
+            })
+          }
+
+          async function login(email, password, role) {
+            const response = await request('/api/users/login', { body: { email, password } })
+            assert.equal(response.status, 200, `Login for ${role}`)
+            assert.equal((await response.json()).user.role, role)
+            const cookies = response.headers.getSetCookie()
+            assert.ok(cookies.length, `Session cookie for ${role}`)
+            const cookie = cookies.map(value => value.split(';', 1)[0]).join('; ')
+            const session = await request('/api/users/me', { cookie })
+            assert.equal(session.status, 200, `Session for ${role}`)
+            assert.equal((await session.json()).user.role, role)
+            return cookie
+          }
+
+          assert.equal((await request('/admin/login')).status, 200)
+          const adminCookie = await login(
+            process.env.BOOTSTRAP_ADMIN_EMAIL, process.env.BOOTSTRAP_ADMIN_PASSWORD, 'admin',
+          )
+          const writer = { email: 'writer@example.test', password: 'local-ci-writer-password-only', role: 'writer' }
+          const created = await request('/api/users', { body: writer, cookie: adminCookie })
+          assert.equal(created.status, 201, 'Account creation by admin')
+          await login(writer.email, writer.password, 'writer')
+          JS
