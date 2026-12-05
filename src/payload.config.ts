@@ -1,6 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { buildConfig } from 'payload'
-import { fileURLToPath } from 'node:url'
+import { resolve } from 'node:path'
 import { Users } from './collections/Users'
 import { Tools } from './collections/Tools'
 
@@ -16,7 +16,7 @@ export default buildConfig({
   db: postgresAdapter({ pool: { connectionString } }),
   admin: {
     user: Users.slug,
-    importMap: { baseDir: fileURLToPath(new URL('.', import.meta.url)) },
+    importMap: { baseDir: resolve('src') },
   },
   collections: [Users, Tools],
   localization: {
@@ -25,5 +25,5 @@ export default buildConfig({
     fallback: false,
   },
   graphQL: { disable: true },
-  typescript: { outputFile: fileURLToPath(new URL('../payload-types.ts', import.meta.url)) },
+  typescript: { outputFile: resolve('payload-types.ts') },
 })
