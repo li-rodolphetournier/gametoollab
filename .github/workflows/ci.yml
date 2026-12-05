@@ -90,6 +90,9 @@ jobs:
             ['generateur-pseudo-gaming', 'Générer des pseudos'],
             ['calculateur-temps-telechargement', '1 h 46 min 40 s'],
             ['createur-tier-list', 'Exporter le classement en PNG'],
+            ['generateur-nom-personnage', 'Générer des noms de personnages'],
+            ['test-manette', 'Démarrer le test'],
+            ['generateur-nom-clan', 'Générer des noms de clans'],
           ]
 
           for (const [slug, content] of tools) {
@@ -102,7 +105,7 @@ jobs:
           const catalog = await request('/api/tools?limit=10', { cookie: adminCookie })
           assert.equal(catalog.status, 200)
           const { docs } = await catalog.json()
-          assert.equal(docs.length, 3)
+          assert.equal(docs.length, tools.length)
           const first = docs.find((doc) => doc.slug === tools[0][0])
           const unpublished = await request('/api/tools/' + first.id + '?locale=fr', {
             method: 'PATCH', body: { title: first.title, slug: first.slug, status: 'draft' }, cookie: adminCookie,

@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import { DownloadCalculator } from '../../../../tools/DownloadCalculator'
-import { NameGenerator } from '../../../../tools/NameGenerator'
+import { GamepadTester } from '../../../../tools/GamepadTester'
+import { CharacterNameGenerator, ClanNameGenerator, NameGenerator } from '../../../../tools/NameGenerator'
 import { TierList } from '../../../../tools/TierList'
 import { findTool } from '../../../../tools/catalog'
 import { publishedTools } from '../../../../tools/public-catalog'
@@ -14,6 +15,9 @@ const components = {
   'generateur-pseudo-gaming': NameGenerator,
   'calculateur-temps-telechargement': DownloadCalculator,
   'createur-tier-list': TierList,
+  'generateur-nom-personnage': CharacterNameGenerator,
+  'test-manette': GamepadTester,
+  'generateur-nom-clan': ClanNameGenerator,
 }
 
 type Props = { params: Promise<{ slug: string }> }
