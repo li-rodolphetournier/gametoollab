@@ -1,3 +1,29 @@
 # GameToolLab
 
-Catalogue bilingue d’outils pour joueurs, construit avec Next.js et Payload CMS.
+Squelette Next.js et Payload CMS pour le catalogue d’outils sur gametoollab.com.
+
+## Développement
+
+- Node.js 24 LTS (24.22.3 ou ultérieure dans la branche 24) et PostgreSQL.
+- Copier `.env.example` en `.env`. Créer la base et remplacer les valeurs locales si nécessaire. Pour générer un secret, utiliser `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
+- Exécuter `npm install`, puis `npm run dev`.
+- Accueil sur `http://localhost:3000`. L’administration est sur `/admin`.
+
+## État du socle
+
+Les collections utilisateurs et outils définissent les rôles admin et rédacteur.
+Les rédacteurs modifient leurs propres brouillons et les admins publient. Les fiches
+publiées sont accessibles par l’API sans authentification. La création anonyme
+de comptes est bloquée, y compris au premier démarrage. Le provisionnement
+du premier admin via une commande serveur dédiée reste à ajouter.
+
+Avant la production, compléter le provisionnement des comptes, la MFA, le journal
+d’audit, le stockage des médias et les migrations PostgreSQL. Vérifier les droits
+avec deux comptes rédacteurs et un admin. L’accueil est un premier écran du projet.
+
+## Déploiement cible
+
+Sur Hostinger, importer ce dépôt via le déploiement d’application Node.js avec
+la branche `main`, la version compatible de Node.js et le mode serveur Next.js.
+Configurer `DATABASE_URI` et `PAYLOAD_SECRET` dans les variables du projet.
+Le branchement à un domaine public intervient après validation sur une adresse de test.
