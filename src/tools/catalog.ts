@@ -47,6 +47,30 @@ export const toolCatalog = [
     englishTitle: 'Clan name generator',
     englishDescription: 'Find a clan name and a short tag for your team or guild.',
   },
+  {
+    slug: 'cout-par-heure-de-jeu',
+    category: 'Calculateurs',
+    title: 'Calculateur de coût par heure de jeu',
+    description: 'Estime ce que te coûte chaque heure de jeu en tenant compte des DLC et de la revente.',
+    englishTitle: 'Gaming cost per hour calculator',
+    englishDescription: 'Work out what each hour of gaming costs, including DLC and resale.',
+  },
+  {
+    slug: 'test-de-reflexes',
+    category: 'Performance',
+    title: 'Test de réflexes',
+    description: 'Réagis au signal vert sur cinq essais et compare ton meilleur temps à ta médiane.',
+    englishTitle: 'Reaction time test',
+    englishDescription: 'React to the green signal over five trials and compare your best time with your median.',
+  },
+  {
+    slug: 'choisir-son-prochain-jeu',
+    category: 'Découverte',
+    title: 'Sélecteur du prochain jeu',
+    description: 'Ajoute les jeux de ta liste et laisse le hasard décider lequel lancer.',
+    englishTitle: 'Next game picker',
+    englishDescription: 'Add games from your backlog and let chance decide what to play next.',
+  },
 ] as const
 
 export type ToolSlug = (typeof toolCatalog)[number]['slug']

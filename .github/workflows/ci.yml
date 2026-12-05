@@ -93,6 +93,9 @@ jobs:
             ['generateur-nom-personnage', 'Générer des noms de personnages'],
             ['test-manette', 'Démarrer le test'],
             ['generateur-nom-clan', 'Générer des noms de clans'],
+            ['cout-par-heure-de-jeu', 'Coût par heure de jeu'],
+            ['test-de-reflexes', 'Démarrer le test'],
+            ['choisir-son-prochain-jeu', 'Tirer un jeu'],
           ]
 
           for (const [slug, content] of tools) {

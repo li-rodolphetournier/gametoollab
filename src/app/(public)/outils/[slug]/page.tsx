@@ -3,6 +3,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import { DownloadCalculator } from '../../../../tools/DownloadCalculator'
+import { GameCostCalculator } from '../../../../tools/GameCostCalculator'
+import { GamePicker } from '../../../../tools/GamePicker'
+import { ReactionTest } from '../../../../tools/ReactionTest'
 import { GamepadTester } from '../../../../tools/GamepadTester'
 import { CharacterNameGenerator, ClanNameGenerator, NameGenerator } from '../../../../tools/NameGenerator'
 import { TierList } from '../../../../tools/TierList'
@@ -18,6 +21,9 @@ const components = {
   'generateur-nom-personnage': CharacterNameGenerator,
   'test-manette': GamepadTester,
   'generateur-nom-clan': ClanNameGenerator,
+  'cout-par-heure-de-jeu': GameCostCalculator,
+  'test-de-reflexes': ReactionTest,
+  'choisir-son-prochain-jeu': GamePicker,
 }
 
 type Props = { params: Promise<{ slug: string }> }
