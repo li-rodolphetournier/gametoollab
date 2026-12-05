@@ -44,6 +44,7 @@ jobs:
           BOOTSTRAP_ADMIN_PASSWORD: local-ci-admin-password-only
         run: |
           NODE_ENV=development npm run payload -- run ./src/scripts/bootstrap-admin.ts
+          NODE_ENV=development npm run payload -- run ./src/scripts/seed-tools.ts
           npm run start -- --hostname 127.0.0.1 > /tmp/gametoollab-next.log 2>&1 &
           trap 'cat /tmp/gametoollab-next.log' EXIT
           curl --retry 20 --retry-connrefused --retry-delay 1 --max-time 10 --fail --silent --show-error http://127.0.0.1:3000/ > /dev/null
@@ -52,9 +53,9 @@ jobs:
 
           const origin = 'http://127.0.0.1:3000'
 
-          async function request(path, { body, cookie } = {}) {
+          async function request(path, { body, cookie, method = body ? 'POST' : 'GET' } = {}) {
             return fetch(origin + path, {
-              method: body ? 'POST' : 'GET',
+              method,
               headers: {
                 ...(body && { 'Content-Type': 'application/json' }),
                 ...(cookie && { Cookie: cookie }),
@@ -84,4 +85,28 @@ jobs:
           const created = await request('/api/users', { body: writer, cookie: adminCookie })
           assert.equal(created.status, 201, 'Account creation by admin')
           await login(writer.email, writer.password, 'writer')
+          const home = await (await request('/')).text()
+          const tools = [
+            ['generateur-pseudo-gaming', 'Générer des pseudos'],
+            ['calculateur-temps-telechargement', '10 min 40 s'],
+            ['createur-tier-list', 'Exporter le classement en PNG'],
+          ]
+
+          for (const [slug, content] of tools) {
+            assert.ok(home.includes('/outils/' + slug), slug + ' is linked on the home page')
+            const page = await request('/outils/' + slug)
+            assert.equal(page.status, 200, slug)
+            assert.ok((await page.text()).includes(content), slug + ' renders its widget')
+          }
+
+          const catalog = await request('/api/tools?limit=10', { cookie: adminCookie })
+          assert.equal(catalog.status, 200)
+          const { docs } = await catalog.json()
+          assert.equal(docs.length, 3)
+          const first = docs.find((doc) => doc.slug === tools[0][0])
+          const unpublished = await request('/api/tools/' + first.id, {
+            method: 'PATCH', body: { status: 'draft' }, cookie: adminCookie,
+          })
+          assert.equal(unpublished.status, 200)
+          assert.equal((await request('/outils/' + first.slug)).status, 404)
           JS

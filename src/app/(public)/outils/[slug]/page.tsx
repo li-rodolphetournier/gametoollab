@@ -1,0 +1,45 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { cache } from 'react'
+import { DownloadCalculator } from '../../../../tools/DownloadCalculator'
+import { NameGenerator } from '../../../../tools/NameGenerator'
+import { TierList } from '../../../../tools/TierList'
+import { findTool } from '../../../../tools/catalog'
+import { publishedTools } from '../../../../tools/public-catalog'
+
+export const dynamic = 'force-dynamic'
+
+const components = {
+  'generateur-pseudo-gaming': NameGenerator,
+  'calculateur-temps-telechargement': DownloadCalculator,
+  'createur-tier-list': TierList,
+}
+
+type Props = { params: Promise<{ slug: string }> }
+
+const getTool = cache(async (slug: string) => {
+  if (!findTool(slug)) return undefined
+  return (await publishedTools()).find((tool) => tool.slug === slug)
+})
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const tool = await getTool((await params).slug)
+  return tool ? { title: tool.title, description: tool.description } : {}
+}
+
+export default async function ToolPage({ params }: Props) {
+  const tool = await getTool((await params).slug)
+  if (!tool) notFound()
+  const Tool = components[tool.slug]
+
+  return (
+    <main className="shell tool-page">
+      <Link className="back-link" href="/#outils">← Tous les outils</Link>
+      <span className="category">{tool.category}</span>
+      <h1>{tool.title}</h1>
+      <p className="tool-intro">{tool.description}</p>
+      <Tool />
+    </main>
+  )
+}
