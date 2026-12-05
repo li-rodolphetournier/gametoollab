@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: gametoollab
+      POSTGRES_PASSWORD: gametoollab
+      POSTGRES_DB: gametoollab
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "gametoollab", "-d", "gametoollab"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  app:
+    image: node:24
+    working_dir: /app
+    environment:
+      DATABASE_URI: postgresql://gametoollab:gametoollab@db:5432/gametoollab
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?Renseigner PAYLOAD_SECRET dans .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3100:3000"
+    volumes:
+      - .:/app
+      - node-modules:/app/node_modules
+      - next-cache:/app/.next
+    command: ["sh", "-ec", "npm install --no-package-lock && npm run dev -- --hostname 0.0.0.0"]
+
+volumes:
+  postgres-data:
+  node-modules:
+  next-cache:
