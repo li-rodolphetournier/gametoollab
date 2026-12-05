@@ -14,10 +14,14 @@ Squelette Next.js et Payload CMS pour le catalogue d’outils sur gametoollab.co
 Les collections utilisateurs et outils définissent les rôles admin et rédacteur.
 Les rédacteurs modifient leurs propres brouillons et les admins publient. Les fiches
 publiées sont accessibles par l’API sans authentification. La création anonyme
-de comptes est bloquée, y compris au premier démarrage. Le provisionnement
-du premier admin via une commande serveur dédiée reste à ajouter.
+de comptes est bloquée, y compris au premier démarrage. Pour créer le premier administrateur, définir temporairement
+`BOOTSTRAP_ADMIN_EMAIL` et `BOOTSTRAP_ADMIN_PASSWORD` dans ton environnement
+local, puis exécuter `npm run payload -- run ./src/scripts/bootstrap-admin.ts`.
+Utiliser un mot de passe unique de 16 caractères minimum et retirer les deux
+variables après l’exécution. La commande refuse de créer un second admin.
+Les autres comptes se créent depuis `/admin`.
 
-Avant la production, compléter le provisionnement des comptes, la MFA, le journal
+Avant la production, compléter les invitations et la MFA, le journal
 d’audit, le stockage des médias et les migrations PostgreSQL. Vérifier les droits
 avec deux comptes rédacteurs et un admin. L’accueil est un premier écran du projet.
 
