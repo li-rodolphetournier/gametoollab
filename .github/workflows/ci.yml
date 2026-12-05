@@ -88,7 +88,7 @@ jobs:
           const home = await (await request('/')).text()
           const tools = [
             ['generateur-pseudo-gaming', 'Générer des pseudos'],
-            ['calculateur-temps-telechargement', '10 min 40 s'],
+            ['calculateur-temps-telechargement', '1 h 46 min 40 s'],
             ['createur-tier-list', 'Exporter le classement en PNG'],
           ]
 
