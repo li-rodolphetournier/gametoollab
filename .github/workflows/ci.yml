@@ -104,9 +104,9 @@ jobs:
           const { docs } = await catalog.json()
           assert.equal(docs.length, 3)
           const first = docs.find((doc) => doc.slug === tools[0][0])
-          const unpublished = await request('/api/tools/' + first.id, {
-            method: 'PATCH', body: { status: 'draft' }, cookie: adminCookie,
+          const unpublished = await request('/api/tools/' + first.id + '?locale=fr', {
+            method: 'PATCH', body: { title: first.title, slug: first.slug, status: 'draft' }, cookie: adminCookie,
           })
-          assert.equal(unpublished.status, 200)
+          assert.equal(unpublished.status, 200, await unpublished.text())
           assert.equal((await request('/outils/' + first.slug)).status, 404)
           JS
