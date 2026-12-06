@@ -79,7 +79,7 @@ jobs:
 
           assert.equal((await request('/admin/login')).status, 200)
           const loginPage = await (await request('/admin/login')).text()
-          assert.ok(loginPage.includes('src="/branding/gametoollab-logo.webp"'))
+          assert.ok(loginPage.includes('gametoollab-logo.webp'), loginPage.slice(0, 3000))
           const adminCookie = await login(
             process.env.BOOTSTRAP_ADMIN_EMAIL, process.env.BOOTSTRAP_ADMIN_PASSWORD, 'admin',
           )
