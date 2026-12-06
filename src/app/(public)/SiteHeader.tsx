@@ -24,10 +24,10 @@ export function SiteHeader() {
             <span className="menu-lines" aria-hidden="true"><i /><i /><i /></span> {t("Menu")}
           </button>
           <div className="header-links">
-            <Link className="header-catalog" href={catalogHref(language)}>{t('Tous les outils')} <span aria-hidden="true">↗</span></Link>
+            <Link className="header-catalog" href={catalogHref(language)}>{t('Tous les outils')} <span aria-hidden="true">?</span></Link>
             <details className="language-switch">
               <summary className="language-toggle" aria-label={t('Langue')}>
-                {language.toUpperCase()} <span aria-hidden="true">⌄</span>
+                {language.toUpperCase()} <span aria-hidden="true">?</span>
               </summary>
               <ul>
                 {options.map(({ code, name, direction }) => (
@@ -44,13 +44,22 @@ export function SiteHeader() {
         </div>
       </div>
       <div className="header-medallion">
-        <Link className="medallion-brand" href={homeHref(language)} aria-label={t("GameToolLab — accueil")}>
-          <img className="medallion-logo" src="/branding/gametoollab-logo.webp" alt="" width={496} height={404} fetchPriority="high" />
+        <Link className="medallion-brand" href={homeHref(language)} aria-label={t("GameToolLab - accueil")}>
+          <img className="medallion-logo" src="/branding/gametoollab-logo.webp" alt="" width={700} height={571} fetchPriority="high" />
         </Link>
         <nav className="nav-arc" aria-label={t("Navigation principale")}>
-          {toolSections.slice(0, 4).map(({ id, title }) => (
-            <Link key={id} href={catalogHref(language, id)}>{t(title)}</Link>
-          ))}
+          <svg viewBox="0 0 328 192" preserveAspectRatio="none" aria-hidden="false">
+            <defs>
+              <path id="medallion-menu-curve" d="M 12,94 C 25,151 96,176 164,176 C 232,176 303,151 316,94" />
+            </defs>
+            {toolSections.slice(0, 4).map(({ id, title }, index) => (
+              <a key={id} href={catalogHref(language, id)} aria-label={t(title)}>
+                <text>
+                  <textPath href="#medallion-menu-curve" startOffset={`${12.5 + index * 25}%`} textAnchor="middle">{t(title)}</textPath>
+                </text>
+              </a>
+            ))}
+          </svg>
         </nav>
       </div>
       <dialog className="menu-drawer" id="site-menu" ref={drawer} aria-labelledby="menu-title"
@@ -62,7 +71,7 @@ export function SiteHeader() {
         <div className="menu-drawer-content">
           <div className="menu-drawer-heading">
             <h2 id="menu-title">GameToolLab</h2>
-            <button type="button" className="menu-toggle" onClick={() => drawer.current?.close()} aria-label={t("Fermer le menu")}>×</button>
+            <button type="button" className="menu-toggle" onClick={() => drawer.current?.close()} aria-label={t("Fermer le menu")}>�</button>
           </div>
           <nav aria-label={t("Toutes les rubriques")}>
             <ul>
@@ -72,7 +81,7 @@ export function SiteHeader() {
               ))}
             </ul>
           </nav>
-          <a className="menu-gamefr" href="https://www.game.fr/">{t("Visiter Game.fr")} <span aria-hidden="true">↗</span></a>
+          <a className="menu-gamefr" href="https://www.game.fr/">{t("Visiter Game.fr")} <span aria-hidden="true">?</span></a>
         </div>
       </dialog>
     </header>
