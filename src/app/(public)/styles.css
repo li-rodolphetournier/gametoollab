@@ -239,7 +239,7 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #000;
+  background: radial-gradient(ellipse closest-side at center, #000 70%, transparent 82%);
 }
 .medallion-logo {
   display: block;
