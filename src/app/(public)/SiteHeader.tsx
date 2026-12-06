@@ -32,26 +32,23 @@ export function SiteHeader() {
             aria-haspopup="dialog" aria-controls="site-menu" aria-expanded={open}
             onClick={() => { drawer.current?.showModal(); setOpen(true) }}
           >
-            <span className="menu-lines" aria-hidden="true"><i /><i /><i /></span> {t("Menu")}
+            <span className="menu-lines" aria-hidden="true"><i /><i /><i /></span>
           </button>
-          <div className="header-links">
-            <Link className="header-catalog" href={catalogHref(language)}>{t('Tous les outils')} <span aria-hidden="true">?</span></Link>
-            <details className="language-switch">
-              <summary className="language-toggle" aria-label={t('Langue')}>
-                {language.toUpperCase()} <span aria-hidden="true">?</span>
-              </summary>
-              <ul>
-                {options.map(({ code, name, direction }) => (
-                  <li key={code}>
-                    <Link href={alternateHref(pathname, language, code)} hrefLang={code} lang={code}
-                      dir={direction} aria-current={code === language ? 'true' : undefined}>
-                      {name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          </div>
+          <details className="language-switch">
+            <summary className="language-toggle" aria-label={t('Langue')}>
+              {language.toUpperCase()} <span aria-hidden="true">?</span>
+            </summary>
+            <ul>
+              {options.map(({ code, name, direction }) => (
+                <li key={code}>
+                  <Link href={alternateHref(pathname, language, code)} hrefLang={code} lang={code}
+                    dir={direction} aria-current={code === language ? 'true' : undefined}>
+                    {name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
         </div>
       </div>
       <div className="header-medallion">
