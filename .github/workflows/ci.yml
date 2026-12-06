@@ -117,7 +117,19 @@ jobs:
           assert.ok(home.includes('id="texte"'))
           const text = await import('./src/tools/text-content.ts')
           assert.equal(text.convertCase("à l’école\nligne 2", 'MAJUSCULES', 'fr'), "À L’ÉCOLE\nLIGNE 2")
-          assert.equal(text.loremIpsum(3).split('\n\n').length, 3)
+          assert.ok(text.loremIpsum(3).startsWith('Lorem ipsum dolor sit amet,'))
+          assert.equal(Object.keys(text.ipsumStyles).length, 9)
+          for (const style of Object.keys(text.ipsumStyles)) {
+            const frenchText = text.loremIpsum(10, style, 'fr')
+            const englishText = text.loremIpsum(10, style, 'en')
+            assert.equal(frenchText.split('\n\n').length, 10)
+            assert.equal(englishText.split('\n\n').length, 10)
+            if (style !== 'classic') {
+              assert.notEqual(frenchText, englishText)
+              assert.ok(!frenchText.startsWith('Lorem ipsum'))
+              assert.ok(!englishText.startsWith('Lorem ipsum'))
+            }
+          }
           for (const language of Object.keys(text.fantasyLanguages)) {
             assert.equal(text.fantasyText(5, language).split('\n\n').length, 5)
           }
@@ -144,7 +156,7 @@ jobs:
             ['generateur-bio-discord', 'Générer une bio Discord'],
             ['analyse-serp-backlinks', 'Mots-clés et SERP'],
             ['convertisseur-casse-texte', 'Transformation'],
-            ['generateur-lorem-ipsum', 'Générer le lorem ipsum'],
+            ['generateur-lorem-ipsum', 'RPG fantasy ipsum'],
             ['generateur-texte-elfique', 'Générer le texte'],
           ]
 
@@ -170,7 +182,7 @@ jobs:
             ['discord-bio-generator', 'Generate a Discord bio'],
             ['serp-backlink-analyzer', 'Keywords and SERP'],
             ['text-case-converter', 'Transformation'],
-            ['lorem-ipsum-generator', 'Generate lorem ipsum'],
+            ['lorem-ipsum-generator', 'Fantasy RPG ipsum'],
             ['fantasy-text-generator', 'Generate text'],
           ]
 

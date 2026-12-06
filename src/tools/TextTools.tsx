@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useLanguage } from './LanguageProvider'
-import { caseModes, convertCase, fantasyLanguages, fantasyText, loremIpsum, paragraphCounts, type CaseMode, type FantasyLanguage } from './text-content'
+import { caseModes, convertCase, fantasyLanguages, fantasyText, ipsumStyles, loremIpsum, paragraphCounts, type CaseMode, type FantasyLanguage, type IpsumStyle } from './text-content'
 
 function TextResult({ value }: { value: string }) {
   const { t } = useLanguage()
@@ -59,8 +59,9 @@ export function FantasyTextGenerator() {
 }
 
 function ParagraphGenerator({ fictional = false }: { fictional?: boolean }) {
-  const { t } = useLanguage()
+  const { language: locale, t } = useLanguage()
   const [count, setCount] = useState(3)
+  const [style, setStyle] = useState<IpsumStyle>('classic')
   const [language, setLanguage] = useState<FantasyLanguage>('Elfique imaginaire')
   const [result, setResult] = useState('')
 
@@ -68,13 +69,19 @@ function ParagraphGenerator({ fictional = false }: { fictional?: boolean }) {
     <section className="panel" aria-label={t(fictional ? 'Générateur de textes imaginaires' : 'Générateur de lorem ipsum')}>
       <form onSubmit={(event) => {
         event.preventDefault()
-        setResult(fictional ? fantasyText(count, language) : loremIpsum(count))
+        setResult(fictional ? fantasyText(count, language) : loremIpsum(count, style, locale))
       }}>
         <div className="fields">
-          {fictional && (
+          {fictional ? (
             <label>{t('Langue imaginaire')}
               <select value={language} onChange={(event) => setLanguage(event.target.value as FantasyLanguage)}>
                 {Object.keys(fantasyLanguages).map((item) => <option key={item} value={item}>{t(item)}</option>)}
+              </select>
+            </label>
+          ) : (
+            <label>{t('Style de texte')}
+              <select value={style} onChange={(event) => setStyle(event.target.value as IpsumStyle)}>
+                {Object.entries(ipsumStyles).map(([id, label]) => <option key={id} value={id}>{t(label)}</option>)}
               </select>
             </label>
           )}
