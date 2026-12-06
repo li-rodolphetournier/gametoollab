@@ -104,6 +104,19 @@ input, select {
 .tier-row ul, .pending ul { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: .4rem; }
 .tier-entry { display: grid; gap: .25rem; padding: .4rem; border-radius: .4rem; background: #282d40; min-width: 7rem; max-width: 12rem; }
 .tier-entry strong { overflow-wrap: anywhere; }
+.tier-entry-handle { display: grid; gap: .25rem; cursor: grab; touch-action: none; user-select: none; -webkit-touch-callout: none; }
+.tier-entry[data-dragging] { opacity: .45; }
+.tier-entry[data-dragging] .tier-entry-handle { cursor: grabbing; }
+.tier-row[data-drop-active], .pending[data-drop-active] { outline: 2px solid var(--accent); outline-offset: -2px; }
+.pending ul { min-height: 2.5rem; }
+.tier-drag-preview {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - .5rem));
+  border: 1px solid var(--accent);
+  box-shadow: 0 .4rem 1rem #0008;
+}
 .tier-entry img { display: block; object-fit: contain; }
 .tier-entry select, .tier-entry button { padding: .15rem .35rem; font-size: .85rem; }
 .pending { margin-bottom: 1rem; }

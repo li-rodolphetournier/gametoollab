@@ -5,6 +5,8 @@ import { useLanguage } from './LanguageProvider'
 import { useEffect, useState } from 'react'
 import { deleteTierList, readTierLists, saveTierList, type Entry, type Rank, type SavedList } from './tier-list-storage'
 
+import { useTierDrag } from './use-tier-drag'
+
 const tiers = [
   { id: 'S', color: '#f48187' },
   { id: 'A', color: '#ffac81' },
@@ -107,8 +109,14 @@ export function TierList() {
   const [adding, setAdding] = useState(false)
   const [exporting, setExporting] = useState(false)
 
+  const { board, drag, start, move, finish } = useTierDrag((entry, rank) => {
+    setEntryRank(entry.id, rank)
+    const destination = rank === 'pending' ? t('À classer') : t('Rang {id}', { id: rank })
+    setFeedback(t('{name} déplacé vers {rank}.', { name: entry.label, rank: destination }))
+  })
+
   const changed = title !== (current?.title ?? '') || entries !== (current?.entries ?? emptyEntries)
-  const canSwitch = !writing && !adding
+  const canSwitch = !writing && !adding && !drag
 
   useEffect(() => {
     let active = true
@@ -221,9 +229,18 @@ export function TierList() {
 
   function renderEntries(rank: Rank) {
     return entries.filter((entry) => entry.rank === rank).map((entry) => (
-      <li className="tier-entry" key={entry.id}>
-        {entry.image && <img src={entry.image} alt="" width={100} height={56} />}
-        <strong>{entry.label}</strong>
+      <li className="tier-entry" key={entry.id} data-dragging={drag?.entry.id === entry.id || undefined}>
+        <div
+          className="tier-entry-handle"
+          onPointerDown={(event) => { if (!writing) start(event, entry) }}
+          onPointerMove={move}
+          onPointerUp={(event) => finish(event, true)}
+          onPointerCancel={(event) => finish(event)}
+          onLostPointerCapture={(event) => finish(event)}
+        >
+          {entry.image && <img src={entry.image} alt="" width={100} height={56} draggable={false} />}
+          <strong>{entry.label}</strong>
+        </div>
         <select aria-label={t("Rang de {label}", { label: entry.label })} value={entry.rank} onChange={(event) =>
           setEntryRank(entry.id, event.target.value as Rank)
         }>
@@ -275,7 +292,7 @@ export function TierList() {
           </ul>
         )}
       </section>
-      <fieldset disabled={writing}>
+      <fieldset ref={board} disabled={writing}>
         <form className="tier-title" onSubmit={(event) => { event.preventDefault(); void save() }}>
           <label>{t('Titre de la tier list')}
             <input required maxLength={80} placeholder={t('Ex. Mes jeux Switch préférés')} value={title} onChange={(event) => setTitle(event.target.value)} />
@@ -296,16 +313,23 @@ export function TierList() {
           <button className="button primary" disabled={adding || writing || entries.length >= maxEntries}>{t("Ajouter")}</button>
         </form>
         {entries.length >= maxEntries && <p>{t('Le classement peut contenir jusqu’à {count} éléments.', { count: maxEntries })}</p>}
+        {entries.length > 0 && <p>{t('Glisse une image ou son nom vers un rang. Tu peux aussi utiliser le menu de rang sur chaque carte.')}</p>}
         <div className="tier-board">
           {tiers.map((tier) => (
-            <section className="tier-row" key={tier.id} aria-label={t("Rang {id}", { id: tier.id })}>
+            <section
+              className="tier-row"
+              key={tier.id}
+              aria-label={t("Rang {id}", { id: tier.id })}
+              data-tier-drop={tier.id}
+              data-drop-active={drag?.over === tier.id || undefined}
+            >
               <h2 style={{ backgroundColor: tier.color }}>{tier.id}</h2>
               <ul>{renderEntries(tier.id)}</ul>
             </section>
           ))}
         </div>
-        {entries.some((entry) => entry.rank === 'pending') && (
-          <section className="pending" aria-label={t("À classer")}>
+        {entries.length > 0 && (
+          <section className="pending" aria-label={t("À classer")} data-tier-drop="pending" data-drop-active={drag?.over === 'pending' || undefined}>
             <h2>{t("À classer")}</h2>
             <ul>{renderEntries('pending')}</ul>
           </section>
@@ -314,6 +338,12 @@ export function TierList() {
           {t("Exporter le classement en PNG")}
         </button>
       </fieldset>
+      {drag && (
+        <div className="tier-entry tier-drag-preview" aria-hidden="true" style={{ left: drag.x, top: drag.y }}>
+          {drag.entry.image && <img src={drag.entry.image} alt="" width={100} height={56} draggable={false} />}
+          <strong>{drag.entry.label}</strong>
+        </div>
+      )}
       <p role="status">{feedback}</p>
     </section>
   )

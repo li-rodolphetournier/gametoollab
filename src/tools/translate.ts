@@ -395,6 +395,8 @@ export const englishMessages: Record<string, string> = {
   "Image PNG prête.": "PNG image ready.",
   "Impossible d’exporter le classement.": "Could not export the ranking.",
   "À classer": "Unranked",
+  "Glisse une image ou son nom vers un rang. Tu peux aussi utiliser le menu de rang sur chaque carte.": "Drag an image or its name to a rank. You can also use the rank menu on each card.",
+  "{name} déplacé vers {rank}.": "{name} moved to {rank}.",
   "Créateur de tier lists": "Tier list maker",
   "Élément à classer": "Item to rank",
   "Ex. Mon jeu préféré": "e.g. My favourite game",
