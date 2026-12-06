@@ -96,6 +96,9 @@ jobs:
             ['cout-par-heure-de-jeu', 'Coût par heure de jeu'],
             ['test-de-reflexes', 'Démarrer le test'],
             ['choisir-son-prochain-jeu', 'Tirer un jeu'],
+            ['convertisseur-sensibilite-souris', '1.2727273'],
+            ['calculateur-stockage-jeux', '105 Go libres'],
+            ['generateur-bio-discord', 'Générer une bio Discord'],
           ]
 
           for (const [slug, content] of tools) {

@@ -71,6 +71,30 @@ export const toolCatalog = [
     englishTitle: 'Next game picker',
     englishDescription: 'Add games from your backlog and let chance decide what to play next.',
   },
+  {
+    slug: 'convertisseur-sensibilite-souris',
+    category: 'Performance',
+    title: 'Convertisseur de sensibilité souris',
+    description: 'Convertis un réglage entre jeux ou entre deux DPI en conservant la même distance pour un tour complet.',
+    englishTitle: 'Mouse sensitivity converter',
+    englishDescription: 'Convert settings between games or DPI profiles while keeping the same distance per turn.',
+  },
+  {
+    slug: 'calculateur-stockage-jeux',
+    category: 'Calculateurs',
+    title: 'Calculateur de stockage pour jeux',
+    description: 'Vérifie si tes prochains jeux rentrent sur ton disque en gardant de la place pour les mises à jour.',
+    englishTitle: 'Game storage calculator',
+    englishDescription: 'Check whether your games fit on your drive while keeping room for updates.',
+  },
+  {
+    slug: 'generateur-bio-discord',
+    category: 'Générateurs',
+    title: 'Générateur de bio Discord',
+    description: 'Crée une bio gaming courte à personnaliser et à copier dans ton profil Discord.',
+    englishTitle: 'Discord bio generator',
+    englishDescription: 'Create a short gaming bio to personalize and copy into your Discord profile.',
+  },
 ] as const
 
 export type ToolSlug = (typeof toolCatalog)[number]['slug']

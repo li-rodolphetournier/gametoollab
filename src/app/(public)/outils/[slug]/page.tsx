@@ -3,6 +3,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import { DownloadCalculator } from '../../../../tools/DownloadCalculator'
+import { DiscordBioGenerator } from '../../../../tools/DiscordBioGenerator'
+import { GameStorageCalculator } from '../../../../tools/GameStorageCalculator'
+import { MouseSensitivityConverter } from '../../../../tools/MouseSensitivityConverter'
 import { GameCostCalculator } from '../../../../tools/GameCostCalculator'
 import { GamePicker } from '../../../../tools/GamePicker'
 import { ReactionTest } from '../../../../tools/ReactionTest'
@@ -24,6 +27,9 @@ const components = {
   'cout-par-heure-de-jeu': GameCostCalculator,
   'test-de-reflexes': ReactionTest,
   'choisir-son-prochain-jeu': GamePicker,
+  'convertisseur-sensibilite-souris': MouseSensitivityConverter,
+  'calculateur-stockage-jeux': GameStorageCalculator,
+  'generateur-bio-discord': DiscordBioGenerator,
 }
 
 type Props = { params: Promise<{ slug: string }> }
