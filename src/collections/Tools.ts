@@ -32,6 +32,20 @@ export const Tools: CollectionConfig = {
     { name: 'slug', type: 'text', required: true, unique: true },
     { name: 'description', type: 'textarea', localized: true },
     {
+      name: 'includeInSitemap',
+      type: 'checkbox',
+      label: 'Inclure dans le sitemap',
+      defaultValue: true,
+      admin: {
+        position: 'sidebar',
+        description: 'S’applique aux deux langues après publication. La page reste accessible si l’option est décochée.',
+      },
+      access: {
+        create: ({ req: { user } }) => user?.role === 'admin',
+        update: ({ req: { user } }) => user?.role === 'admin',
+      },
+    },
+    {
       name: 'author',
       type: 'relationship',
       relationTo: 'users',

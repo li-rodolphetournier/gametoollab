@@ -3,6 +3,7 @@ import { buildConfig } from 'payload'
 import { resolve } from 'node:path'
 import { Users } from './collections/Users'
 import { Tools } from './collections/Tools'
+import { SitemapSettings } from './globals/SitemapSettings'
 
 const secret = process.env.PAYLOAD_SECRET
 const connectionString = process.env.DATABASE_URI
@@ -19,6 +20,7 @@ export default buildConfig({
     importMap: { baseDir: resolve('src') },
   },
   collections: [Users, Tools],
+  globals: [SitemapSettings],
   localization: {
     locales: ['fr', 'en'],
     defaultLocale: 'fr',

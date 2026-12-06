@@ -84,7 +84,7 @@ jobs:
           const writer = { email: 'writer@example.test', password: 'local-ci-writer-password-only', role: 'writer' }
           const created = await request('/api/users', { body: writer, cookie: adminCookie })
           assert.equal(created.status, 201, 'Account creation by admin')
-          await login(writer.email, writer.password, 'writer')
+          const writerCookie = await login(writer.email, writer.password, 'writer')
           const home = await (await request('/')).text()
           assert.ok(home.includes('Navigation principale'))
           assert.ok(home.includes('Ouvrir le menu'))
@@ -151,6 +151,33 @@ jobs:
           const { docs } = await catalog.json()
           assert.equal(docs.length, tools.length)
           const first = docs.find((doc) => doc.slug === tools[0][0])
+          const sitemapAdmin = await request('/admin/globals/sitemap-settings', { cookie: adminCookie })
+          assert.equal(sitemapAdmin.status, 200)
+          assert.ok((await sitemapAdmin.text()).includes('Ouvrir le sitemap XML'))
+
+          const writerSettings = await request('/api/globals/sitemap-settings', { cookie: writerCookie })
+          assert.equal(writerSettings.status, 403)
+
+          const updatedSettings = await request('/api/globals/sitemap-settings', {
+            body: { includeHomePages: false, includeToolPages: true }, cookie: adminCookie,
+          })
+          assert.equal(updatedSettings.status, 200, await updatedSettings.text())
+
+          const excluded = await request('/api/tools/' + first.id + '?locale=fr', {
+            method: 'PATCH',
+            body: { title: first.title, slug: first.slug, includeInSitemap: false },
+            cookie: adminCookie,
+          })
+          assert.equal(excluded.status, 200, await excluded.text())
+          const filteredSitemap = await (await request('/sitemap.xml')).text()
+          assert.ok(!filteredSitemap.includes('<loc>https://gametoollab.com/</loc>'))
+          assert.ok(!filteredSitemap.includes('<loc>https://gametoollab.com/en</loc>'))
+          assert.ok(!filteredSitemap.includes('/outils/' + first.slug))
+          assert.ok(!filteredSitemap.includes('/en/tools/' + englishTools[0][0]))
+          assert.ok(filteredSitemap.includes('/en/tools/' + englishTools[1][0]))
+          assert.equal((await request('/outils/' + first.slug)).status, 200)
+          assert.equal((await request('/en/tools/' + englishTools[0][0])).status, 200)
+
           const unpublished = await request('/api/tools/' + first.id + '?locale=fr', {
             method: 'PATCH', body: { title: first.title, slug: first.slug, status: 'draft' }, cookie: adminCookie,
           })

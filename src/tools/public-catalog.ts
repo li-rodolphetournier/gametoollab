@@ -25,6 +25,7 @@ export async function publishedTools(language: Language) {
     if (!doc) return []
     return [{
       ...tool,
+      includeInSitemap: doc.includeInSitemap !== false,
       title: doc.title || (language === 'en' ? tool.englishTitle : tool.title),
       description: doc.description ?? (language === 'en' ? tool.englishDescription : tool.description),
     }]
