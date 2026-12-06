@@ -7,12 +7,16 @@ import { alternateHref, catalogHref, homeHref } from '../../tools/routes'
 import { useRef, useState } from 'react'
 import { toolSections } from '../../tools/navigation'
 
-// Positions along each arc: Générateurs, Texte, Calculateurs, Performance.
-// Change offsets to slide a label; change the ellipse radii to adjust its distance from the logo.
+// Positions: Générateurs, Texte, Calculateurs, Performance.
+// Adjust radiusX/radiusY to fit the logo and offsets to slide words along the curve.
 const menuArcs = [
-  { size: 'desktop', path: 'M 44,82 A 120,89 0 0 0 164,171 A 120,89 0 0 0 284,82', offsets: [24, 42, 60, 85] },
-  { size: 'mobile', path: 'M 56,80 A 108,88 0 0 0 164,168 A 108,88 0 0 0 272,80', offsets: [23, 42, 60, 86] },
+  { size: 'desktop', centerY: 82, radiusX: 120, radiusY: 89, offsets: [24, 42, 60, 85] },
+  { size: 'mobile', centerY: 80, radiusX: 108, radiusY: 88, offsets: [23, 42, 60, 86] },
 ] as const
+
+function menuArcPath(centerY: number, radiusX: number, radiusY: number) {
+  return `M ${164 - radiusX},${centerY} A ${radiusX},${radiusY} 0 0 0 164,${centerY + radiusY} A ${radiusX},${radiusY} 0 0 0 ${164 + radiusX},${centerY}`
+}
 
 export function SiteHeader() {
   const { language, options, t } = useLanguage()
@@ -55,9 +59,9 @@ export function SiteHeader() {
           <img className="medallion-logo" src="/branding/gametoollab-logo.webp" alt="" width={700} height={571} fetchPriority="high" />
         </Link>
         <nav className="nav-arc" aria-label={t("Navigation principale")}>
-          {menuArcs.map(({ size, path, offsets }) => (
+          {menuArcs.map(({ size, centerY, radiusX, radiusY, offsets }) => (
             <svg key={size} className={`nav-arc-${size}`} viewBox="0 0 328 192" preserveAspectRatio="none">
-              <defs><path id={`medallion-menu-${size}`} d={path} /></defs>
+              <defs><path id={`medallion-menu-${size}`} d={menuArcPath(centerY, radiusX, radiusY)} /></defs>
               {toolSections.slice(0, 4).map(({ id, title }, index) => (
                 <a key={id} href={catalogHref(language, id)} aria-label={t(title)}>
                   <text><textPath href={`#medallion-menu-${size}`} startOffset={`${offsets[index]}%`} textAnchor="middle">{t(title)}</textPath></text>
