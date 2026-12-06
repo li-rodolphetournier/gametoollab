@@ -1,18 +1,26 @@
 'use client'
 
 import { createContext, useContext, type ReactNode } from 'react'
-import { translate, type Language } from './translate'
+import { translate } from './translate'
+import { french, type LanguageOption, type SiteLanguage } from './site-languages'
 
-const LanguageContext = createContext<Language>('fr')
+const LanguageContext = createContext<{ language: SiteLanguage; options: LanguageOption[] }>({
+  language: french,
+  options: [french],
+})
 
-export function LanguageProvider({ language, children }: { language: Language; children: ReactNode }) {
-  return <LanguageContext.Provider value={language}>{children}</LanguageContext.Provider>
+export function LanguageProvider({ language, options, children }: {
+  language: SiteLanguage; options: LanguageOption[]; children: ReactNode
+}) {
+  return <LanguageContext.Provider value={{ language, options }}>{children}</LanguageContext.Provider>
 }
 
 export function useLanguage() {
-  const language = useContext(LanguageContext)
+  const { language, options } = useContext(LanguageContext)
   return {
-    language,
-    t: (message: string, values?: Record<string, string | number>) => translate(language, message, values),
+    language: language.code,
+    options,
+    t: (message: string, values?: Record<string, string | number>) =>
+      translate(language.code, message, values, language.translations),
   }
 }

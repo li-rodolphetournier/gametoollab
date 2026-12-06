@@ -1,9 +1,12 @@
-import { pageAlternates } from '../../tools/routes'
-import { HomePage } from './HomePage'
+import { french } from '../../tools/site-languages'
+import { HomePage, homeMetadata } from './HomePage'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { alternates: pageAlternates('fr') }
+
+export function generateMetadata() {
+  return homeMetadata(french)
+}
 
 export default function Page() {
-  return <HomePage language="fr" />
+  return <HomePage language={french} />
 }

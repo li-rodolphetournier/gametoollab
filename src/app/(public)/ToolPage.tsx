@@ -16,7 +16,9 @@ import { toolCatalog } from '../../tools/catalog'
 import { publishedTools } from '../../tools/public-catalog'
 
 import { catalogHref, pageAlternates } from '../../tools/routes'
-import { translate, type Language } from '../../tools/translate'
+import { translate } from '../../tools/translate'
+import { availableLanguages } from '../../tools/available-languages'
+import type { SiteLanguage } from '../../tools/site-languages'
 
 const components = {
   'generateur-pseudo-gaming': NameGenerator,
@@ -33,30 +35,42 @@ const components = {
   'generateur-bio-discord': DiscordBioGenerator,
 }
 
-const getTool = cache(async (slug: string, language: Language) => {
-  const entry = toolCatalog.find((tool) => (language === 'en' ? tool.englishSlug : tool.slug) === slug)
+const getTool = cache(async (slug: string, language: SiteLanguage) => {
+  const entry = toolCatalog.find((tool) => (language.code === 'fr' ? tool.slug : tool.englishSlug) === slug)
   if (!entry) return undefined
   return (await publishedTools(language)).find((tool) => tool.slug === entry.slug)
 })
 
-export async function toolMetadata(slug: string, language: Language): Promise<Metadata> {
+export async function toolMetadata(slug: string, language: SiteLanguage): Promise<Metadata> {
   const tool = await getTool(slug, language)
-  return tool
-    ? { title: tool.title, description: tool.description, alternates: pageAlternates(language, tool.slug) }
-    : {}
+  if (!tool) return {}
+  const available = (await availableLanguages())
+    .filter((entry) => entry.id === undefined || tool.translatedLanguageIds.includes(entry.id))
+    .map((entry) => entry.code)
+
+  return {
+    title: tool.title,
+    description: tool.description,
+    alternates: pageAlternates(language.code, available, tool.slug),
+    robots: available.includes(language.code) ? undefined : { index: false, follow: true },
+  }
 }
 
-export async function ToolPage({ slug, language }: { slug: string; language: Language }) {
+export async function ToolPage({ slug, language }: { slug: string; language: SiteLanguage }) {
   const tool = await getTool(slug, language)
   if (!tool) notFound()
   const Tool = components[tool.slug]
+  const t = (message: string) => translate(language.code, message, undefined, language.translations)
 
   return (
     <main className="shell tool-page">
-      <Link className="back-link" href={catalogHref(language)}>← {translate(language, "Tous les outils")}</Link>
-      <span className="category">{translate(language, tool.category)}</span>
+      <Link className="back-link" href={catalogHref(language.code)}>← {t("Tous les outils")}</Link>
+      <span className="category">{t(tool.category)}</span>
       <h1>{tool.title}</h1>
       <p className="tool-intro">{tool.description}</p>
+      {language.id !== undefined && !tool.translatedLanguageIds.includes(language.id) && (
+        <p className="tool-intro" lang="en">This tool’s description is currently available in English.</p>
+      )}
       <Tool />
     </main>
   )

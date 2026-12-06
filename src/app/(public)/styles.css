@@ -328,3 +328,31 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   text-decoration: none;
 }
 .language-toggle:hover { background: #312a25; }
+
+.language-switch { position: relative; z-index: 2; }
+.language-switch summary { cursor: pointer; list-style: none; gap: .3rem; }
+.language-switch summary::-webkit-details-marker { display: none; }
+.language-switch summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.language-switch ul {
+  position: absolute;
+  inset: auto 0 auto auto;
+  inset-inline: auto 0;
+  min-width: 9.5rem;
+  max-height: 55vh;
+  overflow-y: auto;
+  margin: .45rem 0 0;
+  padding: .3rem;
+  list-style: none;
+  border: 1px solid #8e7547;
+  border-radius: .65rem;
+  background: #171923;
+  box-shadow: 0 8px 18px #090a10a6;
+}
+.language-switch li a { display: block; padding: .35rem .65rem; border-radius: .35rem; text-decoration: none; }
+.language-switch li a:is(:hover, [aria-current]) { background: #312a25; color: var(--accent); }
+[dir="rtl"] .menu-drawer { inset-inline: 0 auto; }
+
+@media (max-width: 380px) {
+  .header-links { gap: .4rem; }
+  .header-catalog { font-size: .79rem; }
+}

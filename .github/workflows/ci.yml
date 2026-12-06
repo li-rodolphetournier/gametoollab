@@ -151,6 +151,50 @@ jobs:
           const { docs } = await catalog.json()
           assert.equal(docs.length, tools.length)
           const first = docs.find((doc) => doc.slug === tools[0][0])
+          const template = await request('/translation-template.json')
+          assert.equal(template.status, 200)
+          assert.equal((await template.json())['Démarrer le test'], 'Start test')
+
+          const languageResponse = await request('/api/site-languages', {
+            cookie: adminCookie,
+            body: {
+              code: 'de', name: 'Deutsch', enabled: true, direction: 'ltr',
+              translations: { 'Tous les outils': 'Alle Werkzeuge', 'Temps estimé': 'Geschätzte Zeit' },
+            },
+          })
+          const languageData = await languageResponse.json()
+          assert.equal(languageResponse.status, 201, JSON.stringify(languageData))
+          const germanId = languageData.doc.id
+          const downloadTool = docs.find((doc) => doc.slug === tools[1][0])
+          const localized = await request('/api/tools/' + downloadTool.id + '?locale=fr', {
+            method: 'PATCH', cookie: adminCookie,
+            body: {
+              title: downloadTool.title, slug: downloadTool.slug,
+              additionalTranslations: [{ language: germanId, title: 'Downloadzeit-Rechner', description: 'Berechne die Downloadzeit.' }],
+            },
+          })
+          assert.equal(localized.status, 200, await localized.text())
+          const germanHomeResponse = await request('/de')
+          assert.equal(germanHomeResponse.status, 200)
+          const germanHome = await germanHomeResponse.text()
+          assert.ok(germanHome.includes('<html lang="de"'))
+          assert.ok(germanHome.includes('Alle Werkzeuge'))
+          const germanDownload = await request('/de/tools/download-time-calculator')
+          assert.equal(germanDownload.status, 200)
+          const germanHtml = await germanDownload.text()
+          assert.ok(germanHtml.includes('Downloadzeit-Rechner'))
+          assert.ok(germanHtml.includes('Geschätzte Zeit'))
+          const allLanguagesSitemap = await (await request('/sitemap.xml')).text()
+          assert.ok(allLanguagesSitemap.includes('<loc>https://gametoollab.com/de</loc>'))
+          assert.ok(allLanguagesSitemap.includes('/de/tools/download-time-calculator'))
+          assert.ok(!allLanguagesSitemap.includes('/de/tools/gaming-name-generator'))
+          assert.equal((await request('/de/tools/gaming-name-generator')).status, 200)
+          const disabledLanguage = await request('/api/site-languages/' + germanId, {
+            method: 'PATCH', cookie: adminCookie, body: { enabled: false },
+          })
+          assert.equal(disabledLanguage.status, 200, await disabledLanguage.text())
+          assert.equal((await request('/de')).status, 404)
+
           const sitemapAdmin = await request('/admin/globals/sitemap-settings', { cookie: adminCookie })
           assert.equal(sitemapAdmin.status, 200)
           assert.ok((await sitemapAdmin.text()).includes('Ouvrir le sitemap XML'))

@@ -19,7 +19,7 @@ function formatDuration(seconds: number, daysUnit: string) {
 }
 
 export function DownloadCalculator() {
-  const { language, t } = useLanguage()
+  const { t } = useLanguage()
   const [size, setSize] = useState('80')
   const [sizeUnit, setSizeUnit] = useState('GB')
   const [speed, setSpeed] = useState('100')
@@ -53,7 +53,7 @@ export function DownloadCalculator() {
       </div>
       <div className="estimate">
         <div>{t("Temps estimé")}</div>
-        <output aria-live="polite">{valid ? formatDuration(seconds, language === 'en' ? 'd' : 'j') : t("Renseigne deux valeurs positives")}</output>
+        <output aria-live="polite">{valid ? formatDuration(seconds, t('j')) : t("Renseigne deux valeurs positives")}</output>
       </div>
       <p>{t("Le calcul suppose une vitesse constante. Le Wi-Fi, les serveurs et l’installation du jeu peuvent rallonger l’attente.")}</p>
     </section>

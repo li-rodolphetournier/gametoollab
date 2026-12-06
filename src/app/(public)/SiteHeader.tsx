@@ -8,9 +8,8 @@ import { useRef, useState } from 'react'
 import { toolSections } from '../../tools/navigation'
 
 export function SiteHeader() {
-  const { language, t } = useLanguage()
+  const { language, options, t } = useLanguage()
   const pathname = usePathname()
-  const alternate = language === 'fr' ? 'en' : 'fr'
   const drawer = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
 
@@ -26,8 +25,21 @@ export function SiteHeader() {
           </button>
           <div className="header-links">
             <Link className="header-catalog" href={catalogHref(language)}>{t('Tous les outils')} <span aria-hidden="true">↗</span></Link>
-            <Link className="language-toggle" href={alternateHref(pathname, language)} hrefLang={alternate} lang={alternate}
-              aria-label={alternate === 'en' ? 'English' : 'Français'}>{alternate.toUpperCase()}</Link>
+            <details className="language-switch">
+              <summary className="language-toggle" aria-label={t('Langue')}>
+                {language.toUpperCase()} <span aria-hidden="true">⌄</span>
+              </summary>
+              <ul>
+                {options.map(({ code, name, direction }) => (
+                  <li key={code}>
+                    <Link href={alternateHref(pathname, language, code)} hrefLang={code} lang={code}
+                      dir={direction} aria-current={code === language ? 'true' : undefined}>
+                      {name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
           </div>
         </div>
       </div>

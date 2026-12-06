@@ -1,6 +1,6 @@
-export type Language = 'fr' | 'en'
+export type Language = string
 
-const english: Record<string, string> = {
+export const englishMessages: Record<string, string> = {
   "La boîte à outils": "The toolbox",
   "des joueurs": "for gamers",
   "Un nouveau pseudo, le temps de téléchargement de ton prochain jeu ou ton classement perso. Tout est à portée de clic.": "Find a new gamer name, estimate your next download or build a ranking. Everything is a click away.",
@@ -21,6 +21,11 @@ const english: Record<string, string> = {
   "Rubriques outils": "Tool categories",
   "L’écosystème Game.fr": "The Game.fr network",
   "Tout le catalogue": "Browse all tools",
+  "Langue": "Language",
+  "Menu": "Menu",
+  "Performance": "Performance",
+  "Style": "Style",
+  "j": "d",
   "Générateurs": "Generators",
   "Calculateurs": "Calculators",
   "Création": "Creation",
@@ -117,7 +122,6 @@ const english: Record<string, string> = {
   "Ton prochain jeu": "Your next game",
   "Les doublons sont ignorés. Chaque jeu sort une fois par tour. Ta liste reste dans ce navigateur.": "Duplicate titles are ignored. Each game is picked once per round. Your list stays in this browser.",
   "Planification du stockage": "Storage planning",
-  "Espace libre actuel (Go)": "Current free space (GB)",
   "Espace libre actuel (Go)": "Current free space (GB)",
   "Réserve souhaitée (Go)": "Reserved space (GB)",
   "Taille installée (Go)": "Installed size (GB)",
@@ -223,8 +227,10 @@ const english: Record<string, string> = {
   "Serment": "Oath"
 }
 
-export function translate(language: Language, message: string, values?: Record<string, string | number>) {
-  const text = language === 'en' && Object.hasOwn(english, message) ? english[message] : message
+export function translate(language: Language, message: string, values?: Record<string, string | number>, overrides?: Record<string, string>) {
+  const text = overrides && Object.hasOwn(overrides, message)
+    ? overrides[message]
+    : language !== 'fr' && Object.hasOwn(englishMessages, message) ? englishMessages[message] : message
   if (!values) return text
   return text.replace(/\{(\w+)\}/g, (token, key: string) => Object.hasOwn(values, key) ? String(values[key]) : token)
 }

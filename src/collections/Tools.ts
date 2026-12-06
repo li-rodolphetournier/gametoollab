@@ -32,6 +32,17 @@ export const Tools: CollectionConfig = {
     { name: 'slug', type: 'text', required: true, unique: true },
     { name: 'description', type: 'textarea', localized: true },
     {
+      name: 'additionalTranslations',
+      type: 'array',
+      label: 'Autres langues',
+      labels: { singular: 'Traduction', plural: 'Traductions' },
+      fields: [
+        { name: 'language', type: 'relationship', relationTo: 'site-languages', label: 'Langue', required: true },
+        { name: 'title', type: 'text', label: 'Titre', required: true },
+        { name: 'description', type: 'textarea', label: 'Description', required: true },
+      ],
+    },
+    {
       name: 'includeInSitemap',
       type: 'checkbox',
       label: 'Inclure dans le sitemap',

@@ -4,26 +4,25 @@ import type { Language } from './translate'
 export const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gametoollab.com')
 
 export function homeHref(language: Language) {
-  return language === 'en' ? '/en' : '/'
+  return language === 'fr' ? '/' : `/${language}`
 }
 
 export function toolHref(tool: { slug: string; englishSlug: string }, language: Language) {
-  return language === 'en' ? `/en/tools/${tool.englishSlug}` : `/outils/${tool.slug}`
+  return language === 'fr' ? `/outils/${tool.slug}` : `/${language}/tools/${tool.englishSlug}`
 }
 
 export function catalogHref(language: Language, section = 'outils') {
   return `${homeHref(language)}#${section}`
 }
 
-export function alternateHref(path: string, language: Language) {
-  const alternate = language === 'fr' ? 'en' : 'fr'
+export function alternateHref(path: string, language: Language, target: Language) {
   const tool = toolCatalog.find((entry) => toolHref(entry, language) === path)
-  return tool ? toolHref(tool, alternate) : homeHref(alternate)
+  return tool ? toolHref(tool, target) : homeHref(target)
 }
 
-export function pageAlternates(language: Language, slug?: ToolSlug) {
+export function pageAlternates(language: Language, available: Language[], slug?: ToolSlug) {
   const tool = slug && toolCatalog.find((entry) => entry.slug === slug)
-  const fr = tool ? toolHref(tool, 'fr') : homeHref('fr')
-  const en = tool ? toolHref(tool, 'en') : homeHref('en')
-  return { canonical: language === 'fr' ? fr : en, languages: { fr, en, 'x-default': fr } }
+  const href = (code: Language) => tool ? toolHref(tool, code) : homeHref(code)
+  const languages = Object.fromEntries(available.map((code) => [code, href(code)]))
+  return { canonical: href(language), languages: { ...languages, 'x-default': href('fr') } }
 }

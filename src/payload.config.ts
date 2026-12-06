@@ -2,6 +2,7 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 import { buildConfig } from 'payload'
 import { resolve } from 'node:path'
 import { Users } from './collections/Users'
+import { SiteLanguages } from './collections/SiteLanguages'
 import { Tools } from './collections/Tools'
 import { SitemapSettings } from './globals/SitemapSettings'
 
@@ -19,7 +20,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: resolve('src') },
   },
-  collections: [Users, Tools],
+  collections: [Users, Tools, SiteLanguages],
   globals: [SitemapSettings],
   localization: {
     locales: ['fr', 'en'],
