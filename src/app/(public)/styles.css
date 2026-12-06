@@ -229,7 +229,7 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 .header-medallion {
   position: absolute;
   inset: 12px auto auto 50%;
-  width: min(328px, calc(100% - 24px));
+  width: min(292px, calc(100% - 24px));
   height: 192px;
   transform: translateX(-50%);
   border: 1px solid #4889b9;
@@ -239,7 +239,7 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 }
 .medallion-brand {
   position: absolute;
-  inset: 4px 60px 31px;
+  inset: 4px 37px 31px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -300,8 +300,8 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 @media (max-width: 660px) {
   .site-header { min-height: 224px; }
   .site-topbar, .header-inner { height: 58px; min-height: 58px; }
-  .header-medallion { inset-block-start: 58px; width: min(292px, calc(100% - 24px)); height: 162px; }
-  .medallion-brand { inset: 2px 53px 28px; }
+  .header-medallion { inset-block-start: 58px; width: min(280px, calc(100% - 24px)); height: 162px; }
+  .medallion-brand { inset: 2px 38px 28px; }
   .nav-arc text { font-size: 10px; }
   .footer-inner { grid-template-columns: 1fr; }
 }
