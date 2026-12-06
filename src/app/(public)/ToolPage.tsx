@@ -11,7 +11,6 @@ import { GamePicker } from '../../tools/GamePicker'
 import { ReactionTest } from '../../tools/ReactionTest'
 import { GamepadTester } from '../../tools/GamepadTester'
 import { CharacterNameGenerator, ClanNameGenerator, NameGenerator } from '../../tools/NameGenerator'
-import { SeoTool } from '../../tools/SeoTool'
 import { FantasyTextGenerator, LoremIpsumGenerator, TextCaseConverter } from '../../tools/TextTools'
 import { TierList } from '../../tools/TierList'
 import { toolCatalog } from '../../tools/catalog'
@@ -35,7 +34,6 @@ const components = {
   'convertisseur-sensibilite-souris': MouseSensitivityConverter,
   'calculateur-stockage-jeux': GameStorageCalculator,
   'generateur-bio-discord': DiscordBioGenerator,
-  'analyse-serp-backlinks': SeoTool,
   'convertisseur-casse-texte': TextCaseConverter,
   'generateur-lorem-ipsum': LoremIpsumGenerator,
   'generateur-texte-elfique': FantasyTextGenerator,
@@ -70,12 +68,12 @@ export async function ToolPage({ slug, language }: { slug: string; language: Sit
 
   return (
     <main className="shell tool-page">
-      <Link className="back-link" href={catalogHref(language.code)}>← {t("Tous les outils")}</Link>
+      <Link className="back-link" href={catalogHref(language.code)}> {t("Tous les outils")}</Link>
       <span className="category">{t(tool.category)}</span>
       <h1>{tool.title}</h1>
       <p className="tool-intro">{tool.description}</p>
       {language.id !== undefined && !tool.translatedLanguageIds.includes(language.id) && (
-        <p className="tool-intro" lang="en">This tool’s description is currently available in English.</p>
+        <p className="tool-intro" lang="en">This tool's description is currently available in English.</p>
       )}
       <Tool />
     </main>

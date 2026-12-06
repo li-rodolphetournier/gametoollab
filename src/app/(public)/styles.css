@@ -367,35 +367,6 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 .footer-legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: .75rem; }
 @media (max-width: 720px) { .how-it-works ol { grid-template-columns: 1fr; } }
 
-.seo-stack { display: grid; gap: .85rem; }
-.seo-actions { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; margin-block: .7rem; }
-.seo-actions a { color: var(--accent); padding-block: .45rem; }
-.seo-import { margin-top: 1rem; }
-.seo-import summary { cursor: pointer; color: var(--accent); }
-.seo-import label { margin-block: .7rem .45rem; }
-.seo-table-wrap { overflow-x: auto; margin-block: .75rem; }
-.seo-table { border-collapse: collapse; width: 100%; font-size: .88rem; }
-.seo-table :is(th, td) { padding: .55rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
-.seo-table thead th { color: var(--accent); white-space: nowrap; }
-.seo-table tbody th { min-width: 10rem; }
-.seo-table tbody tr[data-selected="true"] { background: #1c3551; }
-.seo-table td a { display: inline-block; max-width: 19rem; overflow-wrap: anywhere; }
-.seo-text-button { display: block; color: inherit; background: none; border: 0; padding: 0; text-align: start; text-decoration: underline; cursor: pointer; }
-.seo-text-button + button { margin-top: .35rem; padding: .2rem .4rem; }
-.seo-ranks, .seo-tags { display: flex; gap: .3rem; }
-.seo-tags { flex-wrap: wrap; margin-top: .4rem; }
-.seo-ranks span, .seo-tags span, .seo-position { border: 1px solid var(--line); border-radius: 999px; padding: .12rem .45rem; color: var(--muted); font-size: .75rem; }
-.seo-result-list { list-style: none; padding: 0; }
-.seo-result-list li { display: flex; gap: .6rem; align-items: start; padding: .7rem 0; border-top: 1px solid var(--line); }
-.seo-result-list li > div { min-width: 0; }
-.seo-result-list a, .seo-domain { display: block; overflow-wrap: anywhere; }
-.seo-domain { font-size: .8rem; color: var(--muted); }
-.seo-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: .6rem; margin-block: .75rem; }
-.seo-summary > div { overflow-wrap: anywhere; background: #0c1829; border: 1px solid var(--line); border-radius: .55rem; padding: .65rem; }
-.seo-summary strong { display: block; color: var(--accent); font-size: 1.2rem; }
-.seo-summary h3 { font-size: .95rem; }
-.seo-summary ul { padding-inline-start: 1rem; margin-block: .4rem 0; font-size: .85rem; }
-
 .tier-library {
   border-bottom: 1px solid var(--line);
   padding-bottom: 1rem;
@@ -458,4 +429,3 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 .text-result .button {
   justify-self: start;
 }
-

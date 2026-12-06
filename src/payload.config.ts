@@ -20,6 +20,18 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: resolve('src') },
+    components: {
+      graphics: {
+        Logo: '/admin/LoginLogo#LoginLogo',
+      },
+      beforeNavLinks: ['/admin/SeoNavLink#SeoNavLink'],
+      views: {
+        seo: {
+          Component: '/admin/SeoAdminView#SeoAdminView',
+          path: '/seo',
+        },
+      },
+    },
   },
   collections: [Users, Tools, SiteLanguages],
   globals: [SitemapSettings, PublisherDetails],

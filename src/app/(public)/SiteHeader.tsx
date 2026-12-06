@@ -50,7 +50,7 @@ export function SiteHeader() {
         <nav className="nav-arc" aria-label={t("Navigation principale")}>
           <svg viewBox="0 0 328 192" preserveAspectRatio="none" aria-hidden="false">
             <defs>
-              <path id="medallion-menu-curve" d="M 12,94 C 25,151 96,176 164,176 C 232,176 303,151 316,94" />
+              <path id="medallion-menu-curve" d="M 12,84 C 25,141 96,166 164,166 C 232,166 303,141 316,84" />
             </defs>
             {toolSections.slice(0, 4).map(({ id, title }, index) => (
               <a key={id} href={catalogHref(language, id)} aria-label={t(title)}>
