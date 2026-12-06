@@ -108,7 +108,7 @@ jobs:
             assert.ok((await page.text()).includes(content), slug + ' renders its widget')
           }
 
-          const catalog = await request('/api/tools?limit=10', { cookie: adminCookie })
+          const catalog = await request('/api/tools?limit=' + (tools.length + 1), { cookie: adminCookie })
           assert.equal(catalog.status, 200)
           const { docs } = await catalog.json()
           assert.equal(docs.length, tools.length)
