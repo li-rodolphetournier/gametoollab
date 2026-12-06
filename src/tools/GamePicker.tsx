@@ -1,5 +1,7 @@
 'use client'
 
+import { useLanguage } from './LanguageProvider'
+
 import { useEffect, useState } from 'react'
 
 const storageKey = 'gametoollab.next-game-list'
@@ -8,13 +10,14 @@ function parseGames(text: string) {
   const entries = new Map<string, string>()
   for (const line of text.split(/\r?\n/)) {
     const title = line.trim()
-    const key = title.normalize('NFC').toLocaleLowerCase('fr')
+    const key = title.normalize('NFC').toLowerCase()
     if (title && !entries.has(key)) entries.set(key, title)
   }
   return entries
 }
 
 export function GamePicker() {
+  const { t } = useLanguage()
   const [draft, setDraft] = useState('')
   const [loaded, setLoaded] = useState(false)
   const [current, setCurrent] = useState<string>()
@@ -55,8 +58,8 @@ export function GamePicker() {
   }
 
   return (
-    <section className="panel" aria-label="Tirage d’un jeu">
-      <label>Tes jeux, un titre par ligne
+    <section className="panel" aria-label={t("Tirage d’un jeu")}>
+      <label>{t("Tes jeux, un titre par ligne")}
         <textarea
           rows={7} maxLength={5000}
           placeholder={'Ex. Celeste\nHades\nStardew Valley'}
@@ -69,21 +72,21 @@ export function GamePicker() {
           }}
         />
       </label>
-      <p>{games.size} {games.size === 1 ? 'jeu dans la liste' : 'jeux dans la liste'}</p>
+      <p>{games.size} {games.size === 1 ? t("jeu dans la liste") : t("jeux dans la liste")}</p>
       <div className="picker-actions">
         <button type="button" className="button primary" disabled={!games.size} onClick={draw}>
-          {selected ? 'Tirer un autre jeu' : 'Tirer un jeu'}
+          {selected ? t("Tirer un autre jeu") : t("Tirer un jeu")}
         </button>
         {drawn.length > 0 && (
           <button type="button" className="button" onClick={() => { setDrawn([]); setCurrent(undefined) }}>
-            Réinitialiser le tirage
+            {t("Réinitialiser le tirage")}
           </button>
         )}
       </div>
       <div role="status" className={selected ? 'estimate picker-result' : undefined}>
-        {selected && <><div>Ton prochain jeu</div><strong>{selected}</strong></>}
+        {selected && <><div>{t("Ton prochain jeu")}</div><strong>{selected}</strong></>}
       </div>
-      <p>Les doublons sont ignorés. Chaque jeu sort une fois par tour. Ta liste reste dans ce navigateur.</p>
+      <p>{t("Les doublons sont ignorés. Chaque jeu sort une fois par tour. Ta liste reste dans ce navigateur.")}</p>
     </section>
   )
 }

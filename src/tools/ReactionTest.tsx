@@ -1,5 +1,7 @@
 'use client'
 
+import { useLanguage } from './LanguageProvider'
+
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 const trialCount = 5
@@ -17,6 +19,7 @@ const copy = {
 type Phase = keyof typeof copy
 
 export function ReactionTest() {
+  const { t } = useLanguage()
   const [phase, setPhase] = useState<Phase>('idle')
   const [results, setResults] = useState<number[]>([])
   const signalTime = useRef(0)
@@ -69,9 +72,9 @@ export function ReactionTest() {
     : undefined
 
   return (
-    <section className="panel" aria-label="Mesure du temps de réaction">
-      <p>Appuie sur le bouton dès qu’il devient vert. Tu peux aussi garder le focus sur le bouton et utiliser la barre d’espace.</p>
-      <div className="reaction-count">Essais réussis · {results.length} / {trialCount}</div>
+    <section className="panel" aria-label={t("Mesure du temps de réaction")}>
+      <p>{t("Appuie sur le bouton dès qu’il devient vert. Tu peux aussi garder le focus sur le bouton et utiliser la barre d’espace.")}</p>
+      <div className="reaction-count">{t('Essais réussis · {count} / {total}', { count: results.length, total: trialCount })}</div>
       <button
         type="button" className="reaction-target"
         data-phase={phase}
@@ -79,21 +82,21 @@ export function ReactionTest() {
         onKeyDown={(event) => {
           if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault()
         }}
-      >{copy[phase]}</button>
+      >{t(copy[phase])}</button>
       <div role="status" className="reaction-status">
-        {phase === 'waiting' && 'Attends le signal.'}
-        {phase === 'signal' && 'Signal vert.'}
-        {phase === 'early' && 'Faux départ. Cet essai ne compte pas.'}
-        {phase === 'paused' && 'Tu as quitté l’onglet. Cet essai ne compte pas.'}
-        {(phase === 'result' || phase === 'complete') && `Dernier essai ${results.at(-1)} ms.`}
+        {phase === 'waiting' && t("Attends le signal.")}
+        {phase === 'signal' && t("Signal vert.")}
+        {phase === 'early' && t("Faux départ. Cet essai ne compte pas.")}
+        {phase === 'paused' && t("Tu as quitté l’onglet. Cet essai ne compte pas.")}
+        {(phase === 'result' || phase === 'complete') && t('Dernier essai {time} ms.', { time: results.at(-1) ?? 0 })}
       </div>
       {summary && (
         <dl className="reaction-summary">
-          <div><dt>Meilleur temps</dt><dd>{summary.best} ms</dd></div>
-          <div><dt>Temps médian</dt><dd>{summary.median} ms</dd></div>
+          <div><dt>{t("Meilleur temps")}</dt><dd>{summary.best} ms</dd></div>
+          <div><dt>{t("Temps médian")}</dt><dd>{summary.median} ms</dd></div>
         </dl>
       )}
-      <p>Le résultat inclut la latence de ton appareil et de ton navigateur. Compare tes essais dans les mêmes conditions.</p>
+      <p>{t("Le résultat inclut la latence de ton appareil et de ton navigateur. Compare tes essais dans les mêmes conditions.")}</p>
     </section>
   )
 }

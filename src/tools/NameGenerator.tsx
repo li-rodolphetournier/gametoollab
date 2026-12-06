@@ -1,5 +1,7 @@
 'use client'
 
+import { useLanguage } from './LanguageProvider'
+
 import { useState } from 'react'
 
 const usernameStyles = {
@@ -113,6 +115,7 @@ export function ClanNameGenerator() {
 }
 
 function Generator({ kind }: { kind: GeneratorKind }) {
+  const { t } = useLanguage()
   const config = configs[kind]
   const words: WordSets = config.words
   const [style, setStyle] = useState(Object.keys(words)[0])
@@ -123,30 +126,30 @@ function Generator({ kind }: { kind: GeneratorKind }) {
   async function copy(name: string) {
     try {
       await navigator.clipboard.writeText(name)
-      setFeedback(`${name} copié.`)
+      setFeedback(t('{name} copié.', { name }))
     } catch {
-      setFeedback('Copie automatique indisponible. Sélectionne le texte pour le copier.')
+      setFeedback(t("Copie automatique indisponible. Sélectionne le texte pour le copier."))
     }
   }
 
   return (
-    <section className="panel" aria-label={config.title}>
+    <section className="panel" aria-label={t(config.title)}>
       <form onSubmit={(event) => {
         event.preventDefault()
-        setNames(suggestions(words[style], keyword, kind))
-        setFeedback('Six nouvelles suggestions.')
+        setNames(suggestions({ ...words[style], suffixes: words[style].suffixes.map((suffix) => t(suffix)) }, keyword, kind))
+        setFeedback(t("Six nouvelles suggestions."))
       }}>
         <div className="fields">
           <label>Style
             <select value={style} onChange={(event) => setStyle(event.target.value)}>
-              {Object.keys(words).map((value) => <option key={value} value={value}>{config.labels[value] ?? value}</option>)}
+              {Object.keys(words).map((value) => <option key={value} value={value}>{t(config.labels[value] ?? value)}</option>)}
             </select>
           </label>
-          <label>Mot à intégrer (facultatif)
-            <input maxLength={14} placeholder={config.placeholder} value={keyword} onChange={(event) => setKeyword(event.target.value)} />
+          <label>{t("Mot à intégrer (facultatif)")}
+            <input maxLength={14} placeholder={t(config.placeholder)} value={keyword} onChange={(event) => setKeyword(event.target.value)} />
           </label>
         </div>
-        <button className="button primary" type="submit">{config.action}</button>
+        <button className="button primary" type="submit">{t(config.action)}</button>
       </form>
       {names.length > 0 && (
         <ul className="results">
@@ -155,7 +158,7 @@ function Generator({ kind }: { kind: GeneratorKind }) {
             return (
               <li key={name}>
                 <strong>{result}</strong>
-                <button className="button" type="button" onClick={() => void copy(result)} aria-label={`Copier ${result}`}>Copier</button>
+                <button className="button" type="button" onClick={() => void copy(result)} aria-label={t("Copier {name}", { name: result })}>{t("Copier")}</button>
               </li>
             )
           })}

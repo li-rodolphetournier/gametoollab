@@ -311,3 +311,20 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   .nav-arc a:nth-child(4) { right: 1%; top: 61%; }
   .footer-inner { grid-template-columns: 1fr; }
 }
+
+.header-links { display: flex; align-items: center; gap: .75rem; }
+.language-toggle {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: .5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #8e7547;
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: .79rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.language-toggle:hover { background: #312a25; }

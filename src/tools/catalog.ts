@@ -1,6 +1,7 @@
 export const toolCatalog = [
   {
     slug: 'generateur-pseudo-gaming',
+    englishSlug: 'gaming-name-generator',
     category: 'Générateurs',
     title: 'Générateur de pseudos gaming',
     description: 'Trouve des idées de pseudos et copie ton favori en un clic.',
@@ -9,6 +10,7 @@ export const toolCatalog = [
   },
   {
     slug: 'calculateur-temps-telechargement',
+    englishSlug: 'download-time-calculator',
     category: 'Calculateurs',
     title: 'Calculateur de temps de téléchargement',
     description: 'Estime le temps nécessaire pour télécharger un jeu avec ta connexion.',
@@ -17,6 +19,7 @@ export const toolCatalog = [
   },
   {
     slug: 'createur-tier-list',
+    englishSlug: 'tier-list-maker',
     category: 'Création',
     title: 'Créateur de tier lists',
     description: 'Classe tes jeux, personnages ou consoles et exporte ton classement en PNG.',
@@ -25,6 +28,7 @@ export const toolCatalog = [
   },
   {
     slug: 'generateur-nom-personnage',
+    englishSlug: 'character-name-generator',
     category: 'Générateurs',
     title: 'Générateur de noms de personnages',
     description: 'Trouve un nom et un titre pour ton prochain personnage de jeu de rôle.',
@@ -33,6 +37,7 @@ export const toolCatalog = [
   },
   {
     slug: 'test-manette',
+    englishSlug: 'controller-tester',
     category: 'Périphériques',
     title: 'Testeur de manettes et de stick drift',
     description: 'Vérifie les boutons, les gâchettes et la position des sticks de ta manette.',
@@ -41,6 +46,7 @@ export const toolCatalog = [
   },
   {
     slug: 'generateur-nom-clan',
+    englishSlug: 'clan-name-generator',
     category: 'Générateurs',
     title: 'Générateur de noms de clans',
     description: 'Trouve un nom de clan et un tag court pour ton équipe ou ta guilde.',
@@ -49,6 +55,7 @@ export const toolCatalog = [
   },
   {
     slug: 'cout-par-heure-de-jeu',
+    englishSlug: 'game-cost-per-hour',
     category: 'Calculateurs',
     title: 'Calculateur de coût par heure de jeu',
     description: 'Estime ce que te coûte chaque heure de jeu en tenant compte des DLC et de la revente.',
@@ -57,6 +64,7 @@ export const toolCatalog = [
   },
   {
     slug: 'test-de-reflexes',
+    englishSlug: 'reaction-time-test',
     category: 'Performance',
     title: 'Test de réflexes',
     description: 'Réagis au signal vert sur cinq essais et compare ton meilleur temps à ta médiane.',
@@ -65,6 +73,7 @@ export const toolCatalog = [
   },
   {
     slug: 'choisir-son-prochain-jeu',
+    englishSlug: 'game-picker',
     category: 'Découverte',
     title: 'Sélecteur du prochain jeu',
     description: 'Ajoute les jeux de ta liste et laisse le hasard décider lequel lancer.',
@@ -73,6 +82,7 @@ export const toolCatalog = [
   },
   {
     slug: 'convertisseur-sensibilite-souris',
+    englishSlug: 'mouse-sensitivity-converter',
     category: 'Performance',
     title: 'Convertisseur de sensibilité souris',
     description: 'Convertis un réglage entre jeux ou entre deux DPI en conservant la même distance pour un tour complet.',
@@ -81,6 +91,7 @@ export const toolCatalog = [
   },
   {
     slug: 'calculateur-stockage-jeux',
+    englishSlug: 'game-storage-calculator',
     category: 'Calculateurs',
     title: 'Calculateur de stockage pour jeux',
     description: 'Vérifie si tes prochains jeux rentrent sur ton disque en gardant de la place pour les mises à jour.',
@@ -89,6 +100,7 @@ export const toolCatalog = [
   },
   {
     slug: 'generateur-bio-discord',
+    englishSlug: 'discord-bio-generator',
     category: 'Générateurs',
     title: 'Générateur de bio Discord',
     description: 'Crée une bio gaming courte à personnaliser et à copier dans ton profil Discord.',
@@ -99,6 +111,4 @@ export const toolCatalog = [
 
 export type ToolSlug = (typeof toolCatalog)[number]['slug']
 
-export function findTool(slug: string) {
-  return toolCatalog.find((tool) => tool.slug === slug)
-}
+

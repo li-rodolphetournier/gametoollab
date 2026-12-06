@@ -1,22 +1,14 @@
-import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
-import { SiteHeader } from './SiteHeader'
-import { SiteFooter } from './SiteFooter'
-import './styles.css'
+import type { Metadata } from 'next'
+import { siteUrl } from '../../tools/routes'
+import { PublicShell } from './PublicShell'
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title: { default: 'GameToolLab', template: '%s | GameToolLab' },
   description: 'Des outils pratiques pour les joueurs.',
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return (
-    <html lang="fr">
-      <body>
-        <SiteHeader />
-        {children}
-        <SiteFooter />
-      </body>
-    </html>
-  )
+  return <PublicShell language="fr">{children}</PublicShell>
 }

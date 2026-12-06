@@ -1,15 +1,17 @@
 'use client'
 
+import { useLanguage } from './LanguageProvider'
+
 import { useState } from 'react'
 
-function formatDuration(seconds: number) {
+function formatDuration(seconds: number, daysUnit: string) {
   const remaining = Math.ceil(seconds)
   const days = Math.floor(remaining / 86400)
   const hours = Math.floor((remaining % 86400) / 3600)
   const minutes = Math.floor((remaining % 3600) / 60)
   const secondsPart = remaining % 60
   return [
-    days && `${days} j`,
+    days && `${days} ${daysUnit}`,
     hours && `${hours} h`,
     minutes && `${minutes} min`,
     secondsPart && `${secondsPart} s`,
@@ -17,6 +19,7 @@ function formatDuration(seconds: number) {
 }
 
 export function DownloadCalculator() {
+  const { language, t } = useLanguage()
   const [size, setSize] = useState('80')
   const [sizeUnit, setSizeUnit] = useState('GB')
   const [speed, setSpeed] = useState('100')
@@ -27,32 +30,32 @@ export function DownloadCalculator() {
   const valid = megabytes > 0 && megabitsPerSecond > 0 && Number.isSafeInteger(Math.ceil(seconds))
 
   return (
-    <section className="panel" aria-label="Calcul du téléchargement">
+    <section className="panel" aria-label={t("Calcul du téléchargement")}>
       <div className="fields">
         <fieldset>
-          <legend>Taille du jeu</legend>
+          <legend>{t("Taille du jeu")}</legend>
           <div className="unit-field">
-            <input aria-label="Taille du jeu" type="number" min="0" step="any" value={size} onChange={(event) => setSize(event.target.value)} />
-            <select aria-label="Unité de taille" value={sizeUnit} onChange={(event) => setSizeUnit(event.target.value)}>
-              <option value="GB">Go</option><option value="MB">Mo</option>
+            <input aria-label={t("Taille du jeu")} type="number" min="0" step="any" value={size} onChange={(event) => setSize(event.target.value)} />
+            <select aria-label={t("Unité de taille")} value={sizeUnit} onChange={(event) => setSizeUnit(event.target.value)}>
+              <option value="GB">{t("Go")}</option><option value="MB">{t("Mo")}</option>
             </select>
           </div>
         </fieldset>
         <fieldset>
-          <legend>Vitesse de téléchargement</legend>
+          <legend>{t("Vitesse de téléchargement")}</legend>
           <div className="unit-field">
-            <input aria-label="Vitesse de téléchargement" type="number" min="0" step="any" value={speed} onChange={(event) => setSpeed(event.target.value)} />
-            <select aria-label="Unité de vitesse" value={speedUnit} onChange={(event) => setSpeedUnit(event.target.value)}>
-              <option value="Mbps">Mbit/s</option><option value="MBps">Mo/s</option>
+            <input aria-label={t("Vitesse de téléchargement")} type="number" min="0" step="any" value={speed} onChange={(event) => setSpeed(event.target.value)} />
+            <select aria-label={t("Unité de vitesse")} value={speedUnit} onChange={(event) => setSpeedUnit(event.target.value)}>
+              <option value="Mbps">{t("Mbit/s")}</option><option value="MBps">{t("Mo/s")}</option>
             </select>
           </div>
         </fieldset>
       </div>
       <div className="estimate">
-        <div>Temps estimé</div>
-        <output aria-live="polite">{valid ? formatDuration(seconds) : 'Renseigne deux valeurs positives'}</output>
+        <div>{t("Temps estimé")}</div>
+        <output aria-live="polite">{valid ? formatDuration(seconds, language === 'en' ? 'd' : 'j') : t("Renseigne deux valeurs positives")}</output>
       </div>
-      <p>Le calcul suppose une vitesse constante. Le Wi-Fi, les serveurs et l’installation du jeu peuvent rallonger l’attente.</p>
+      <p>{t("Le calcul suppose une vitesse constante. Le Wi-Fi, les serveurs et l’installation du jeu peuvent rallonger l’attente.")}</p>
     </section>
   )
 }

@@ -1,14 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useLanguage } from './LanguageProvider'
 
-const euros = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' })
-const hourlyEuros = new Intl.NumberFormat('fr-FR', {
-  style: 'currency',
-  currency: 'EUR',
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 4,
-})
+import { useState } from 'react'
 
 const inputs = [
   { id: 'price', label: 'Prix du jeu (€)', min: 0, step: 0.01 },
@@ -18,6 +12,9 @@ const inputs = [
 ] as const
 
 export function GameCostCalculator() {
+  const { language, t } = useLanguage()
+  const euros = new Intl.NumberFormat(language, { style: 'currency', currency: 'EUR' })
+  const hourlyEuros = new Intl.NumberFormat(language, { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 4 })
   const [values, setValues] = useState({ price: '60', extras: '', resale: '', hours: '30' })
   const price = Number(values.price)
   const extras = Number(values.extras)
@@ -29,10 +26,10 @@ export function GameCostCalculator() {
     && hours >= 0.01 && Number.isFinite(costPerHour)
 
   return (
-    <section className="panel" aria-label="Calcul du coût horaire">
+    <section className="panel" aria-label={t("Calcul du coût horaire")}>
       <div className="fields">
         {inputs.map(({ id, label, min, step }) => (
-          <label key={id}>{label}
+          <label key={id}>{t(label)}
             <input
               type="number" min={min} step={step} inputMode="decimal" value={values[id]}
               onChange={(event) => setValues({ ...values, [id]: event.target.value })}
@@ -41,13 +38,13 @@ export function GameCostCalculator() {
         ))}
       </div>
       <div className="estimate">
-        <div>Coût par heure de jeu</div>
+        <div>{t("Coût par heure de jeu")}</div>
         <output aria-live="polite">
-          {valid ? `${hourlyEuros.format(costPerHour)} / h` : 'Renseigne un prix et une durée valides'}
+          {valid ? `${hourlyEuros.format(costPerHour)} / h` : t("Renseigne un prix et une durée valides")}
         </output>
-        {valid && <p>Coût net total {euros.format(total)}</p>}
+        {valid && <p>{t('Coût net total {total}', { total: euros.format(total) })}</p>}
       </div>
-      <p>Le coût net correspond au prix du jeu et des achats liés, moins le montant récupéré à la revente.</p>
+      <p>{t("Le coût net correspond au prix du jeu et des achats liés, moins le montant récupéré à la revente.")}</p>
     </section>
   )
 }

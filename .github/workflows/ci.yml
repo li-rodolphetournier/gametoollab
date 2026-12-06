@@ -112,6 +112,40 @@ jobs:
             assert.ok((await page.text()).includes(content), slug + ' renders its widget')
           }
 
+          const englishTools = [
+            ['gaming-name-generator', 'Generate gaming names'],
+            ['download-time-calculator', 'Estimated time'],
+            ['tier-list-maker', 'Export ranking as PNG'],
+            ['character-name-generator', 'Generate character names'],
+            ['controller-tester', 'Start test'],
+            ['clan-name-generator', 'Generate clan names'],
+            ['game-cost-per-hour', 'Cost per hour of play'],
+            ['reaction-time-test', 'Start test'],
+            ['game-picker', 'Pick a game'],
+            ['mouse-sensitivity-converter', 'Equivalent sensitivity'],
+            ['game-storage-calculator', 'Storage summary'],
+            ['discord-bio-generator', 'Generate a Discord bio'],
+          ]
+
+          const englishHomeResponse = await request('/en')
+          assert.equal(englishHomeResponse.status, 200)
+          const englishHome = await englishHomeResponse.text()
+          assert.ok(englishHome.includes('<html lang="en"'))
+          assert.ok(home.includes('<html lang="fr"'))
+          assert.ok(englishHome.includes('Main navigation'))
+          for (const [index, [slug, content]] of englishTools.entries()) {
+            assert.ok(englishHome.includes('/en/tools/' + slug), slug + ' is linked on the English home page')
+            const page = await request('/en/tools/' + slug)
+            assert.equal(page.status, 200, slug)
+            const html = await page.text()
+            assert.ok(html.includes(content), slug + ' uses English controls')
+            assert.ok(html.includes('href="/outils/' + tools[index][0] + '"'), slug + ' switches back to the same French tool')
+          }
+
+          const sitemap = await request('/sitemap.xml')
+          assert.equal(sitemap.status, 200)
+          assert.ok((await sitemap.text()).includes('/en/tools/gaming-name-generator'))
+
           const catalog = await request('/api/tools?limit=' + (tools.length + 1), { cookie: adminCookie })
           assert.equal(catalog.status, 200)
           const { docs } = await catalog.json()
@@ -122,4 +156,5 @@ jobs:
           })
           assert.equal(unpublished.status, 200, await unpublished.text())
           assert.equal((await request('/outils/' + first.slug)).status, 404)
+          assert.equal((await request('/en/tools/' + englishTools[0][0])).status, 404)
           JS

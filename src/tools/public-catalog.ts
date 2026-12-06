@@ -1,12 +1,13 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 import { toolCatalog } from './catalog'
+import type { Language } from './translate'
 
-export async function publishedTools() {
+export async function publishedTools(language: Language) {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'tools',
-    locale: 'fr',
+    locale: language,
     fallbackLocale: false,
     overrideAccess: false,
     depth: 0,
@@ -21,6 +22,11 @@ export async function publishedTools() {
 
   return toolCatalog.flatMap((tool) => {
     const doc = docs.find((entry) => entry.slug === tool.slug)
-    return doc ? [{ ...tool, title: doc.title, description: doc.description ?? tool.description }] : []
+    if (!doc) return []
+    return [{
+      ...tool,
+      title: doc.title || (language === 'en' ? tool.englishTitle : tool.title),
+      description: doc.description ?? (language === 'en' ? tool.englishDescription : tool.description),
+    }]
   })
 }

@@ -1,5 +1,7 @@
 'use client'
 
+import { useLanguage } from './LanguageProvider'
+
 import { useState } from 'react'
 
 const limit = 190
@@ -12,6 +14,7 @@ const emojis = { chill: '🎮', ranked: '🎯', fun: '👾' }
 type Tone = keyof typeof lines
 
 export function DiscordBioGenerator() {
+  const { t } = useLanguage()
   const [tone, setTone] = useState<Tone>('chill')
   const [game, setGame] = useState('')
   const [role, setRole] = useState('')
@@ -21,53 +24,53 @@ export function DiscordBioGenerator() {
   const [feedback, setFeedback] = useState('')
 
   return (
-    <section className="panel" aria-label="Création d’une bio Discord">
+    <section className="panel" aria-label={t("Création d’une bio Discord")}>
       <form onSubmit={(event) => {
         event.preventDefault()
-        const text = lines[tone][variant % lines[tone].length]
+        const text = t(lines[tone][variant % lines[tone].length])
         setBio([
           emoji ? `${emojis[tone]} ${text}` : text,
-          game.trim() && `En jeu : ${game.trim()}`,
-          role.trim() && `Rôle : ${role.trim()}`,
+          game.trim() && t('En jeu : {game}', { game: game.trim() }),
+          role.trim() && t('Rôle : {role}', { role: role.trim() }),
         ].filter(Boolean).join('\n'))
         setVariant((current) => current + 1)
-        setFeedback('Bio générée. Tu peux modifier le texte.')
+        setFeedback(t("Bio générée. Tu peux modifier le texte."))
       }}>
         <div className="fields">
-          <label>Ambiance
+          <label>{t("Ambiance")}
             <select value={tone} onChange={(event) => setTone(event.target.value as Tone)}>
-              <option value="chill">Détente</option><option value="ranked">Compétitif</option><option value="fun">Humour</option>
+              <option value="chill">{t("Détente")}</option><option value="ranked">{t("Compétitif")}</option><option value="fun">{t("Humour")}</option>
             </select>
           </label>
-          <label>Jeu du moment (facultatif)
-            <input maxLength={50} value={game} onChange={(event) => setGame(event.target.value)} placeholder="Ex. Minecraft" />
+          <label>{t("Jeu du moment (facultatif)")}
+            <input maxLength={50} value={game} onChange={(event) => setGame(event.target.value)} placeholder={t("Ex. Minecraft")} />
           </label>
-          <label>Ton rôle (facultatif)
-            <input maxLength={42} value={role} onChange={(event) => setRole(event.target.value)} placeholder="Ex. Support" />
+          <label>{t("Ton rôle (facultatif)")}
+            <input maxLength={42} value={role} onChange={(event) => setRole(event.target.value)} placeholder={t("Ex. Support")} />
           </label>
           <label className="check-label">
             <input type="checkbox" checked={emoji} onChange={(event) => setEmoji(event.target.checked)} />
-            Ajouter un emoji
+            {t("Ajouter un emoji")}
           </label>
         </div>
-        <button className="button primary" type="submit">Générer une bio Discord</button>
+        <button className="button primary" type="submit">{t("Générer une bio Discord")}</button>
       </form>
       <div className="tool-result">
-        <label>Ta bio à personnaliser
+        <label>{t("Ta bio à personnaliser")}
           <textarea rows={4} maxLength={limit} value={bio} onChange={(event) => {
             setBio(event.target.value)
             setFeedback('')
           }} />
         </label>
-        <p>{bio.length} / {limit} caractères</p>
+        <p>{t('{count} / {limit} caractères', { count: bio.length, limit })}</p>
         <button type="button" className="button" disabled={!bio.trim()} onClick={async () => {
           try {
             await navigator.clipboard.writeText(bio)
-            setFeedback('Bio copiée.')
+            setFeedback(t("Bio copiée."))
           } catch {
-            setFeedback('Sélectionne le texte pour le copier manuellement.')
+            setFeedback(t("Sélectionne le texte pour le copier manuellement."))
           }
-        }}>Copier la bio</button>
+        }}>{t("Copier la bio")}</button>
       </div>
       <p role="status">{feedback}</p>
     </section>

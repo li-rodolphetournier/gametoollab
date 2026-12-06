@@ -1,5 +1,7 @@
 'use client'
 
+import { useLanguage } from './LanguageProvider'
+
 import { useState } from 'react'
 
 const tiers = [
@@ -43,7 +45,7 @@ async function drawEntry(ctx: CanvasRenderingContext2D, entry: Entry, x: number,
   ctx.fillText(entry.label, x + 7, y + (entry.image ? 64 : 43), 118)
 }
 
-async function exportRanking(entries: Entry[]) {
+async function exportRanking(entries: Entry[], title: string) {
   const columns = 5
   const rows = tiers.map((tier) => ({
     ...tier,
@@ -59,7 +61,7 @@ async function exportRanking(entries: Entry[]) {
   ctx.fillRect(0, 0, canvas.width, canvas.height)
   ctx.fillStyle = '#fff'
   ctx.font = 'bold 25px sans-serif'
-  ctx.fillText('Ma tier list · GameToolLab', 18, 38)
+  ctx.fillText(title, 18, 38)
 
   let y = 60
   for (const row of rows) {
@@ -88,6 +90,7 @@ async function exportRanking(entries: Entry[]) {
 }
 
 export function TierList() {
+  const { t } = useLanguage()
   const [entries, setEntries] = useState<Entry[]>([])
   const [label, setLabel] = useState('')
   const [file, setFile] = useState<File>()
@@ -100,7 +103,7 @@ export function TierList() {
     const name = label.trim()
     if (!name || entries.length >= maxEntries) return
     if (file && (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024)) {
-      setFeedback('Choisis une image PNG, JPEG ou WebP de 2 Mo maximum.')
+      setFeedback(t("Choisis une image PNG, JPEG ou WebP de 2 Mo maximum."))
       return
     }
 
@@ -111,9 +114,9 @@ export function TierList() {
       setLabel('')
       setFile(undefined)
       setFileInputKey((key) => key + 1)
-      setFeedback(`${name} ajouté.`)
+      setFeedback(t('{name} ajouté.', { name }))
     } catch {
-      setFeedback('Impossible de lire cette image.')
+      setFeedback(t("Impossible de lire cette image."))
     } finally {
       setAdding(false)
     }
@@ -122,10 +125,10 @@ export function TierList() {
   async function download() {
     setExporting(true)
     try {
-      await exportRanking(entries)
-      setFeedback('Image PNG prête.')
+      await exportRanking(entries, t('Ma tier list · GameToolLab'))
+      setFeedback(t("Image PNG prête."))
     } catch {
-      setFeedback('Impossible d’exporter le classement.')
+      setFeedback(t("Impossible d’exporter le classement."))
     } finally {
       setExporting(false)
     }
@@ -136,37 +139,37 @@ export function TierList() {
       <li className="tier-entry" key={entry.id}>
         {entry.image && <img src={entry.image} alt="" width={100} height={56} />}
         <strong>{entry.label}</strong>
-        <select aria-label={`Rang de ${entry.label}`} value={entry.rank} onChange={(event) => {
+        <select aria-label={t("Rang de {label}", { label: entry.label })} value={entry.rank} onChange={(event) => {
           const nextRank = event.target.value as Rank
           setEntries((items) => items.map((item) => item.id === entry.id ? { ...item, rank: nextRank } : item))
         }}>
-          <option value="pending">À classer</option>
+          <option value="pending">{t("À classer")}</option>
           {tiers.map((tier) => <option key={tier.id} value={tier.id}>{tier.id}</option>)}
         </select>
-        <button type="button" className="button remove" aria-label={`Retirer ${entry.label}`} onClick={() =>
+        <button type="button" className="button remove" aria-label={t("Retirer {name}", { name: entry.label })} onClick={() =>
           setEntries((items) => items.filter((item) => item.id !== entry.id))
-        }>Retirer</button>
+        }>{t("Retirer")}</button>
       </li>
     ))
   }
 
   return (
-    <section className="panel" aria-label="Créateur de tier lists">
+    <section className="panel" aria-label={t("Créateur de tier lists")}>
       <form onSubmit={(event) => { event.preventDefault(); void addEntry() }}>
         <div className="fields">
-          <label>Élément à classer
-            <input required maxLength={40} placeholder="Ex. Mon jeu préféré" value={label} onChange={(event) => setLabel(event.target.value)} />
+          <label>{t("Élément à classer")}
+            <input required maxLength={40} placeholder={t("Ex. Mon jeu préféré")} value={label} onChange={(event) => setLabel(event.target.value)} />
           </label>
-          <label>Image (facultative, 2 Mo max.)
+          <label>{t("Image (facultative, 2 Mo max.)")}
             <input key={fileInputKey} type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => setFile(event.target.files?.[0])} />
           </label>
         </div>
-        <button className="button primary" disabled={adding || entries.length >= maxEntries}>Ajouter</button>
+        <button className="button primary" disabled={adding || entries.length >= maxEntries}>{t("Ajouter")}</button>
       </form>
-      {entries.length >= maxEntries && <p>Le classement peut contenir jusqu’à {maxEntries} éléments.</p>}
+      {entries.length >= maxEntries && <p>{t('Le classement peut contenir jusqu’à {count} éléments.', { count: maxEntries })}</p>}
       <div className="tier-board">
         {tiers.map((tier) => (
-          <section className="tier-row" key={tier.id} aria-label={`Rang ${tier.id}`}>
+          <section className="tier-row" key={tier.id} aria-label={t("Rang {id}", { id: tier.id })}>
             <h2 style={{ backgroundColor: tier.color }}>{tier.id}</h2>
             <ul>{renderEntries(tier.id)}</ul>
           </section>
@@ -174,12 +177,12 @@ export function TierList() {
       </div>
       {entries.some((entry) => entry.rank === 'pending') && (
         <section className="pending">
-          <h2>À classer</h2>
+          <h2>{t("À classer")}</h2>
           <ul>{renderEntries('pending')}</ul>
         </section>
       )}
       <button type="button" className="button" disabled={exporting || !entries.some((entry) => entry.rank !== 'pending')} onClick={() => void download()}>
-        Exporter le classement en PNG
+        {t("Exporter le classement en PNG")}
       </button>
       <p role="status">{feedback}</p>
     </section>
