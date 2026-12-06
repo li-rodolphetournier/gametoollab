@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { Users } from './collections/Users'
 import { SiteLanguages } from './collections/SiteLanguages'
 import { Tools } from './collections/Tools'
+import { PublisherDetails } from './globals/PublisherDetails'
 import { SitemapSettings } from './globals/SitemapSettings'
 
 const secret = process.env.PAYLOAD_SECRET
@@ -21,7 +22,7 @@ export default buildConfig({
     importMap: { baseDir: resolve('src') },
   },
   collections: [Users, Tools, SiteLanguages],
-  globals: [SitemapSettings],
+  globals: [SitemapSettings, PublisherDetails],
   localization: {
     locales: ['fr', 'en'],
     defaultLocale: 'fr',

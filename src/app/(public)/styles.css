@@ -356,3 +356,22 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   .header-links { gap: .4rem; }
   .header-catalog { font-size: .79rem; }
 }
+
+.how-it-works { margin-block: 2rem; }
+.how-it-works ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; padding: 0; list-style: none; }
+.how-it-works li { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem; }
+.how-it-works h3 { font-size: 1.08rem; margin-bottom: .35rem; }
+.how-it-works p { color: var(--muted); }
+.information-page { max-width: 780px; }
+.information-page h1 { margin-bottom: 1rem; }
+.information-notice { border-inline-start: 3px solid var(--accent); color: var(--muted); padding: .5rem .85rem; margin-bottom: 1rem; }
+.information-panel section + section { border-top: 1px solid var(--line); margin-top: 1.3rem; padding-top: 1rem; }
+.information-panel h2 { font-size: 1.25rem; }
+.information-details { display: grid; gap: .7rem; }
+.information-details dt { font-weight: 750; }
+.information-details dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; color: var(--muted); }
+.information-multiline { white-space: pre-line; }
+.information-links, .site-footer .footer-legal ul { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+.information-links { margin-top: 1rem; color: var(--muted); }
+.footer-legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: .75rem; }
+@media (max-width: 720px) { .how-it-works ol { grid-template-columns: 1fr; } }

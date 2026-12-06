@@ -40,6 +40,14 @@ export async function HomePage({ language }: { language: SiteLanguage }) {
         )}
       </section>
 
+      <section className="how-it-works" aria-labelledby="how-title">
+        <h2 id="how-title">{t('Comment ça marche ?')}</h2>
+        <ol>
+          <li><h3>{t('Choisis un outil')}</h3><p>{t('Parcours les générateurs, les calculateurs ou les tests de performance selon ce que tu veux faire.')}</p></li>
+          <li><h3>{t('Renseigne tes paramètres')}</h3><p>{t('Entre tes valeurs pour obtenir une estimation, crée un classement ou branche une manette pour la tester.')}</p></li>
+          <li><h3>{t('Utilise ton résultat')}</h3><p>{t('Consulte le résultat, copie un texte ou exporte un classement selon l’outil. Tu peux commencer sans créer de compte.')}</p></li>
+        </ol>
+      </section>
       <section id="outils" className="catalog">
         <h2>{t("Les outils")}</h2>
         {tools.length === 0 && <p>{t("Aucun outil publié pour le moment.")}</p>}

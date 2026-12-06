@@ -146,6 +146,36 @@ jobs:
           assert.equal(sitemap.status, 200)
           assert.ok((await sitemap.text()).includes('/en/tools/gaming-name-generator'))
 
+          assert.ok(home.includes('Comment ça marche ?'))
+          assert.ok(englishHome.includes('How does it work?'))
+          for (const [path, title] of [
+            ['/mentions-legales', 'Mentions légales'],
+            ['/politique-de-confidentialite', 'Politique de confidentialité'],
+            ['/contact', 'Contact'],
+            ['/en/legal-notice', 'Legal notice'],
+            ['/en/privacy-policy', 'Privacy policy'],
+            ['/en/contact', 'Contact'],
+          ]) {
+            const response = await request(path)
+            assert.equal(response.status, 200, path)
+            const html = await response.text()
+            assert.ok(html.includes(title), path)
+            assert.ok(html.includes('noindex'), path + ' stays out of search until details are confirmed')
+          }
+
+          const publisher = await request('/api/globals/publisher-details', {
+            cookie: adminCookie,
+            body: {
+              confirmed: true, publisherAddress: '1 rue Exemple, 75000 Paris',
+              contactEmail: 'contact@example.test',
+            },
+          })
+          assert.equal(publisher.status, 200, await publisher.text())
+          const contact = await (await request('/contact')).text()
+          assert.ok(contact.includes('mailto:contact@example.test'))
+          assert.ok(contact.includes('1 rue Exemple'))
+          assert.ok((await (await request('/sitemap.xml')).text()).includes('<loc>https://gametoollab.com/contact</loc>'))
+
           const catalog = await request('/api/tools?limit=' + (tools.length + 1), { cookie: adminCookie })
           assert.equal(catalog.status, 200)
           const { docs } = await catalog.json()

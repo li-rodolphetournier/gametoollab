@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { informationHref, informationPages, type InformationPage } from '../../tools/information'
 import { catalogHref, homeHref } from '../../tools/routes'
 import { translate } from '../../tools/translate'
 import type { SiteLanguage } from '../../tools/site-languages'
@@ -24,6 +25,13 @@ export function SiteFooter({ language }: { language: SiteLanguage }) {
           <ul>
             <li><a href="https://www.game.fr/">Game.fr <span aria-hidden="true">↗</span></a></li>
             <li><Link href={catalogHref(language.code)}>{t("Tout le catalogue")}</Link></li>
+          </ul>
+        </nav>
+        <nav className="footer-legal" aria-label={t('Informations du site')}>
+          <ul>
+            {(Object.keys(informationPages) as InformationPage[]).map((page) => (
+              <li key={page}><Link href={informationHref(page, language.code)}>{t(informationPages[page].title)}</Link></li>
+            ))}
           </ul>
         </nav>
       </div>

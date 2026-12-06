@@ -21,6 +21,13 @@ export const SitemapSettings: GlobalConfig = {
       admin: { description: 'Ajoute les accueils français et anglais au sitemap.' },
     },
     {
+      name: 'includeInformationPages',
+      type: 'checkbox',
+      label: 'Inclure les pages d’information',
+      defaultValue: true,
+      admin: { description: 'Ajoute Contact, Mentions légales et Confidentialité lorsque leurs informations ont été confirmées.' },
+    },
+    {
       name: 'includeToolPages',
       type: 'checkbox',
       label: 'Inclure les outils publiés',

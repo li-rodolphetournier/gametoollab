@@ -1,3 +1,4 @@
+import { informationHref, informationPages, type InformationPage } from './information'
 import { toolCatalog, type ToolSlug } from './catalog'
 import type { Language } from './translate'
 
@@ -16,6 +17,8 @@ export function catalogHref(language: Language, section = 'outils') {
 }
 
 export function alternateHref(path: string, language: Language, target: Language) {
+  const page = (Object.keys(informationPages) as InformationPage[]).find((key) => informationHref(key, language) === path)
+  if (page) return informationHref(page, target)
   const tool = toolCatalog.find((entry) => toolHref(entry, language) === path)
   return tool ? toolHref(tool, target) : homeHref(target)
 }
