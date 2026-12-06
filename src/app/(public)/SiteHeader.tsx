@@ -10,8 +10,8 @@ import { toolSections } from '../../tools/navigation'
 // Positions: Générateurs, Texte, Calculateurs, Performance.
 // Adjust radiusX/radiusY to fit the logo and offsets to slide words along the curve.
 const menuArcs = [
-  { size: 'desktop', centerY: 82, radiusX: 120, radiusY: 89, offsets: [24, 42, 60, 85] },
-  { size: 'mobile', centerY: 80, radiusX: 108, radiusY: 88, offsets: [23, 42, 60, 86] },
+  { size: 'desktop', centerY: 82, radiusX: 120, radiusY: 89, offsets: [19, 38, 57, 81] },
+  { size: 'mobile', centerY: 80, radiusX: 108, radiusY: 88, offsets: [18, 37, 56, 81] },
 ] as const
 
 function menuArcPath(centerY: number, radiusX: number, radiusY: number) {
