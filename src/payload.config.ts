@@ -1,6 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { buildConfig } from 'payload'
 import { resolve } from 'node:path'
+import { migrations } from './migrations'
 import { Users } from './collections/Users'
 import { SiteLanguages } from './collections/SiteLanguages'
 import { Tools } from './collections/Tools'
@@ -16,7 +17,7 @@ if (!secret || secret.length < 32 || !connectionString) {
 
 export default buildConfig({
   secret,
-  db: postgresAdapter({ pool: { connectionString } }),
+  db: postgresAdapter({ pool: { connectionString }, prodMigrations: migrations }),
   admin: {
     user: Users.slug,
     importMap: { baseDir: resolve('src') },
