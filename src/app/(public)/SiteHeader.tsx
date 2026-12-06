@@ -51,11 +51,17 @@ export function SiteHeader() {
           <svg viewBox="0 0 328 192" preserveAspectRatio="none" aria-hidden="false">
             <defs>
               <path id="medallion-menu-curve" d="M 12,84 C 25,141 96,166 164,166 C 232,166 303,141 316,84" />
+              <path id="medallion-menu-left" d="M 46,98 C 51,132 83,158 130,167" />
+              <path id="medallion-menu-right" d="M 203,167 C 251,158 283,132 289,98" />
             </defs>
             {toolSections.slice(0, 4).map(({ id, title }, index) => (
               <a key={id} href={catalogHref(language, id)} aria-label={t(title)}>
-                <text dy={index === 0 || index === 3 ? -4 : undefined}>
-                  <textPath href="#medallion-menu-curve" startOffset={`${[22.5, 39, 56, 77.5][index]}%`} textAnchor="middle">{t(title)}</textPath>
+                <text>
+                  <textPath
+                    href={index === 0 ? '#medallion-menu-left' : index === 3 ? '#medallion-menu-right' : '#medallion-menu-curve'}
+                    startOffset={index === 0 || index === 3 ? '50%' : `${index === 1 ? 39 : 56}%`}
+                    textAnchor="middle"
+                  >{t(title)}</textPath>
                 </text>
               </a>
             ))}

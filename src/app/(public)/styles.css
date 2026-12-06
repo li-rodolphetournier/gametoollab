@@ -63,6 +63,14 @@ h1, h2, h3, h4, p { margin: 0; }
 .tool-intro { margin-block: .7rem 1.45rem; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: .9rem; padding: clamp(.85rem, 3vw, 1.75rem); }
 .panel p:not(:empty) { margin-top: .85rem; }
+.anagram-tool form > p { margin-block: .2rem 1rem; }
+.anagram-results { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
+.anagram-results h2 { font-size: 1.4rem; }
+.anagram-results h2 small { color: var(--muted); font-size: .85rem; }
+.anagram-results ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .55rem; padding: 0; list-style: none; }
+.anagram-results li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-width: 0; padding: .5rem; border: 1px solid var(--line); border-radius: .55rem; background: #0c1829; }
+.anagram-results li span { overflow-wrap: anywhere; }
+.anagram-results li .button { padding: .3rem .5rem; font-size: .85rem; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-bottom: 1rem; }
 label, legend { font-weight: 650; }
 label { display: grid; gap: .3rem; }

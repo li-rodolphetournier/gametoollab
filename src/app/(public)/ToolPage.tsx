@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import { DownloadCalculator } from '../../tools/DownloadCalculator'
+import { AnagramGenerator } from '../../tools/AnagramGenerator'
 import { DiscordBioGenerator } from '../../tools/DiscordBioGenerator'
 import { GameStorageCalculator } from '../../tools/GameStorageCalculator'
 import { MouseSensitivityConverter } from '../../tools/MouseSensitivityConverter'
@@ -35,6 +36,7 @@ const components = {
   'calculateur-stockage-jeux': GameStorageCalculator,
   'generateur-bio-discord': DiscordBioGenerator,
   'convertisseur-casse-texte': TextCaseConverter,
+  'generateur-anagrammes': AnagramGenerator,
   'generateur-lorem-ipsum': LoremIpsumGenerator,
   'generateur-texte-elfique': FantasyTextGenerator,
 }

@@ -44,3 +44,12 @@ les résultats organiques récupérés dans les dix premières positions. Le tab
 backlinks affiche jusqu’à 100 liens issus de l’index du fournisseur pour le statut
 choisi. Le volume de recherche et les scores propriétaires de difficulté ne sont
 pas calculés.
+
+## Nouveau générateur d’anagrammes
+
+Le générateur d’anagrammes figure dans la catégorie Texte après l’ajout de sa fiche
+Payload. Sur une base déjà créée, exécuter la commande idempotente suivante une fois :
+
+```powershell
+docker compose exec -e NODE_ENV=development app npm run payload -- run ./src/scripts/seed-tools.ts
+```

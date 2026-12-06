@@ -117,6 +117,12 @@ jobs:
           const [link] = seo.parseBacklinks('https://example.com/about/ | https://game.fr/ | Game.fr | nofollow | lost')
           assert.equal(link.follow, false)
           assert.equal(link.status, 'lost')
+          const anagrams = await import('./src/tools/anagrams.ts')
+          assert.ok(anagrams.dictionaryAnagrams('chien', 'fr', 1).includes('niche'))
+          assert.ok(anagrams.dictionaryAnagrams('listen', 'en', 1).includes('silent'))
+          for (const result of [...anagrams.dictionaryAnagrams('game tool', 'en'), ...anagrams.creativeAnagrams('game tool')]) {
+            assert.equal(anagrams.anagramLetters(result).split('').sort().join(''), 'aeglmoot')
+          }
           const home = await (await request('/')).text()
           assert.ok(home.includes('Navigation principale'))
           assert.ok(home.includes('src="/branding/gametoollab-logo.webp"'))
@@ -177,6 +183,7 @@ jobs:
             ['convertisseur-sensibilite-souris', '1.2727273'],
             ['calculateur-stockage-jeux', '105 Go libres'],
             ['generateur-bio-discord', 'Générer une bio Discord'],
+            ['generateur-anagrammes', 'Créer des anagrammes'],
             ['convertisseur-casse-texte', 'Transformation'],
             ['generateur-lorem-ipsum', 'RPG fantasy ipsum'],
             ['generateur-texte-elfique', 'Générer le texte'],
@@ -208,6 +215,7 @@ jobs:
             ['mouse-sensitivity-converter', 'Equivalent sensitivity'],
             ['game-storage-calculator', 'Storage summary'],
             ['discord-bio-generator', 'Generate a Discord bio'],
+            ['anagram-generator', 'Generate anagrams'],
             ['text-case-converter', 'Transformation'],
             ['lorem-ipsum-generator', 'Fantasy RPG ipsum'],
             ['fantasy-text-generator', 'Generate text'],

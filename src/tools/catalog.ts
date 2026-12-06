@@ -117,6 +117,15 @@ export const toolCatalog = [
     category: 'Texte',
   },
   {
+    slug: 'generateur-anagrammes',
+    englishSlug: 'anagram-generator',
+    category: 'Texte',
+    title: "Générateur d'anagrammes",
+    description: 'Trouve des anagrammes en français ou en anglais et invente des pseudos avec les mêmes lettres.',
+    englishTitle: 'Anagram generator',
+    englishDescription: 'Find exact French or English anagrams and create new names from the same letters.',
+  },
+  {
     slug: 'generateur-lorem-ipsum',
     englishSlug: 'lorem-ipsum-generator',
     title: 'Générateur de lorem ipsum',
