@@ -34,6 +34,13 @@ jobs:
         with:
           node-version: '24'
       - run: npm install
+      - name: Generate initial Payload migration
+        run: NODE_ENV=development npm run payload -- migrate:create initial-schema --skip-empty
+      - uses: actions/upload-artifact@v4
+        with:
+          name: initial-payload-migration
+          path: src/migrations/
+          if-no-files-found: error
       - run: npm run build
       - name: Validate local Compose configuration
         run: docker compose config --quiet
