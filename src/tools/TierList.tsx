@@ -215,21 +215,33 @@ export function TierList() {
     }
   }
 
+  function setEntryRank(id: string, rank: Rank) {
+    setEntries((items) => items.map((item) => item.id === id ? { ...item, rank } : item))
+  }
+
   function renderEntries(rank: Rank) {
     return entries.filter((entry) => entry.rank === rank).map((entry) => (
       <li className="tier-entry" key={entry.id}>
         {entry.image && <img src={entry.image} alt="" width={100} height={56} />}
         <strong>{entry.label}</strong>
-        <select aria-label={t("Rang de {label}", { label: entry.label })} value={entry.rank} onChange={(event) => {
-          const nextRank = event.target.value as Rank
-          setEntries((items) => items.map((item) => item.id === entry.id ? { ...item, rank: nextRank } : item))
-        }}>
+        <select aria-label={t("Rang de {label}", { label: entry.label })} value={entry.rank} onChange={(event) =>
+          setEntryRank(entry.id, event.target.value as Rank)
+        }>
           <option value="pending">{t("À classer")}</option>
           {tiers.map((tier) => <option key={tier.id} value={tier.id}>{tier.id}</option>)}
         </select>
-        <button type="button" className="button remove" aria-label={t("Retirer {name}", { name: entry.label })} onClick={() =>
-          setEntries((items) => items.filter((item) => item.id !== entry.id))
-        }>{t("Retirer")}</button>
+        <div className="tier-actions">
+          {rank !== 'pending' && (
+            <button type="button" className="button" aria-label={t("Retirer {name} du classement", { name: entry.label })} onClick={() => {
+              setEntryRank(entry.id, 'pending')
+              setFeedback(t("{name} est de nouveau à classer.", { name: entry.label }))
+            }}>{t("Retirer")}</button>
+          )}
+          <button type="button" className="button" aria-label={t("Effacer {name} de la tier list", { name: entry.label })} onClick={() => {
+            setEntries((items) => items.filter((item) => item.id !== entry.id))
+            setFeedback(t("{name} a été effacé de la tier list.", { name: entry.label }))
+          }}>{t("Effacer")}</button>
+        </div>
       </li>
     ))
   }
@@ -293,7 +305,7 @@ export function TierList() {
           ))}
         </div>
         {entries.some((entry) => entry.rank === 'pending') && (
-          <section className="pending">
+          <section className="pending" aria-label={t("À classer")}>
             <h2>{t("À classer")}</h2>
             <ul>{renderEntries('pending')}</ul>
           </section>
