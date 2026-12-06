@@ -2,7 +2,8 @@
 
 import { useLanguage } from './LanguageProvider'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { deleteTierList, readTierLists, saveTierList, type Entry, type Rank, type SavedList } from './tier-list-storage'
 
 const tiers = [
   { id: 'S', color: '#f48187' },
@@ -12,8 +13,7 @@ const tiers = [
   { id: 'D', color: '#a8dc99' },
 ] as const
 
-type Rank = (typeof tiers)[number]['id'] | 'pending'
-type Entry = { id: string; label: string; rank: Rank; image?: string }
+const emptyEntries: Entry[] = []
 const maxEntries = 24
 
 function readImage(file: File) {
@@ -61,7 +61,7 @@ async function exportRanking(entries: Entry[], title: string) {
   ctx.fillRect(0, 0, canvas.width, canvas.height)
   ctx.fillStyle = '#fff'
   ctx.font = 'bold 25px sans-serif'
-  ctx.fillText(title, 18, 38)
+  ctx.fillText(title, 18, 38, canvas.width - 36)
 
   let y = 60
   for (const row of rows) {
@@ -83,7 +83,9 @@ async function exportRanking(entries: Entry[], title: string) {
   if (!blob) throw new Error('Image export unavailable')
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
-  link.download = 'gametoollab-tier-list.png'
+  const filename = title.normalize('NFD').replace(/\p{M}/gu, '')
+    .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
+  link.download = `${filename || 'gametoollab-tier-list'}.png`
   link.href = url
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 30_000)
@@ -91,13 +93,92 @@ async function exportRanking(entries: Entry[], title: string) {
 
 export function TierList() {
   const { t } = useLanguage()
-  const [entries, setEntries] = useState<Entry[]>([])
+  const [library, setLibrary] = useState<SavedList[]>([])
+  const [reading, setReading] = useState(true)
+  const [writing, setWriting] = useState(false)
+  const [readError, setReadError] = useState(false)
+  const [current, setCurrent] = useState<SavedList>()
+  const [title, setTitle] = useState('')
+  const [entries, setEntries] = useState(emptyEntries)
   const [label, setLabel] = useState('')
   const [file, setFile] = useState<File>()
   const [fileInputKey, setFileInputKey] = useState(0)
   const [feedback, setFeedback] = useState('')
   const [adding, setAdding] = useState(false)
   const [exporting, setExporting] = useState(false)
+
+  const changed = title !== (current?.title ?? '') || entries !== (current?.entries ?? emptyEntries)
+  const canSwitch = !writing && !adding
+
+  useEffect(() => {
+    let active = true
+    void readTierLists().then(
+      (lists) => { if (active) setLibrary(lists) },
+      () => { if (active) setReadError(true) },
+    ).finally(() => { if (active) setReading(false) })
+    return () => { active = false }
+  }, [])
+
+  useEffect(() => {
+    if (!changed && !label && !file) return
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault()
+      event.returnValue = true
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [changed, label, file])
+
+  function open(list?: SavedList) {
+    if (list && list.id === current?.id) return
+    if ((changed || label || file) && !window.confirm(t('Abandonner les modifications en cours ?'))) return
+    setCurrent(list)
+    setTitle(list?.title ?? '')
+    setEntries(list?.entries ?? emptyEntries)
+    setLabel('')
+    setFile(undefined)
+    setFileInputKey((key) => key + 1)
+    setFeedback(list ? t('« {title} » ouverte.', { title: list.title }) : '')
+  }
+
+  async function save() {
+    const name = title.trim()
+    if (!name || reading || !canSwitch) return
+    const list = { id: current?.id ?? crypto.randomUUID(), title: name, entries, updatedAt: Date.now() }
+    setWriting(true)
+    try {
+      await saveTierList(list)
+      setLibrary((lists) => [list, ...lists.filter((item) => item.id !== list.id)])
+      setCurrent(list)
+      setTitle((value) => value === title ? name : value)
+      setFeedback(t('« {title} » sauvegardée.', { title: name }))
+    } catch {
+      setFeedback(t('Sauvegarde impossible. Vérifie l’espace disponible dans ton navigateur.'))
+    } finally {
+      setWriting(false)
+    }
+  }
+
+  async function remove(list: SavedList) {
+    if (!canSwitch || !window.confirm(t('Supprimer définitivement « {title} » ?', { title: list.title }))) return
+    setWriting(true)
+    try {
+      await deleteTierList(list.id)
+      setLibrary((lists) => lists.filter((item) => item.id !== list.id))
+      if (current?.id === list.id) {
+        setCurrent(undefined)
+        if (!changed && !label && !file) {
+          setTitle('')
+          setEntries(emptyEntries)
+        }
+      }
+      setFeedback(t('« {title} » supprimée.', { title: list.title }))
+    } catch {
+      setFeedback(t('Impossible de supprimer cette tier list.'))
+    } finally {
+      setWriting(false)
+    }
+  }
 
   async function addEntry() {
     const name = label.trim()
@@ -125,7 +206,7 @@ export function TierList() {
   async function download() {
     setExporting(true)
     try {
-      await exportRanking(entries, t('Ma tier list · GameToolLab'))
+      await exportRanking(entries, title.trim() || t('Ma tier list · GameToolLab'))
       setFeedback(t("Image PNG prête."))
     } catch {
       setFeedback(t("Impossible d’exporter le classement."))
@@ -155,35 +236,72 @@ export function TierList() {
 
   return (
     <section className="panel" aria-label={t("Créateur de tier lists")}>
-      <form onSubmit={(event) => { event.preventDefault(); void addEntry() }}>
-        <div className="fields">
-          <label>{t("Élément à classer")}
-            <input required maxLength={40} placeholder={t("Ex. Mon jeu préféré")} value={label} onChange={(event) => setLabel(event.target.value)} />
+      <section className="tier-library">
+        <h2>{t('Mes tier lists sauvegardées')}</h2>
+        <p>{t('Tes listes et leurs images sont stockées dans ce navigateur.')}</p>
+        <button type="button" className="button" disabled={!canSwitch} onClick={() => open()}>
+          {t('Nouvelle tier list')}
+        </button>
+        {reading && <p>{t('Chargement de tes tier lists…')}</p>}
+        {readError && <p role="alert">{t('Impossible de lire tes tier lists sauvegardées.')}</p>}
+        {!reading && !readError && library.length === 0 && <p>{t('Aucune tier list sauvegardée.')}</p>}
+        {library.length > 0 && (
+          <ul className="results">
+            {library.map((list) => (
+              <li key={list.id}>
+                <strong>{list.title}</strong>
+                <div className="tier-actions">
+                  <button type="button" className="button" disabled={!canSwitch || list.id === current?.id} onClick={() => open(list)} aria-label={t('Ouvrir {title}', { title: list.title })}>
+                    {list.id === current?.id ? t('Ouverte') : t('Ouvrir')}
+                  </button>
+                  <button type="button" className="button" disabled={!canSwitch} onClick={() => void remove(list)} aria-label={t('Supprimer {title}', { title: list.title })}>
+                    {t('Supprimer')}
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <fieldset disabled={writing}>
+        <form className="tier-title" onSubmit={(event) => { event.preventDefault(); void save() }}>
+          <label>{t('Titre de la tier list')}
+            <input required maxLength={80} placeholder={t('Ex. Mes jeux Switch préférés')} value={title} onChange={(event) => setTitle(event.target.value)} />
           </label>
-          <label>{t("Image (facultative, 2 Mo max.)")}
-            <input key={fileInputKey} type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => setFile(event.target.files?.[0])} />
-          </label>
+          <button type="submit" className="button primary" disabled={!title.trim() || !changed || reading || !canSwitch}>
+            {t('Sauvegarder la tier list')}
+          </button>
+        </form>
+        <form onSubmit={(event) => { event.preventDefault(); void addEntry() }}>
+          <div className="fields">
+            <label>{t("Élément à classer")}
+              <input required maxLength={40} placeholder={t("Ex. Mon jeu préféré")} value={label} onChange={(event) => setLabel(event.target.value)} />
+            </label>
+            <label>{t("Image (facultative, 2 Mo max.)")}
+              <input key={fileInputKey} type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => setFile(event.target.files?.[0])} />
+            </label>
+          </div>
+          <button className="button primary" disabled={adding || writing || entries.length >= maxEntries}>{t("Ajouter")}</button>
+        </form>
+        {entries.length >= maxEntries && <p>{t('Le classement peut contenir jusqu’à {count} éléments.', { count: maxEntries })}</p>}
+        <div className="tier-board">
+          {tiers.map((tier) => (
+            <section className="tier-row" key={tier.id} aria-label={t("Rang {id}", { id: tier.id })}>
+              <h2 style={{ backgroundColor: tier.color }}>{tier.id}</h2>
+              <ul>{renderEntries(tier.id)}</ul>
+            </section>
+          ))}
         </div>
-        <button className="button primary" disabled={adding || entries.length >= maxEntries}>{t("Ajouter")}</button>
-      </form>
-      {entries.length >= maxEntries && <p>{t('Le classement peut contenir jusqu’à {count} éléments.', { count: maxEntries })}</p>}
-      <div className="tier-board">
-        {tiers.map((tier) => (
-          <section className="tier-row" key={tier.id} aria-label={t("Rang {id}", { id: tier.id })}>
-            <h2 style={{ backgroundColor: tier.color }}>{tier.id}</h2>
-            <ul>{renderEntries(tier.id)}</ul>
+        {entries.some((entry) => entry.rank === 'pending') && (
+          <section className="pending">
+            <h2>{t("À classer")}</h2>
+            <ul>{renderEntries('pending')}</ul>
           </section>
-        ))}
-      </div>
-      {entries.some((entry) => entry.rank === 'pending') && (
-        <section className="pending">
-          <h2>{t("À classer")}</h2>
-          <ul>{renderEntries('pending')}</ul>
-        </section>
-      )}
-      <button type="button" className="button" disabled={exporting || !entries.some((entry) => entry.rank !== 'pending')} onClick={() => void download()}>
-        {t("Exporter le classement en PNG")}
-      </button>
+        )}
+        <button type="button" className="button" disabled={exporting || !entries.some((entry) => entry.rank !== 'pending')} onClick={() => void download()}>
+          {t("Exporter le classement en PNG")}
+        </button>
+      </fieldset>
       <p role="status">{feedback}</p>
     </section>
   )

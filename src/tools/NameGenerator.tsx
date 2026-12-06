@@ -1,55 +1,12 @@
 'use client'
 
+import { nameStyles } from './name-vocabulary'
 import { useLanguage } from './LanguageProvider'
 
 import { useState } from 'react'
 
-const usernameStyles = {
-  fantasy: {
-    prefixes: ['Astra', 'Lune', 'Sylve', 'Rune', 'Ombre', 'Éther', 'Draco', 'Brume'],
-    suffixes: ['Lame', 'Forge', 'Griffe', 'Garde', 'Flamme', 'Cendre', 'Éclat', 'Songe'],
-  },
-  arcade: {
-    prefixes: ['Pixel', 'Turbo', 'Combo', 'Retro', 'Neon', 'Bit', 'Glitch', 'Boost'],
-    suffixes: ['Dash', 'Rush', 'Spark', 'Wave', 'Loop', 'Jump', 'Shift', 'Bonus'],
-  },
-  competitive: {
-    prefixes: ['Clutch', 'Viper', 'Rift', 'Zero', 'Ace', 'Nova', 'Ghost', 'Storm'],
-    suffixes: ['Strike', 'Scope', 'Pulse', 'Fang', 'Vex', 'Core', 'Shot', 'Prime'],
-  },
-}
-
-const characterStyles = {
-  'Fantasy': {
-    prefixes: ['Aélis', 'Kaelor', 'Nym', 'Rhovan', 'Elara', 'Theryn', 'Maëlys', 'Vorik'],
-    suffixes: ['des Brumes', 'de Hautecombe', 'aux Mille Runes', 'du Val-Cendré', 'la Lame d’Argent', 'des Hautes Marches', 'du Bois Noir', 'des Étoiles'],
-  },
-  'Science-fiction': {
-    prefixes: ['Nova', 'Iona', 'Kaï', 'Soren', 'Lyra', 'Vega', 'Rin', 'Dax'],
-    suffixes: ['Voss', 'Méridian', 'Kestrel', 'Janus', 'Orion', 'Helix', 'Nadir', 'Sagan'],
-  },
-  'Médiéval': {
-    prefixes: ['Gautier', 'Isabeau', 'Milon', 'Aliénor', 'Renaud', 'Ysabelet', 'Perrin', 'Aubeline'],
-    suffixes: ['de Montfaucon', 'de Valmont', 'le Veilleur', 'de Rochebrune', 'des Landes', 'de Clairval', 'de l’Orme', 'du Gué'],
-  },
-}
-
-const clanStyles = {
-  'Compétitif': {
-    prefixes: ['Apex', 'Rival', 'Nova', 'Vortex', 'Iron', 'Pixel', 'Obsidian', 'Arc'],
-    suffixes: ['Squad', 'Command', 'Crew', 'Strike', 'Vanguard', 'Collective', 'Unit', 'Tactics'],
-  },
-  'Guilde fantasy': {
-    prefixes: ['Lune', 'Éclipse', 'Givre', 'Cendre', 'Émeraude', 'Griffe', 'Orage', 'Runes'],
-    suffixes: ['Sentinelles', 'Confrérie', 'Veilleurs', 'Garde', 'Pacte', 'Légion', 'Ordre', 'Serment'],
-  },
-  'Arcade et détente': {
-    prefixes: ['Turbo', 'Panda', 'Pixel', 'Potion', 'Combo', 'Biscuit', 'Loot', 'Mochi'],
-    suffixes: ['Club', 'Crew', 'Party', 'Riders', 'Brigade', 'Collectif', 'Gang', 'Squad'],
-  },
-}
-
-type WordSets = Record<string, { prefixes: string[]; suffixes: string[] }>
+type WordSet = { prefixes: string[]; suffixes: string[] }
+const batchSizes = [6, 12, 24] as const
 
 function clanTag(prefix: string, suffix: string) {
   return [prefix, suffix]
@@ -58,8 +15,12 @@ function clanTag(prefix: string, suffix: string) {
     .toUpperCase()
 }
 
-function suggestions(words: WordSets[string], keyword: string, kind: GeneratorKind) {
-  const clean = keyword.trim().replace(/[^\p{L}\p{N}]/gu, '')
+function suggestions(words: WordSet, keyword: string, kind: GeneratorKind, count: number) {
+  const clean = keyword.normalize('NFC').trim()
+    .replace(kind === 'username' ? /[^\p{L}\p{N}]/gu : /[^\p{L}\p{N} .’'-]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  const seen = new Set<string>()
   const candidates = (clean ? [clean] : words.prefixes).flatMap((prefix) =>
     words.suffixes.map((suffix) => ({
       name: kind === 'username' ? prefix + suffix : `${prefix} ${suffix}`,
@@ -73,7 +34,12 @@ function suggestions(words: WordSets[string], keyword: string, kind: GeneratorKi
     candidates[index] = candidates[random]
     candidates[random] = current
   }
-  return candidates.slice(0, 6)
+  return candidates.filter(({ name }) => {
+    const key = name.toLowerCase()
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  }).slice(0, count)
 }
 
 type GeneratorKind = 'username' | 'character' | 'clan'
@@ -83,22 +49,16 @@ const configs = {
     title: 'Générateur de pseudos',
     action: 'Générer des pseudos',
     placeholder: 'Ex. dragon',
-    labels: { fantasy: 'Fantasy', arcade: 'Arcade', competitive: 'Compétitif' } as Record<string, string>,
-    words: usernameStyles,
   },
   character: {
     title: 'Générateur de noms de personnages',
     action: 'Générer des noms de personnages',
     placeholder: 'Ex. Aélis',
-    labels: {} as Record<string, string>,
-    words: characterStyles,
   },
   clan: {
     title: 'Générateur de noms de clans',
     action: 'Générer des noms de clans',
     placeholder: 'Ex. Nova',
-    labels: {} as Record<string, string>,
-    words: clanStyles,
   },
 }
 
@@ -117,8 +77,9 @@ export function ClanNameGenerator() {
 function Generator({ kind }: { kind: GeneratorKind }) {
   const { t } = useLanguage()
   const config = configs[kind]
-  const words: WordSets = config.words
-  const [style, setStyle] = useState(Object.keys(words)[0])
+  const styles: Record<string, WordSet> = nameStyles[kind]
+  const [style, setStyle] = useState(Object.keys(styles)[0])
+  const [count, setCount] = useState<number>(12)
   const [keyword, setKeyword] = useState('')
   const [names, setNames] = useState<ReturnType<typeof suggestions>>([])
   const [feedback, setFeedback] = useState('')
@@ -136,17 +97,27 @@ function Generator({ kind }: { kind: GeneratorKind }) {
     <section className="panel" aria-label={t(config.title)}>
       <form onSubmit={(event) => {
         event.preventDefault()
-        setNames(suggestions({ ...words[style], suffixes: words[style].suffixes.map((suffix) => t(suffix)) }, keyword, kind))
-        setFeedback(t("Six nouvelles suggestions."))
+        const words = styles[style]
+        const generated = suggestions({
+          prefixes: words.prefixes.map((prefix) => t(prefix)),
+          suffixes: words.suffixes.map((suffix) => t(suffix)),
+        }, keyword, kind, count)
+        setNames(generated)
+        setFeedback(t('{count} suggestions générées.', { count: generated.length }))
       }}>
         <div className="fields">
-          <label>Style
+          <label>{t('Style')}
             <select value={style} onChange={(event) => setStyle(event.target.value)}>
-              {Object.keys(words).map((value) => <option key={value} value={value}>{t(config.labels[value] ?? value)}</option>)}
+              {Object.keys(styles).map((value) => <option key={value} value={value}>{t(value)}</option>)}
             </select>
           </label>
           <label>{t("Mot à intégrer (facultatif)")}
-            <input maxLength={14} placeholder={t(config.placeholder)} value={keyword} onChange={(event) => setKeyword(event.target.value)} />
+            <input maxLength={24} placeholder={t(config.placeholder)} value={keyword} onChange={(event) => setKeyword(event.target.value)} />
+          </label>
+          <label>{t('Nombre de suggestions')}
+            <select value={count} onChange={(event) => setCount(Number(event.target.value))}>
+              {batchSizes.map((size) => <option key={size} value={size}>{size}</option>)}
+            </select>
           </label>
         </div>
         <button className="button primary" type="submit">{t(config.action)}</button>

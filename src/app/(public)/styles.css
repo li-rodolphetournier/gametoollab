@@ -404,3 +404,66 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 .seo-summary strong { display: block; color: var(--accent); font-size: 1.2rem; }
 .seo-summary h3 { font-size: .95rem; }
 .seo-summary ul { padding-inline-start: 1rem; margin-block: .4rem 0; font-size: .85rem; }
+
+.tier-library {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.tier-title {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.tier-title label {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.tier-title .button {
+  justify-self: start;
+}
+
+.tier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tier-library .results li {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+.text-input, .text-result {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.text-input label, .text-result label {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.text-input textarea, .text-result textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.text-input textarea:focus-visible, .text-result textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.text-result .button {
+  justify-self: start;
+}

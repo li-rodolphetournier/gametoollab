@@ -12,6 +12,7 @@ import { ReactionTest } from '../../tools/ReactionTest'
 import { GamepadTester } from '../../tools/GamepadTester'
 import { CharacterNameGenerator, ClanNameGenerator, NameGenerator } from '../../tools/NameGenerator'
 import { SeoTool } from '../../tools/SeoTool'
+import { FantasyTextGenerator, LoremIpsumGenerator, TextCaseConverter } from '../../tools/TextTools'
 import { TierList } from '../../tools/TierList'
 import { toolCatalog } from '../../tools/catalog'
 import { publishedTools } from '../../tools/public-catalog'
@@ -35,6 +36,9 @@ const components = {
   'calculateur-stockage-jeux': GameStorageCalculator,
   'generateur-bio-discord': DiscordBioGenerator,
   'analyse-serp-backlinks': SeoTool,
+  'convertisseur-casse-texte': TextCaseConverter,
+  'generateur-lorem-ipsum': LoremIpsumGenerator,
+  'generateur-texte-elfique': FantasyTextGenerator,
 }
 
 const getTool = cache(async (slug: string, language: SiteLanguage) => {

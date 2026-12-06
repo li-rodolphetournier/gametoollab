@@ -114,10 +114,25 @@ jobs:
           assert.ok(home.includes('Ouvrir le menu'))
           assert.ok(home.includes('site-footer'))
           assert.ok(home.includes('id="generateurs"'))
+          assert.ok(home.includes('id="texte"'))
+          const text = await import('./src/tools/text-content.ts')
+          assert.equal(text.convertCase("à l’école\nligne 2", 'MAJUSCULES', 'fr'), "À L’ÉCOLE\nLIGNE 2")
+          assert.equal(text.loremIpsum(3).split('\n\n').length, 3)
+          for (const language of Object.keys(text.fantasyLanguages)) {
+            assert.equal(text.fantasyText(5, language).split('\n\n').length, 5)
+          }
+          const { nameStyles } = await import('./src/tools/name-vocabulary.ts')
+          for (const styles of Object.values(nameStyles)) {
+            assert.equal(Object.keys(styles).length, 8)
+            for (const { prefixes, suffixes } of Object.values(styles)) {
+              assert.equal(new Set(prefixes).size, 16)
+              assert.equal(new Set(suffixes).size, 24)
+            }
+          }
           const tools = [
             ['generateur-pseudo-gaming', 'Générer des pseudos'],
             ['calculateur-temps-telechargement', '1 h 46 min 40 s'],
-            ['createur-tier-list', 'Exporter le classement en PNG'],
+            ['createur-tier-list', 'Mes tier lists sauvegardées'],
             ['generateur-nom-personnage', 'Générer des noms de personnages'],
             ['test-manette', 'Démarrer le test'],
             ['generateur-nom-clan', 'Générer des noms de clans'],
@@ -128,6 +143,9 @@ jobs:
             ['calculateur-stockage-jeux', '105 Go libres'],
             ['generateur-bio-discord', 'Générer une bio Discord'],
             ['analyse-serp-backlinks', 'Mots-clés et SERP'],
+            ['convertisseur-casse-texte', 'Transformation'],
+            ['generateur-lorem-ipsum', 'Générer le lorem ipsum'],
+            ['generateur-texte-elfique', 'Générer le texte'],
           ]
 
           for (const [slug, content] of tools) {
@@ -140,7 +158,7 @@ jobs:
           const englishTools = [
             ['gaming-name-generator', 'Generate gaming names'],
             ['download-time-calculator', 'Estimated time'],
-            ['tier-list-maker', 'Export ranking as PNG'],
+            ['tier-list-maker', 'My saved tier lists'],
             ['character-name-generator', 'Generate character names'],
             ['controller-tester', 'Start test'],
             ['clan-name-generator', 'Generate clan names'],
@@ -151,6 +169,9 @@ jobs:
             ['game-storage-calculator', 'Storage summary'],
             ['discord-bio-generator', 'Generate a Discord bio'],
             ['serp-backlink-analyzer', 'Keywords and SERP'],
+            ['text-case-converter', 'Transformation'],
+            ['lorem-ipsum-generator', 'Generate lorem ipsum'],
+            ['fantasy-text-generator', 'Generate text'],
           ]
 
           const englishHomeResponse = await request('/en')

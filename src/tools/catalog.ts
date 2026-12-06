@@ -116,6 +116,33 @@ export const toolCatalog = [
     englishTitle: 'SERP and backlink analyzer',
     englishDescription: 'Review Google results, check page metadata and explore a website’s incoming links.',
   },
+  {
+    slug: 'convertisseur-casse-texte',
+    englishSlug: 'text-case-converter',
+    title: 'Convertisseur de casse',
+    description: 'Passe ton texte en majuscules, minuscules, casse de phrase ou avec une majuscule à chaque mot.',
+    englishTitle: 'Text case converter',
+    englishDescription: 'Change text to uppercase, lowercase, sentence case or capitalize every word.',
+    category: 'Texte',
+  },
+  {
+    slug: 'generateur-lorem-ipsum',
+    englishSlug: 'lorem-ipsum-generator',
+    title: 'Générateur de lorem ipsum',
+    description: 'Crée jusqu’à dix paragraphes de texte de remplissage pour tes maquettes.',
+    englishTitle: 'Lorem ipsum generator',
+    englishDescription: 'Generate up to ten paragraphs of placeholder text for your designs.',
+    category: 'Texte',
+  },
+  {
+    slug: 'generateur-texte-elfique',
+    englishSlug: 'fantasy-text-generator',
+    title: 'Générateur de texte elfique et fantastique',
+    description: 'Crée des paragraphes en elfique imaginaire ou dans un style nain, draconique ou astral pour tes univers de fiction.',
+    englishTitle: 'Elvish and fantasy text generator',
+    englishDescription: 'Create paragraphs in an invented Elvish, Dwarven, Draconic or Astral style for your fictional worlds.',
+    category: 'Texte',
+  },
 ] as const
 
 export type ToolSlug = (typeof toolCatalog)[number]['slug']
