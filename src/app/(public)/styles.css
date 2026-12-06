@@ -232,10 +232,6 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   width: min(292px, calc(100% - 24px));
   height: 192px;
   transform: translateX(-50%);
-  border: 1px solid #4889b9;
-  border-radius: 50%;
-  background: #0a1422;
-  box-shadow: 0 8px 18px #020a16a6;
 }
 .medallion-brand {
   position: absolute;
@@ -243,6 +239,7 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   display: grid;
   place-items: center;
   border-radius: 50%;
+  background: #000;
 }
 .medallion-logo {
   display: block;
@@ -461,3 +458,4 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 .text-result .button {
   justify-self: start;
 }
+
