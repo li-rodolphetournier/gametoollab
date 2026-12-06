@@ -10,8 +10,8 @@ import { toolSections } from '../../tools/navigation'
 // Positions along each arc: Générateurs, Texte, Calculateurs, Performance.
 // Change offsets to slide a label; change the ellipse radii to adjust its distance from the logo.
 const menuArcs = [
-  { size: 'desktop', path: 'M 44,82 A 120,89 0 0 0 164,171 A 120,89 0 0 0 284,82', offsets: [26, 43, 59, 80] },
-  { size: 'mobile', path: 'M 56,80 A 108,88 0 0 0 164,168 A 108,88 0 0 0 272,80', offsets: [25, 43, 59, 80] },
+  { size: 'desktop', path: 'M 44,82 A 120,89 0 0 0 164,171 A 120,89 0 0 0 284,82', offsets: [24, 42, 60, 85] },
+  { size: 'mobile', path: 'M 56,80 A 108,88 0 0 0 164,168 A 108,88 0 0 0 272,80', offsets: [23, 42, 60, 86] },
 ] as const
 
 export function SiteHeader() {

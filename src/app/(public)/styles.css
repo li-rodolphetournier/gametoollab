@@ -266,7 +266,7 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 .nav-arc a { pointer-events: visiblePainted; cursor: pointer; }
 .nav-arc text {
   fill: var(--text);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 780;
   text-transform: uppercase;
 }
@@ -310,7 +310,7 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   .medallion-brand { inset: 2px 38px 28px; }
   .nav-arc-desktop { display: none; }
   .nav-arc-mobile { display: block; }
-  .nav-arc text { font-size: 10px; }
+  .nav-arc text { font-size: 9px; }
   .footer-inner { grid-template-columns: 1fr; }
 }
 
