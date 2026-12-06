@@ -20,10 +20,9 @@ export function SiteFooter({ language }: { language: SiteLanguage }) {
             {toolSections.map(({ id, title }) => <li key={id}><Link href={catalogHref(language.code, id)}>{t(title)}</Link></li>)}
           </ul>
         </nav>
-        <nav aria-label={t("L’écosystème Game.fr")}>
+        <nav aria-label={t("À découvrir")}>
           <h2>{t("À découvrir")}</h2>
           <ul>
-            <li><a href="https://www.game.fr/">Game.fr <span aria-hidden="true">↗</span></a></li>
             <li><Link href={catalogHref(language.code)}>{t("Tout le catalogue")}</Link></li>
           </ul>
         </nav>
