@@ -200,7 +200,7 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   .storage-games li button { justify-self: start; }
 }
 
-.site-header { position: relative; min-height: 184px; }
+.site-header { position: relative; min-height: 208px; }
 .site-topbar {
   height: 96px;
   background: radial-gradient(ellipse at 50% 108%, #13365c, transparent 65%), #0c1726;
@@ -230,7 +230,7 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   position: absolute;
   inset: 12px auto auto 50%;
   width: min(328px, calc(100% - 24px));
-  height: 171px;
+  height: 192px;
   transform: translateX(-50%);
   border: 1px solid #4889b9;
   border-radius: 50%;
@@ -239,50 +239,41 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 }
 .medallion-brand {
   position: absolute;
-  inset: 7px 23px 34px;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: .45rem;
-  border: 1px solid #315e86;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 35%, #123557, #0a1729 72%);
-  font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
-  font-size: clamp(1.7rem, 3.5vw, 2.45rem);
-  font-weight: 850;
-  letter-spacing: -.075em;
-  line-height: 1.05;
-  text-decoration: none;
-  text-shadow: 0 0 22px #247dff66;
-}
-.brand-accent { color: var(--accent); }
-.brand-mark {
+  inset: 5px 48px 39px;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 19px;
-  border: 1px solid var(--accent);
-  border-radius: 8px 8px 12px 12px;
-  color: var(--accent);
-  font: 800 12px/1 system-ui, sans-serif;
-  letter-spacing: 1px;
+  border-radius: 50%;
+}
+.medallion-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+.nav-arc {
+  position: absolute;
+  inset: auto 13px 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .2rem;
 }
 .nav-arc a {
-  position: absolute;
   display: grid;
-  min-height: 26px;
+  min-height: 29px;
   place-items: center;
-  font-size: .68rem;
+  font-size: .64rem;
   font-weight: 780;
-  letter-spacing: .015em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-align: center;
   text-transform: uppercase;
   text-decoration: none;
 }
 .nav-arc a:hover, .header-catalog:hover, .site-footer a:hover { color: var(--accent); }
-.nav-arc a:nth-child(1) { left: 0; top: 61%; transform: rotate(38deg); }
-.nav-arc a:nth-child(2) { left: 23%; top: 81%; transform: rotate(13deg); }
-.nav-arc a:nth-child(3) { right: 21%; top: 81%; transform: rotate(-13deg); }
-.nav-arc a:nth-child(4) { right: 2%; top: 64%; transform: rotate(-39deg); }
+.nav-arc a:first-child { transform: translateY(-7px) rotate(18deg); }
+.nav-arc a:last-child { transform: translateY(-7px) rotate(-18deg); }
 .menu-drawer {
   position: fixed;
   inset: 0 auto 0 0;
@@ -315,15 +306,12 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 .footer-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .6rem; }
 
 @media (max-width: 660px) {
-  .site-header { min-height: 199px; }
+  .site-header { min-height: 224px; }
   .site-topbar, .header-inner { height: 58px; min-height: 58px; }
-  .header-medallion { inset-block-start: 58px; width: min(292px, calc(100% - 24px)); height: 140px; }
-  .medallion-brand { inset: 5px 22px 29px; }
-  .nav-arc a { font-size: .58rem; }
-  .nav-arc a:nth-child(1) { left: 0; top: 60%; }
-  .nav-arc a:nth-child(2) { left: 23%; top: 79%; }
-  .nav-arc a:nth-child(3) { right: 21%; top: 79%; }
-  .nav-arc a:nth-child(4) { right: 1%; top: 61%; }
+  .header-medallion { inset-block-start: 58px; width: min(292px, calc(100% - 24px)); height: 162px; }
+  .medallion-brand { inset: 5px 40px 34px; }
+  .nav-arc { inset-inline: 9px; inset-block-end: 7px; }
+  .nav-arc a { font-size: .57rem; }
   .footer-inner { grid-template-columns: 1fr; }
 }
 

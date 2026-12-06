@@ -45,8 +45,7 @@ export function SiteHeader() {
       </div>
       <div className="header-medallion">
         <Link className="medallion-brand" href={homeHref(language)} aria-label={t("GameToolLab — accueil")}>
-          <span className="brand-mark" aria-hidden="true">+ ··</span>
-          <span>Game<span className="brand-accent">Tool</span>Lab</span>
+          <img className="medallion-logo" src="/branding/gametoollab-logo.webp" alt="" width={496} height={404} fetchPriority="high" />
         </Link>
         <nav className="nav-arc" aria-label={t("Navigation principale")}>
           {toolSections.slice(0, 4).map(({ id, title }) => (
