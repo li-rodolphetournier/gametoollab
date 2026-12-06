@@ -55,7 +55,7 @@ export function SiteHeader() {
             {toolSections.slice(0, 4).map(({ id, title }, index) => (
               <a key={id} href={catalogHref(language, id)} aria-label={t(title)}>
                 <text>
-                  <textPath href="#medallion-menu-curve" startOffset={`${18 + index * 21.3}%`} textAnchor="middle">{t(title)}</textPath>
+                  <textPath href="#medallion-menu-curve" startOffset={`${[21, 39, 61, 79][index]}%`} textAnchor="middle">{t(title)}</textPath>
                 </text>
               </a>
             ))}
