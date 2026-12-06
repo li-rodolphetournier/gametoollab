@@ -11,7 +11,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Le build compile le CMS. Cette URL pointe vers un service PostgreSQL �ph�m�re.
+      # Le build compile le CMS. Cette URL pointe vers un service PostgreSQL éphémère.
       DATABASE_URI: postgresql://gametoollab:gametoollab@localhost:5432/gametoollab
       PAYLOAD_SECRET: ci-fixture-key-only-for-builds-00000000
     services:
@@ -129,7 +129,7 @@ jobs:
           assert.ok(home.includes('id="generateurs"'))
           assert.ok(home.includes('id="texte"'))
           const text = await import('./src/tools/text-content.ts')
-          assert.equal(text.convertCase("� l'�cole\nligne 2", 'MAJUSCULES', 'fr'), "� L'�COLE\nLIGNE 2")
+          assert.equal(text.convertCase("à l’école\nligne 2", 'MAJUSCULES', 'fr'), "À L’ÉCOLE\nLIGNE 2")
           assert.ok(text.loremIpsum(3).startsWith('Lorem ipsum dolor sit amet,'))
           assert.equal(Object.keys(text.ipsumStyles).length, 62)
           assert.deepEqual(text.ipsumStyleGroups.map(({ styles }) => styles.length), [9, 18, 18, 17])
@@ -165,22 +165,22 @@ jobs:
             }
           }
           const tools = [
-            ['generateur-pseudo-gaming', 'G�n�rer des pseudos'],
+            ['generateur-pseudo-gaming', 'Générer des pseudos'],
             ['calculateur-temps-telechargement', '1 h 46 min 40 s'],
-            ['createur-tier-list', 'Mes tier lists sauvegard�es'],
-            ['generateur-nom-personnage', 'G�n�rer des noms de personnages'],
-            ['test-manette', 'D�marrer le test'],
-            ['generateur-nom-clan', 'G�n�rer des noms de clans'],
-            ['cout-par-heure-de-jeu', 'Co�t par heure de jeu'],
-            ['test-de-reflexes', 'D�marrer le test'],
+            ['createur-tier-list', 'Mes tier lists sauvegardées'],
+            ['generateur-nom-personnage', 'Générer des noms de personnages'],
+            ['test-manette', 'Démarrer le test'],
+            ['generateur-nom-clan', 'Générer des noms de clans'],
+            ['cout-par-heure-de-jeu', 'Coût par heure de jeu'],
+            ['test-de-reflexes', 'Démarrer le test'],
             ['choisir-son-prochain-jeu', 'Tirer un jeu'],
             ['convertisseur-sensibilite-souris', '1.2727273'],
             ['calculateur-stockage-jeux', '105 Go libres'],
-            ['generateur-bio-discord', 'G�n�rer une bio Discord'],
-            ['analyse-serp-backlinks', 'Mots-cl�s et SERP'],
+            ['generateur-bio-discord', 'Générer une bio Discord'],
+            ['analyse-serp-backlinks', 'Mots-clés et SERP'],
             ['convertisseur-casse-texte', 'Transformation'],
             ['generateur-lorem-ipsum', 'RPG fantasy ipsum'],
-            ['generateur-texte-elfique', 'G�n�rer le texte'],
+            ['generateur-texte-elfique', 'Générer le texte'],
           ]
 
           for (const [slug, content] of tools) {
@@ -190,7 +190,7 @@ jobs:
             const html = await page.text()
             assert.ok(html.includes(content), slug + ' renders its widget')
             if (slug === 'generateur-lorem-ipsum') {
-              for (const label of ['Films des ann�es 80', 'Anim�s et mangas', 'S�ries TV', 'Retour vers le futur', 'Naruto', 'Hokuto no Ken']) {
+              for (const label of ['Films des années 80', 'Animés et mangas', 'Séries TV', 'Retour vers le futur', 'Naruto', 'Hokuto no Ken']) {
                 assert.ok(html.includes(label), label)
               }
             }
@@ -239,11 +239,11 @@ jobs:
           assert.equal(sitemap.status, 200)
           assert.ok((await sitemap.text()).includes('/en/tools/gaming-name-generator'))
 
-          assert.ok(home.includes('Comment �a marche ?'))
+          assert.ok(home.includes('Comment ça marche ?'))
           assert.ok(englishHome.includes('How does it work?'))
           for (const [path, title] of [
-            ['/mentions-legales', 'Mentions l�gales'],
-            ['/politique-de-confidentialite', 'Politique de confidentialit�'],
+            ['/mentions-legales', 'Mentions légales'],
+            ['/politique-de-confidentialite', 'Politique de confidentialité'],
             ['/contact', 'Contact'],
             ['/en/legal-notice', 'Legal notice'],
             ['/en/privacy-policy', 'Privacy policy'],
@@ -276,13 +276,13 @@ jobs:
           const first = docs.find((doc) => doc.slug === tools[0][0])
           const template = await request('/translation-template.json')
           assert.equal(template.status, 200)
-          assert.equal((await template.json())['D�marrer le test'], 'Start test')
+          assert.equal((await template.json())['Démarrer le test'], 'Start test')
 
           const languageResponse = await request('/api/site-languages', {
             cookie: adminCookie,
             body: {
               code: 'de', name: 'Deutsch', enabled: true, direction: 'ltr',
-              translations: { 'Tous les outils': 'Alle Werkzeuge', 'Temps estim�': 'Gesch�tzte Zeit' },
+              translations: { 'Tous les outils': 'Alle Werkzeuge', 'Temps estimé': 'Geschätzte Zeit' },
             },
           })
           const languageData = await languageResponse.json()
@@ -306,7 +306,7 @@ jobs:
           assert.equal(germanDownload.status, 200)
           const germanHtml = await germanDownload.text()
           assert.ok(germanHtml.includes('Downloadzeit-Rechner'))
-          assert.ok(germanHtml.includes('Gesch�tzte Zeit'))
+          assert.ok(germanHtml.includes('Geschätzte Zeit'))
           const allLanguagesSitemap = await (await request('/sitemap.xml')).text()
           assert.ok(allLanguagesSitemap.includes('<loc>https://gametoollab.com/de</loc>'))
           assert.ok(allLanguagesSitemap.includes('/de/tools/download-time-calculator'))

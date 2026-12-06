@@ -12,7 +12,7 @@ export function SeoAdminView({ initPageResult }: AdminViewServerProps) {
     <Gutter>
       <main className="seo-admin">
         <h1>Analyse SEO</h1>
-        <p>Recherche de mots-cl�s, r�sultats Google, backlinks et audit HTML.</p>
+        <p>Recherche de mots-clés, résultats Google, backlinks et audit HTML.</p>
         <SeoWorkspace live={live} />
       </main>
     </Gutter>

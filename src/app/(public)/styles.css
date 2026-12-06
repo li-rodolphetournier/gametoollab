@@ -429,3 +429,4 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 .text-result .button {
   justify-self: start;
 }
+
