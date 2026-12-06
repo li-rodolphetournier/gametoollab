@@ -1,0 +1,375 @@
+{
+  "settings": [
+    ["Dans le plan suivant","In the next shot"],
+    ["Quand la lumière baisse","As the lights go down"],
+    ["Au dernier détour","At the final turn"],
+    ["Après un long silence","After a long silence"],
+    ["Loin du premier décor","Far from the opening scene"]
+  ],
+  "observations": [
+    ["une voix familière annonce un détour imprévu","a familiar voice announces an unexpected detour"],
+    ["un objet tout ordinaire devient le centre de l’attention","an ordinary object becomes the center of attention"]
+  ],
+  "themes": {
+    "back-to-the-future": {
+      "title": "Retour vers le futur",
+      "settings": [
+        ["Dans le garage encombré","In the cluttered garage"],
+        ["Au bal de promo","At the school dance"],
+        ["Sur la place à l’horloge","In the square with the clock"],
+        ["Près de la vieille voiture","Beside the old car"],
+        ["À la sortie du laboratoire","Outside the lab"]
+      ],
+      "observations": [
+        ["une photo change entre deux regards","a photograph changes between glances"],
+        ["un calendrier indique la mauvaise décennie","a calendar shows the wrong decade"],
+        ["la radio diffuse un tube qui n’est pas encore sorti","the radio plays a hit that has not been released yet"],
+        ["une facture de demain est coincée sous un essuie-glace","a bill from tomorrow is stuck under a windshield wiper"],
+        ["un inventeur retrouve sa boîte de pièces détachées","an inventor finds their box of spare parts"],
+        ["des étincelles accompagnent un retour imprévu","sparks accompany an unexpected return"],
+        ["un message du passé arrive trop tôt","a message from the past arrives too early"],
+        ["un badge de l’école réapparaît des années après sa disparition","a school badge resurfaces years after it went missing"]
+      ]
+    },
+    "ghostbusters": {
+      "title": "S.O.S. Fantômes",
+      "settings": [
+        ["Dans l’ancien dépôt de pompiers","In the old firehouse"],
+        ["Sous le hall de l’hôtel","Below the hotel lobby"],
+        ["Près de l’ascenseur hors service","Beside the broken elevator"],
+        ["Au pied de l’immeuble hanté","At the foot of the haunted building"],
+        ["Dans les réserves de la bibliothèque","In the library stacks"]
+      ],
+      "observations": [
+        ["un spectre emporte une boîte de beignets","a ghost makes off with a box of doughnuts"],
+        ["un détecteur réagit à une horloge arrêtée","a detector reacts to a stopped clock"],
+        ["une traînée verte traverse le plafond","a green trail streaks across the ceiling"],
+        ["un ancien formulaire est signé au nom d’un disparu","an old form is signed in the name of a missing person"],
+        ["le téléphone sonne dans une pièce murée","the phone rings in a walled-up room"],
+        ["un piège de laboratoire se déclenche tout seul","a lab trap goes off on its own"],
+        ["les clients demandent une réduction pour cause de hantise","customers ask for a discount because of the haunting"],
+        ["le fantôme réorganise le mobilier à chaque visite","the ghost rearranges the furniture on every visit"]
+      ]
+    },
+    "et": {
+      "title": "E.T. l’extra-terrestre",
+      "settings": [
+        ["Dans le jardin de la maison","In the backyard"],
+        ["Au bord de la forêt","At the edge of the woods"],
+        ["Près du sentier emprunté à vélo","Near the trail used by cyclists"],
+        ["Sous l’auvent de la cabane","Under the shed awning"],
+        ["Dans la chambre encombrée de jouets","In the bedroom full of toys"]
+      ],
+      "observations": [
+        ["une lumière répond à un signal depuis les étoiles","a light answers a signal from the stars"],
+        ["un invité curieux observe une plante fanée","a curious visitor examines a wilted plant"],
+        ["des miettes dessinent un chemin jusqu’à la porte","crumbs form a path to the door"],
+        ["une radio assemblée en cachette reçoit un souffle lointain","a radio built in secret picks up a distant whisper"],
+        ["un dessin mêle les constellations et les maisons du quartier","a drawing combines constellations and neighborhood houses"],
+        ["le chien hésite à entrer dans une pièce familière","the dog hesitates to enter a familiar room"],
+        ["un vélo disparaît derrière un halo blanc","a bicycle vanishes behind a white glow"],
+        ["un petit manteau cache une silhouette inconnue","a small coat conceals an unfamiliar figure"]
+      ]
+    },
+    "gremlins": {
+      "title": "Gremlins",
+      "settings": [
+        ["Dans la boutique de curiosités","In the curiosity shop"],
+        ["Sous les décorations des fêtes","Beneath the holiday decorations"],
+        ["À la sortie de la salle de cinéma","Outside the movie theater"],
+        ["Dans l’arrière-boutique éclairée au néon","In the neon-lit back room"],
+        ["Au pied du sapin","At the foot of the Christmas tree"]
+      ],
+      "observations": [
+        ["une petite créature réclame un deuxième dîner","a tiny creature asks for a second dinner"],
+        ["une boîte cadeau se met à ronronner","a gift box starts to purr"],
+        ["des pattes mouillées laissent des traces sur le comptoir","wet paws leave marks on the counter"],
+        ["un jouet s’allume sans piles","a toy lights up without batteries"],
+        ["une bande d’agités détourne le juke-box","a gang of troublemakers takes over the jukebox"],
+        ["le panier à linge contient beaucoup trop d’oreilles","the laundry basket contains far too many ears"],
+        ["une lampe clignote chaque fois que la créature se cache","a lamp flickers whenever the creature hides"],
+        ["la neige recouvre des empreintes beaucoup trop grandes","snow covers footprints that are much too large"]
+      ]
+    },
+    "goonies": {
+      "title": "Les Goonies",
+      "settings": [
+        ["Dans la maison promise à la démolition","In the house marked for demolition"],
+        ["Au bord de la crique","At the edge of the cove"],
+        ["Sous l’ancien restaurant","Below the old restaurant"],
+        ["Dans la galerie sous la falaise","In the passage beneath the cliff"],
+        ["Près de l’épave cachée","Beside the hidden wreck"]
+      ],
+      "observations": [
+        ["une carte pliée indique un raccourci sous la ville","a folded map marks a shortcut beneath town"],
+        ["une chaîne rouillée disparaît dans l’eau","a rusty chain vanishes into the water"],
+        ["une pièce ancienne tombe d’une poche déchirée","an old coin falls out of a torn pocket"],
+        ["un ami réclame une pause pour finir son sandwich","a friend calls for a break to finish a sandwich"],
+        ["une coquille vide cache un petit morceau de verre bleu","an empty shell hides a small piece of blue glass"],
+        ["un grincement révèle un passage sous les planches","a creak reveals a passage beneath the floorboards"],
+        ["un reflet doré guide le groupe vers une cavité","a golden reflection guides the group toward a hollow"],
+        ["le trésor pèse moins lourd que les souvenirs du groupe","the treasure weighs less than the group’s memories"]
+      ]
+    },
+    "karate-kid": {
+      "title": "Karaté Kid",
+      "settings": [
+        ["Dans la cour du dojo","In the dojo courtyard"],
+        ["Au bord du tatami","At the edge of the mat"],
+        ["Derrière les gradins","Behind the bleachers"],
+        ["Dans le jardin de l’entraîneur","In the coach’s garden"],
+        ["Avant le premier combat","Before the first match"]
+      ],
+      "observations": [
+        ["un élève découvre le rythme d’un geste répété","a student finds the rhythm of a repeated move"],
+        ["un vieux tabouret devient un exercice d’équilibre","an old stool becomes a balance exercise"],
+        ["le public retient son souffle au coup de sifflet","the crowd holds its breath at the whistle"],
+        ["une ceinture nouée trop vite se défait toute seule","a hastily tied belt unravels on its own"],
+        ["une rivalité s’apaise après un bref salut","a rivalry eases after a quick bow"],
+        ["un entraînement discret finit sous les étoiles","a quiet practice session ends under the stars"],
+        ["le mentor rappelle l’importance de la patience","the mentor reminds everyone to be patient"],
+        ["un parchemin poussiéreux rejoint les trophées du club","a dusty certificate joins the club’s trophies"]
+      ]
+    },
+    "top-gun": {
+      "title": "Top Gun",
+      "settings": [
+        ["Sur le pont éclairé","On the floodlit deck"],
+        ["Dans le hangar des avions","In the aircraft hangar"],
+        ["Près des casiers d’équipage","Beside the crew lockers"],
+        ["Dans la salle de briefing","In the briefing room"],
+        ["Au bord de la piste","At the edge of the runway"]
+      ],
+      "observations": [
+        ["un indicatif de vol change sous les rires de l’équipe","a callsign changes to the crew’s laughter"],
+        ["une paire de lunettes disparaît dans une combinaison","a pair of sunglasses disappears into a flight suit"],
+        ["une radio capte un message de félicitations","a radio picks up a congratulatory message"],
+        ["le soleil se reflète dans les verrières alignées","sunlight reflects off the lined-up canopies"],
+        ["un tableau affiche les résultats d’un exercice de vol","a board lists the results of a flight exercise"],
+        ["un pilote relit une lettre entre deux missions","a pilot rereads a letter between assignments"],
+        ["une silhouette de jet se détache sur la mer","the outline of a jet stands out against the sea"],
+        ["des mécaniciens achèvent leur tournée avec du café tiède","the mechanics finish their rounds with lukewarm coffee"]
+      ]
+    },
+    "robocop": {
+      "title": "RoboCop",
+      "settings": [
+        ["Sous l’échangeur de béton","Under the concrete interchange"],
+        ["Dans le hall de l’hôtel de ville","In the city hall lobby"],
+        ["À la sortie de l’usine automatisée","Outside the automated factory"],
+        ["Sur une avenue contrôlée par des drones","On a drone-monitored avenue"],
+        ["Dans l’atelier des prototypes","In the prototype workshop"]
+      ],
+      "observations": [
+        ["un uniforme métallique reflète les feux de circulation","a metallic uniform reflects the traffic lights"],
+        ["un logiciel confond un sourire avec une alerte","software mistakes a smile for an alert"],
+        ["une ancienne photo résiste à l’effacement d’une mémoire","an old photo survives a memory wipe"],
+        ["un distributeur diffuse un slogan municipal défraîchi","a vending machine plays a worn-out city slogan"],
+        ["une plaque de métal porte un prénom gravé","a metal plate bears an engraved first name"],
+        ["un journaliste attend que le porte-parole redémarre","a journalist waits for the spokesperson to reboot"],
+        ["un écran annonce une patrouille expérimentale","a screen announces an experimental patrol"],
+        ["la foule ignore les affiches promettant une ville parfaite","the crowd ignores posters promising a perfect city"]
+      ]
+    },
+    "tron": {
+      "title": "Tron",
+      "settings": [
+        ["Sur la grille lumineuse","On the luminous grid"],
+        ["Au pied de la tour de données","At the foot of the data tower"],
+        ["Dans le terminal désaffecté","In the abandoned terminal"],
+        ["Au bord du circuit de lumière","At the edge of the light track"],
+        ["Sous un plafond de pixels","Under a ceiling of pixels"]
+      ],
+      "observations": [
+        ["un programme découvre qu’il a été copié deux fois","a program discovers it was copied twice"],
+        ["une ligne bleue traverse un terrain numérique","a blue line crosses a digital arena"],
+        ["une arène affiche un résultat impossible","an arena displays an impossible result"],
+        ["un clavier envoie une lettre dans le vide","a keyboard sends a letter into the void"],
+        ["une sauvegarde oubliée ouvre un passage hors de la grille","a forgotten save opens a passage off the grid"],
+        ["un casque change de couleur à chaque nouveau tour","a helmet changes color on every lap"],
+        ["une borne archive la dernière partie dans un dossier secret","a cabinet archives the last match in a secret folder"],
+        ["le réseau émet une note chaque fois qu’un utilisateur se connecte","the network plays a note whenever a user connects"]
+      ]
+    },
+    "indiana": {
+      "title": "Indiana Jones",
+      "settings": [
+        ["Dans le dépôt du musée","In the museum storeroom"],
+        ["Au bord d’une fouille ancienne","At the edge of an old dig"],
+        ["Sous le plafond du temple","Under the temple roof"],
+        ["Près de la route des caravanes","Near the caravan route"],
+        ["Derrière une dalle sculptée","Behind a carved slab"]
+      ],
+      "observations": [
+        ["une boussole pointe vers un mur au lieu du nord","a compass points at a wall instead of north"],
+        ["un carnet de terrain révèle une seconde entrée","a field notebook reveals a second entrance"],
+        ["des archéologues comparent deux traductions contradictoires","archaeologists compare two conflicting translations"],
+        ["un fragment de vase s’emboîte dans un cadran","a piece of a vase fits into a dial"],
+        ["un chapeau prend la poussière pendant l’inventaire","a hat gathers dust during the inventory"],
+        ["un relief montre un itinéraire effacé des cartes","a relief shows a route erased from the maps"],
+        ["un coffre contient les reçus d’un ancien voyage","a chest contains receipts from a long-ago journey"],
+        ["une corde disparaît au fond d’un puits éclairé","a rope vanishes into a lit shaft"]
+      ]
+    },
+    "terminator": {
+      "title": "Terminator",
+      "settings": [
+        ["Dans la station-service vide","In the empty gas station"],
+        ["Sous la passerelle de l’usine","Beneath the factory walkway"],
+        ["Au pied de l’escalier de secours","At the foot of the fire escape"],
+        ["Dans le parking désert","In the deserted parking lot"],
+        ["Sur le quai de nuit","On the platform at night"]
+      ],
+      "observations": [
+        ["une machine confond un visage avec une série de chiffres","a machine mistakes a face for a series of numbers"],
+        ["un dossier porte la date d’un futur qui n’a pas eu lieu","a record is dated in a future that never happened"],
+        ["une montre numérique date d’une année inconnue","a digital watch is from an unknown year"],
+        ["un message déformé arrive depuis une ligne coupée","a warped message arrives over a dead line"],
+        ["une main de métal abandonne un fragment de circuit","a metal hand leaves a piece of circuitry behind"],
+        ["deux horloges indiquent des heures inconciliables","two clocks show irreconcilable times"],
+        ["un annuaire imprimé révèle une erreur cruciale","a printed directory reveals a crucial mistake"],
+        ["une caméra enregistre une silhouette qui ne figure nulle part ailleurs","a camera records a figure found nowhere else"]
+      ]
+    },
+    "blade-runner": {
+      "title": "Blade Runner",
+      "settings": [
+        ["Au comptoir de nouilles","At the noodle counter"],
+        ["Sous l’enseigne noyée de pluie","Under the rain-soaked sign"],
+        ["Dans l’ascenseur interminable","In the seemingly endless elevator"],
+        ["À la fenêtre du laboratoire","At the laboratory window"],
+        ["Sur un toit face aux tours","On a rooftop facing the towers"]
+      ],
+      "observations": [
+        ["un souvenir emprunté résiste à une question anodine","a borrowed memory survives an innocent question"],
+        ["un animal mécanique hésite à battre des ailes","a mechanical animal hesitates to flap its wings"],
+        ["une photo jaunie porte l’ombre d’une seconde personne","a yellowed photo bears the shadow of a second person"],
+        ["un taxi volant s’efface derrière les publicités","a flying taxi disappears behind advertisements"],
+        ["un employé se demande à qui appartenait son premier souvenir","a worker wonders who owned their first memory"],
+        ["une bande magnétique contient le bruit d’une enfance inventée","a magnetic tape holds the sound of an invented childhood"],
+        ["un marchand prête un parapluie à un inconnu sans passé","a merchant lends an umbrella to a stranger with no past"],
+        ["une carte d’identité annonce une durée au lieu d’un âge","an identity card lists a lifespan instead of an age"]
+      ]
+    },
+    "predator": {
+      "title": "Predator",
+      "settings": [
+        ["Sous la canopée","Under the canopy"],
+        ["Tout près de la rivière","Right beside the river"],
+        ["Dans la clairière noyée de brume","In the fogbound clearing"],
+        ["Au-dessus d’un ravin","Above a ravine"],
+        ["À la limite du camp","At the edge of camp"]
+      ],
+      "observations": [
+        ["une silhouette disparaît derrière un reflet impossible","a figure disappears behind an impossible reflection"],
+        ["les insectes se taisent tous d’un coup","the insects all go quiet at once"],
+        ["une empreinte s’arrête au pied d’une branche intacte","a footprint trail ends beside an unbroken branch"],
+        ["un appareil remplace le paysage par des taches de couleur","a device turns the scenery into patches of color"],
+        ["un écho répète la mauvaise voix","an echo repeats the wrong voice"],
+        ["des feuilles bougent à contrevent","leaves move against the wind"],
+        ["un capteur signale une présence sans contour","a sensor reports a presence with no outline"],
+        ["le sentier semble reprendre derrière une masse transparente","the trail seems to resume behind a transparent shape"]
+      ]
+    },
+    "aliens": {
+      "title": "Aliens",
+      "settings": [
+        ["Dans la colonie déserte","Inside the deserted colony"],
+        ["Sur la passerelle industrielle","On the industrial catwalk"],
+        ["Entre les capsules vides","Between the empty pods"],
+        ["Au pied de la porte étanche","At the foot of the sealed door"],
+        ["Dans la salle de quarantaine","In the quarantine room"]
+      ],
+      "observations": [
+        ["un moniteur détecte un mouvement derrière deux murs","a monitor detects movement behind two walls"],
+        ["un carnet d’exploitation s’arrête au milieu d’un mot","an operations log cuts off halfway through a word"],
+        ["une empreinte humide traverse le plafond","a wet print crosses the ceiling"],
+        ["un robot dénombre plus de passagers que de sièges","a robot counts more passengers than seats"],
+        ["une balise d’urgence indique un accès inconnu","an emergency beacon points to an unmapped entrance"],
+        ["un bras de chargement tourne au ralenti sans opérateur","a loading arm idles without an operator"],
+        ["les lumières suivent une silhouette d’un panneau à l’autre","lights track a figure from one panel to the next"],
+        ["un bon de livraison porte la liste des derniers occupants","a delivery slip lists the last occupants"]
+      ]
+    },
+    "princess-bride": {
+      "title": "Princess Bride",
+      "settings": [
+        ["Au pied du château","At the foot of the castle"],
+        ["Dans le bois traversé par les voyageurs","In the woods crossed by travelers"],
+        ["Près du balcon royal","Near the royal balcony"],
+        ["Au détour du sentier rocheux","At a bend in the rocky path"],
+        ["Dans la salle des tapisseries","In the tapestry room"]
+      ],
+      "observations": [
+        ["un conteur hésite sur le nom de son chevalier","a storyteller hesitates over their knight’s name"],
+        ["un messager comprend que la promesse a deux sens","a messenger realizes that the promise has two meanings"],
+        ["un duelliste se trompe de salutation","a duelist uses the wrong greeting"],
+        ["un invité garde une chaussure en souvenir du bal","a guest keeps one shoe as a souvenir of the ball"],
+        ["une déclaration d’amour est livrée à la mauvaise fenêtre","a love letter is delivered to the wrong window"],
+        ["un masque brodé passe de main en main","an embroidered mask changes hands"],
+        ["une comptine révèle le mot de passe du banquet","a nursery rhyme reveals the banquet password"],
+        ["un chevalier préfère un dessert à la récompense officielle","a knight prefers dessert to the official reward"]
+      ]
+    },
+    "neverending": {
+      "title": "L’Histoire sans fin",
+      "settings": [
+        ["Dans le grenier de l’école","In the school attic"],
+        ["Au bord du marais silencieux","On the edge of the silent marsh"],
+        ["Entre deux rayons de la librairie","Between two bookstore shelves"],
+        ["Sous le ciel d’un pays inventé","Beneath the skies of an invented land"],
+        ["Sur les marches de la tour blanche","On the white tower steps"]
+      ],
+      "observations": [
+        ["un livre appelle son lecteur par un nom inconnu","a book calls its reader by an unfamiliar name"],
+        ["un nuage prend la forme d’un compagnon ailé","a cloud takes the shape of a winged companion"],
+        ["une page ajoute une ombre au paysage","a page adds a shadow to the landscape"],
+        ["le gardien propose de troquer un souvenir contre une carte","the keeper offers to trade a memory for a map"],
+        ["un personnage attend que quelqu’un tourne la page","a character waits for someone to turn the page"],
+        ["un point d’encre devient une île sur la carte","a drop of ink becomes an island on the map"],
+        ["un rire traverse le papier et rejoint la pièce","a laugh crosses the paper and reaches the room"],
+        ["une écharpe disparaît entre deux chapitres","a scarf disappears between chapters"]
+      ]
+    },
+    "beetlejuice": {
+      "title": "Beetlejuice",
+      "settings": [
+        ["Dans le salon réaménagé","In the redecorated living room"],
+        ["Sur la maquette de la ville","On the scale model of the town"],
+        ["Au fond du grenier","At the back of the attic"],
+        ["Dans la salle d’attente de l’au-delà","In the afterlife waiting room"],
+        ["Sous l’escalier grinçant","Under the creaky staircase"]
+      ],
+      "observations": [
+        ["un rideau refuse la couleur choisie","a curtain refuses its chosen color"],
+        ["une voix sortie du mur réclame un formulaire","a voice from the wall asks for a form"],
+        ["un petit train revient avec un passager en trop","a model train returns with one extra passenger"],
+        ["des portraits changent de place après le dîner","portraits change places after dinner"],
+        ["les invités entendent un rire sous la nappe","guests hear laughter under the tablecloth"],
+        ["une figurine miniature dépose une lettre grandeur nature","a miniature figure delivers a full-sized letter"],
+        ["le miroir montre la décoration d’avant les travaux","the mirror shows the room before the makeover"],
+        ["une porte apparue au plafond porte un numéro d’attente","a door in the ceiling bears a queue number"]
+      ]
+    },
+    "die-hard": {
+      "title": "Piège de cristal",
+      "settings": [
+        ["Dans le hall de la tour","In the tower lobby"],
+        ["Au dernier étage du bureau","On the top office floor"],
+        ["Près de la gaine d’ascenseur","Near the elevator shaft"],
+        ["Dans l’escalier de service","In the service stairwell"],
+        ["Sous les guirlandes du cocktail","Under the party garlands"]
+      ],
+      "observations": [
+        ["un badge de visiteur échoue au lecteur trop moderne","a visitor’s badge fails at an overly modern reader"],
+        ["une chaussure abandonnée signale un départ précipité","an abandoned shoe points to a hasty departure"],
+        ["le poste de sécurité diffuse une chanson des fêtes","the security desk plays a holiday song"],
+        ["un technicien retrouve un message sur sa radio","a technician finds a message on their radio"],
+        ["la salle de réception se vide sans que la musique s’arrête","the reception room empties without the music stopping"],
+        ["un cadeau resté intact attend sous une table","an unopened gift waits under a table"],
+        ["un ascenseur s’arrête à l’étage interdit","an elevator stops on a restricted floor"],
+        ["la lumière des bureaux dessine des fenêtres dans la fumée","office lights draw windows in the smoke"]
+      ]
+    }
+  }
+}

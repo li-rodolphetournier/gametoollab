@@ -118,7 +118,8 @@ jobs:
           const text = await import('./src/tools/text-content.ts')
           assert.equal(text.convertCase("à l’école\nligne 2", 'MAJUSCULES', 'fr'), "À L’ÉCOLE\nLIGNE 2")
           assert.ok(text.loremIpsum(3).startsWith('Lorem ipsum dolor sit amet,'))
-          assert.equal(Object.keys(text.ipsumStyles).length, 9)
+          assert.equal(Object.keys(text.ipsumStyles).length, 62)
+          assert.deepEqual(text.ipsumStyleGroups.map(({ styles }) => styles.length), [9, 18, 18, 17])
           for (const style of Object.keys(text.ipsumStyles)) {
             const frenchText = text.loremIpsum(10, style, 'fr')
             const englishText = text.loremIpsum(10, style, 'en')
@@ -173,7 +174,13 @@ jobs:
             assert.ok(home.includes('/outils/' + slug), slug + ' is linked on the home page')
             const page = await request('/outils/' + slug)
             assert.equal(page.status, 200, slug)
-            assert.ok((await page.text()).includes(content), slug + ' renders its widget')
+            const html = await page.text()
+            assert.ok(html.includes(content), slug + ' renders its widget')
+            if (slug === 'generateur-lorem-ipsum') {
+              for (const label of ['Films des années 80', 'Animés et mangas', 'Séries TV', 'Retour vers le futur', 'Naruto', 'Hokuto no Ken']) {
+                assert.ok(html.includes(label), label)
+              }
+            }
           }
 
           const englishTools = [
@@ -207,6 +214,11 @@ jobs:
             assert.equal(page.status, 200, slug)
             const html = await page.text()
             assert.ok(html.includes(content), slug + ' uses English controls')
+            if (slug === 'lorem-ipsum-generator') {
+              for (const label of ['1980s films', 'Anime and manga', 'TV series', 'Back to the Future', 'Ghostbusters', 'Fist of the North Star']) {
+                assert.ok(html.includes(label), label)
+              }
+            }
             assert.ok(html.includes('href="/outils/' + tools[index][0] + '"'), slug + ' switches back to the same French tool')
           }
 

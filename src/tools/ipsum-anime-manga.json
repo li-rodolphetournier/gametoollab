@@ -1,0 +1,375 @@
+{
+  "settings": [
+    ["À la page suivante","On the next page"],
+    ["Dans une case sans bordure","In a borderless panel"],
+    ["Au premier souffle du matin","At the first breath of morning"],
+    ["Quand le décor se vide","As the scene empties"],
+    ["Juste avant l’ellipse","Just before the time skip"]
+  ],
+  "observations": [
+    ["un changement de perspective laisse entendre une autre version du récit","a change in perspective hints at another version of the story"],
+    ["un détail de costume rappelle la première rencontre du groupe","a costume detail recalls the group’s first meeting"]
+  ],
+  "themes": {
+    "naruto": {
+      "title": "Naruto",
+      "settings": [
+        ["Au pied du village caché","At the foot of the hidden village"],
+        ["Dans la forêt d’entraînement","In the training forest"],
+        ["Chez le marchand de ramen","At the ramen stand"],
+        ["Sur les toits de l’académie","On the academy rooftops"],
+        ["Au bord de l’arène","Beside the arena"]
+      ],
+      "observations": [
+        ["un apprenti ninja reçoit une mission qui ressemble à une corvée","a trainee ninja gets a mission that sounds like a chore"],
+        ["un bandeau neuf attend le résultat de l’examen","a new headband awaits the exam result"],
+        ["une feuille immobile dévoile un exercice de concentration","a motionless leaf reveals a concentration exercise"],
+        ["le mentor reconnaît l’écriture d’une ancienne équipe","the mentor recognizes a former team’s handwriting"],
+        ["un rival rentre plus tôt pour finir son entraînement seul","a rival goes home early to finish training alone"],
+        ["un parchemin change de couleur au contact d’une goutte d’eau","a scroll changes color at the touch of a drop of water"],
+        ["deux doublures échangent leurs places devant des élèves médusés","two doubles swap places in front of stunned students"],
+        ["un bol payé d’avance attend le retour des apprentis","a prepaid bowl awaits the trainees’ return"]
+      ]
+    },
+    "bleach": {
+      "title": "Bleach",
+      "settings": [
+        ["Au bord du passage des âmes","Beside the passage of souls"],
+        ["Sur les pavés du quartier vide","On the paving stones of the empty district"],
+        ["Près de la porte entre les mondes","Near the gate between worlds"],
+        ["Dans la cour des gardiens","In the guardians’ courtyard"],
+        ["Sous le pont de la ville endormie","Under the bridge of the sleeping city"]
+      ],
+      "observations": [
+        ["un papillon nocturne accompagne un messager silencieux","a moth accompanies a silent messenger"],
+        ["une veste blanche flotte sans personne à l’intérieur","a white coat floats with no one inside"],
+        ["un masque fendu se reflète dans l’eau","a cracked mask is reflected in the water"],
+        ["une lame cérémonielle résonne sur une note inconnue","a ceremonial blade rings on an unfamiliar note"],
+        ["une âme égarée se rappelle soudain son adresse","a lost soul suddenly remembers its address"],
+        ["un rapport mentionne un quartier absent des plans","a report mentions a district missing from the maps"],
+        ["le passage s’éclaire à la lecture d’un nom effacé","the passage lights up when an erased name is read"],
+        ["des silhouettes se croisent sans partager la même ombre","figures pass each other without casting the same shadows"]
+      ]
+    },
+    "hokuto-no-ken": {
+      "title": "Hokuto no Ken",
+      "settings": [
+        ["Dans la ville du désert","In the desert town"],
+        ["Sous la carcasse du château d’eau","Under the frame of the old water tower"],
+        ["Sur la route brûlante","On the scorching road"],
+        ["Entre les murs criblés de sable","Between the sandblasted walls"],
+        ["Près de la dernière citerne","Beside the last cistern"]
+      ],
+      "observations": [
+        ["un voyageur traverse le village avec une gourde vide","a traveler crosses the village with an empty canteen"],
+        ["un maître garde une place au bord du feu pour son élève","a master saves a place by the fire for a student"],
+        ["une constellation réapparaît dans une nuit sans poussière","a constellation returns on a dustless night"],
+        ["un ancien dojo sert de refuge aux habitants du quartier","an old dojo shelters people from the district"],
+        ["un drapeau rapiécé annonce la réouverture du puits","a patched flag announces that the well is open again"],
+        ["un gardien efface les comptes laissés par la bande du désert","a watchman wipes away the debts left by the desert gang"],
+        ["le vent découvre la photo d’une école disparue","the wind uncovers a picture of a vanished school"],
+        ["une dispute prend fin quand les réserves sont partagées","a quarrel ends when the supplies are shared"]
+      ]
+    },
+    "dragon-ball": {
+      "title": "Dragon Ball",
+      "settings": [
+        ["Sur le plateau du tournoi","On the tournament platform"],
+        ["Dans la vallée des maîtres","In the masters’ valley"],
+        ["Au bord de la piste d’atterrissage","Near the landing strip"],
+        ["Devant le panneau des rencontres","In front of the tournament bracket"],
+        ["Près des cuisines du dojo","Near the dojo kitchens"]
+      ],
+      "observations": [
+        ["un radar de poche signale une sphère perdue","a pocket radar detects a missing orb"],
+        ["un disciple commande trois portions après l’entraînement","a student orders three helpings after training"],
+        ["un arbitre relève le drapeau après une rafale de vent","a referee raises the flag after a gust of wind"],
+        ["une machine miniature sort d’une capsule oubliée","a tiny machine emerges from a forgotten capsule"],
+        ["la montagne résonne au passage des concurrents","the mountain echoes as the contenders pass"],
+        ["un visiteur demande à apprendre un vol sans moteur","a visitor asks to learn flight without an engine"],
+        ["un appel interplanétaire interrompt la remise des prix","an interplanetary call interrupts the awards ceremony"],
+        ["le marchand présente une collection de tenues de tournoi","a merchant displays a collection of tournament outfits"]
+      ]
+    },
+    "one-piece": {
+      "title": "One Piece",
+      "settings": [
+        ["Sur le pont du navire","On the ship’s deck"],
+        ["Au bout du quai","At the end of the pier"],
+        ["Dans les rues de l’île portuaire","In the streets of the harbor island"],
+        ["À l’abri des voiles","In the shelter of the sails"],
+        ["Près du coffre aux cartes","Beside the map chest"]
+      ],
+      "observations": [
+        ["un vieux compas pointe vers une île absente des cartes","an old compass points to an island missing from the charts"],
+        ["le cuisinier prépare un banquet avec les dernières provisions","the cook makes a banquet from the last supplies"],
+        ["une bouteille apporte une invitation sur un papier salé","a bottle delivers an invitation on salt-stained paper"],
+        ["un ancien avis de recherche tapisse la cale","an old wanted poster is pasted in the hold"],
+        ["un équipage change de route pour suivre un chant","a crew changes course to follow a song"],
+        ["une lanterne flotte à la place du phare","a lantern floats where the lighthouse should be"],
+        ["un carnet de navigation contient une recette au lieu des coordonnées","a logbook holds a recipe instead of coordinates"],
+        ["des visiteurs négocient un remorquage contre un panier de fruits","visitors trade a basket of fruit for a tow"]
+      ]
+    },
+    "sailor-moon": {
+      "title": "Sailor Moon",
+      "settings": [
+        ["Au sommet du planétarium","On top of the planetarium"],
+        ["Près des distributeurs de l’école","Beside the school vending machines"],
+        ["Sous une lune éclatante","Beneath a brilliant moon"],
+        ["Sur le toit du magasin","On the shop’s roof"],
+        ["À l’entrée du passage étoilé","At the entrance to the starry passage"]
+      ],
+      "observations": [
+        ["un pendentif s’allume en réponse à une étoile","a pendant lights up in answer to a star"],
+        ["un uniforme changé en cachette révèle une broche oubliée","an outfit changed in secret reveals a forgotten brooch"],
+        ["une chatte surveille le prochain rendez-vous cosmique","a cat keeps watch over the next cosmic rendezvous"],
+        ["une élève associe son devoir aux phases de la lune","a student matches her homework to the phases of the moon"],
+        ["un miroir dessine un chemin jusqu’aux nuages","a mirror traces a path to the clouds"],
+        ["une invitation au bal annonce une date astronomique","an invitation to a dance lists an astronomical date"],
+        ["un ruban brillant cache un billet jamais envoyé","a shining ribbon hides a note that was never sent"],
+        ["deux amies promettent de se retrouver après le dernier métro","two friends promise to meet after the last train"]
+      ]
+    },
+    "saint-seiya": {
+      "title": "Les Chevaliers du Zodiaque",
+      "settings": [
+        ["Sur les marches du sanctuaire","On the sanctuary steps"],
+        ["Sous la coupole des constellations","Beneath the dome of constellations"],
+        ["Au bord de la piste de marbre","Beside the marble path"],
+        ["Près du temple circulaire","Near the circular temple"],
+        ["Dans la galerie des armures","In the armor gallery"]
+      ],
+      "observations": [
+        ["une armure vibre au rythme d’une constellation","a suit of armor vibrates with the rhythm of a constellation"],
+        ["un élève relie deux étoiles effacées d’une fresque","a pupil connects two stars erased from a fresco"],
+        ["un gardien remet une boîte scellée à son successeur","a guardian hands a sealed box to a successor"],
+        ["un escalier semble monter à mesure que le ciel s’assombrit","a staircase seems to climb as the sky darkens"],
+        ["une promesse est gravée sur le côté d’un bouclier","a promise is engraved along the edge of a shield"],
+        ["un casque réfléchit un signe absent du ciel","a helmet reflects a sign absent from the sky"],
+        ["une ancienne cloche annonce l’ouverture du sanctuaire","an old bell announces the opening of the sanctuary"],
+        ["des voyageurs s’orientent grâce à la lumière du marbre","travelers find their way by the light of the marble"]
+      ]
+    },
+    "akira": {
+      "title": "Akira",
+      "settings": [
+        ["Sous l’autoroute suspendue","Under the suspended freeway"],
+        ["Au bout du boulevard reconstruit","At the end of the rebuilt boulevard"],
+        ["Derrière les barrières du chantier","Behind the construction barriers"],
+        ["Sur la voie des motos","On the motorcycle lane"],
+        ["Près du stade abandonné","Near the abandoned stadium"]
+      ],
+      "observations": [
+        ["un moteur électrique trouble le sommeil du quartier","an electric motor interrupts the district’s sleep"],
+        ["un adolescent voit une enseigne se plier sans la toucher","a teenager sees a sign bend without touching it"],
+        ["un laboratoire a perdu la trace de son expérience","a laboratory has lost track of its experiment"],
+        ["des projecteurs éclairent une rue qui n’existe plus sur le plan","searchlights illuminate a street no longer on the map"],
+        ["un casque fissuré garde le reflet des feux rouges","a cracked helmet holds the reflection of red lights"],
+        ["une tour de verre vibre au passage d’une ombre","a glass tower vibrates as a shadow passes"],
+        ["un reportage remplace son générique par du silence","a news segment replaces its opening titles with silence"],
+        ["un souvenir d’enfance revient avec une sirène lointaine","a childhood memory returns with a distant siren"]
+      ]
+    },
+    "evangelion": {
+      "title": "Neon Genesis Evangelion",
+      "settings": [
+        ["Dans le hangar souterrain","In the underground hangar"],
+        ["Au bord de la ville rétractable","At the edge of the retracting city"],
+        ["Face à l’écran du simulateur","In front of the simulator screen"],
+        ["Sur le quai de la gare vide","On the platform of the empty station"],
+        ["Dans le couloir blanc du centre","In the center’s white corridor"]
+      ],
+      "observations": [
+        ["un pilote reconnaît une voix jamais enregistrée","a pilot recognizes a voice that was never recorded"],
+        ["un géant dort sous des témoins orange","a giant sleeps under orange indicator lights"],
+        ["un test de synchronisation affiche une émotion au lieu d’un chiffre","a synchronization test shows an emotion instead of a number"],
+        ["un formulaire demande de choisir entre deux souvenirs","a form asks for a choice between two memories"],
+        ["on entend un métronome derrière la console éteinte","a metronome ticks behind the dark console"],
+        ["un message personnel se glisse entre deux alertes","a personal message slips between two alerts"],
+        ["une salle d’attente contient plus de casques que de chaises","a waiting room holds more headsets than chairs"],
+        ["une photo a été rangée dans une enveloppe sans date","a photo has been put away in an undated envelope"]
+      ]
+    },
+    "cowboy-bebop": {
+      "title": "Cowboy Bebop",
+      "settings": [
+        ["Au port spatial désert","At the empty spaceport"],
+        ["Près du jukebox orbital","Beside the orbital jukebox"],
+        ["Dans le petit module de vie","Inside the tiny living module"],
+        ["Sur la piste du bar flottant","On the floor of the floating bar"],
+        ["Au bout du quai de ravitaillement","At the end of the refueling dock"]
+      ],
+      "observations": [
+        ["un saxophone accompagne la fermeture des portes de l’orbite","a saxophone plays as the orbital doors close"],
+        ["un chasseur de primes choisit une soupe au lieu de sa récompense","a bounty hunter picks soup over a reward"],
+        ["un dossier banal contient la photo d’une ancienne connaissance","an ordinary file contains a picture of an old acquaintance"],
+        ["un repas bon marché couvre le ronronnement des moteurs","a cheap meal masks the hum of the engines"],
+        ["un mécano garde une pile de vinyles dans le cockpit","a mechanic keeps a stack of records in the cockpit"],
+        ["une navette manque son départ à cause d’une jam session","a shuttle misses departure because of a jam session"],
+        ["un chien attend devant le seul siège encore libre","a dog waits in front of the only empty seat"],
+        ["un ancien billet de train rappelle une promesse oubliée","an old train ticket brings back a forgotten promise"]
+      ]
+    },
+    "fullmetal": {
+      "title": "Fullmetal Alchemist",
+      "settings": [
+        ["Près du cercle effacé","Beside the erased circle"],
+        ["Dans l’atelier des automails","In the automail workshop"],
+        ["Au bord des archives de l’État","At the edge of the state archives"],
+        ["Sur le quai des provinces","On the provincial platform"],
+        ["Dans le laboratoire sans fenêtres","Inside the windowless laboratory"]
+      ],
+      "observations": [
+        ["une formule d’alchimie laisse une marque inattendue","an alchemy formula leaves an unexpected mark"],
+        ["un artisan ajuste le mouvement d’une main de métal","a craftsperson adjusts the movement of a metal hand"],
+        ["une transmutation rend la couleur sans restaurer la forme","a transmutation restores the color without restoring the shape"],
+        ["deux frères discutent du prix d’une vieille promesse","two brothers discuss the price of an old promise"],
+        ["un carnet de comptes s’ouvre sur un symbole inconnu","a ledger opens on an unknown symbol"],
+        ["une boîte contient un morceau de corps peint sur du bois","a box holds a painted wooden piece of a body"],
+        ["le train emporte des lettres écrites pour le retour","the train carries letters written for the return journey"],
+        ["un officier retire un document des archives avant l’inventaire","an officer removes a document from the archives before inventory"]
+      ]
+    },
+    "death-note": {
+      "title": "Death Note",
+      "settings": [
+        ["Dans la pièce sans levier de fenêtre","In the room with the sealed window"],
+        ["À la bibliothèque après les cours","In the library after class"],
+        ["Près du plateau d’enquête","Beside the investigation board"],
+        ["Sur la passerelle du métro","On the subway walkway"],
+        ["Sous la lampe du bureau","Under the desk lamp"]
+      ],
+      "observations": [
+        ["un carnet noir reste ouvert sur une page blanche","a black notebook lies open on a blank page"],
+        ["un enquêteur remarque une date qui a été déplacée","an investigator notices a date that has been moved"],
+        ["une caméra enregistre une pause de quelques secondes","a camera records a pause of a few seconds"],
+        ["un témoin pense reconnaître le prénom écrit au crayon","a witness thinks they recognize a first name written in pencil"],
+        ["une plume continue de rouler alors que la pièce est immobile","a pen keeps rolling though the room is still"],
+        ["une feuille arrachée subsiste en creux sur le papier suivant","a torn page leaves an imprint on the sheet beneath"],
+        ["une hypothèse sur le tableau provoque un silence soudain","a hypothesis on the board brings a sudden silence"],
+        ["quelqu’un revient chercher une pomme laissée sur la chaise","someone comes back for an apple left on the chair"]
+      ]
+    },
+    "aot": {
+      "title": "L’Attaque des Titans",
+      "settings": [
+        ["Au sommet du rempart","On top of the wall"],
+        ["Dans le district évacué","In the evacuated district"],
+        ["Sous la cloche du poste de garde","Beneath the guardhouse bell"],
+        ["Sur le chemin de ronde","On the patrol walkway"],
+        ["Près du hangar des éclaireurs","Near the scouts’ hangar"]
+      ],
+      "observations": [
+        ["un veilleur aperçoit une ombre au-delà des tours","a watchkeeper spots a shadow beyond the towers"],
+        ["une carte de patrouille s’arrête au bord du territoire connu","a patrol map ends at the edge of known territory"],
+        ["des traces gigantesques brouillent le tracé du chemin","enormous tracks obscure the route"],
+        ["une lettre familiale arrive avec la liste des affectations","a family letter arrives alongside the duty roster"],
+        ["un éclaireur découvre une porte qui n’apparaît sur aucun plan","a scout discovers a door on none of the plans"],
+        ["une pomme disparaît dans la poche d’un uniforme trop grand","an apple disappears into the pocket of an oversized uniform"],
+        ["un moteur d’exercice se met à vibrer sans prévenir","a training mechanism starts vibrating without warning"],
+        ["des habitants construisent un jardin sur une place vide","residents build a garden in an empty square"]
+      ]
+    },
+    "demon-slayer": {
+      "title": "Demon Slayer",
+      "settings": [
+        ["Au pied du torii","At the foot of the torii gate"],
+        ["Dans la vallée aux glycines","In the wisteria valley"],
+        ["Sur un chemin sous la neige","On a snowy path"],
+        ["Au bout du pont de bois","At the end of the wooden bridge"],
+        ["Près de l’auberge de montagne","Beside the mountain inn"]
+      ],
+      "observations": [
+        ["une odeur de cèdre revient avec un souvenir de famille","the scent of cedar brings back a family memory"],
+        ["un corbeau apporte une nouvelle avant l’aube","a crow brings news before dawn"],
+        ["un masque d’entraînement repose près du poêle","a training mask lies beside the stove"],
+        ["des fleurs s’ouvrent autour d’une porte abandonnée","flowers open around an abandoned door"],
+        ["un apprenti essaie de calmer sa respiration","an apprentice tries to slow their breathing"],
+        ["une lanterne éclaire un sentier dont personne ne parle","a lantern lights a path nobody mentions"],
+        ["un marchand offre une couverture au lieu de monnaie","a vendor offers a blanket instead of change"],
+        ["un tissu brodé enveloppe une vieille lettre","embroidered cloth wraps an old letter"]
+      ]
+    },
+    "jujutsu-kaisen": {
+      "title": "Jujutsu Kaisen",
+      "settings": [
+        ["Sous le porche de l’école","Under the school porch"],
+        ["Au bout du couloir d’examen","At the end of the exam hallway"],
+        ["Dans le métro fermé","In the closed subway station"],
+        ["Près des étagères scellées","Near the sealed shelves"],
+        ["Sur le toit du bâtiment annexe","On the annex rooftop"]
+      ],
+      "observations": [
+        ["un talisman se froisse sans que personne le touche","a talisman crumples without anyone touching it"],
+        ["une malédiction s’accroche à un objet de la vie quotidienne","a curse clings to an ordinary object"],
+        ["un professeur ajoute une épreuve à la dernière minute","a teacher adds a trial at the last minute"],
+        ["une porte copie la forme du dernier souvenir qu’on lui raconte","a door copies the form of the last memory told to it"],
+        ["un élève marque le seuil d’un signe qui s’efface aussitôt","a student marks the threshold with a sign that immediately fades"],
+        ["les horloges oublient toutes le même quart d’heure","the clocks forget the same quarter hour"],
+        ["un écran affiche un reflet venu d’une autre pièce","a screen shows a reflection from another room"],
+        ["une boîte scellée revient à son point de départ","a sealed box returns to where it started"]
+      ]
+    },
+    "my-hero": {
+      "title": "My Hero Academia",
+      "settings": [
+        ["Dans l’enceinte de l’académie","Inside the academy grounds"],
+        ["Sur la piste de simulation","On the simulation track"],
+        ["Près du vestiaire des élèves","Near the students’ locker room"],
+        ["Au bord du terrain d’exercice","At the edge of the practice field"],
+        ["Dans la salle des uniformes","In the costume room"]
+      ],
+      "observations": [
+        ["un élève invente un nom pour son premier costume","a student invents a name for their first costume"],
+        ["un pouvoir s’active pendant l’appel et renverse une chaise","a power activates during roll call and tips a chair over"],
+        ["un stage de sauvetage commence par un pique-nique improvisé","a rescue internship starts with an improvised picnic"],
+        ["un mentor note la meilleure décision plutôt que le meilleur chrono","a mentor records the best decision rather than the best time"],
+        ["une cape porte encore le nom du précédent propriétaire","a cape still bears the previous owner’s name"],
+        ["le tableau des scores distingue une équipe inattendue","the scoreboard singles out an unexpected team"],
+        ["une promotion prépare un mot pour son premier professeur","a graduating class prepares a note for its first teacher"],
+        ["le technicien ajuste la taille d’un équipement de secours","the technician adjusts the size of some rescue gear"]
+      ]
+    },
+    "slam-dunk": {
+      "title": "Slam Dunk",
+      "settings": [
+        ["Dans le gymnase du lycée","In the high school gym"],
+        ["Au bord du terrain de basket","At the edge of the basketball court"],
+        ["Sous le panneau des scores","Beneath the scoreboard"],
+        ["Devant le vestiaire","Outside the locker room"],
+        ["Au pied des gradins","At the foot of the bleachers"]
+      ],
+      "observations": [
+        ["un débutant fait rebondir la balle sur son propre pied","a newcomer bounces the ball off their own foot"],
+        ["un panier à la dernière seconde soulève tout le lycée","a last-second basket brings the whole school to its feet"],
+        ["le capitaine reçoit des lacets de rechange avant le match","the captain receives spare laces before the game"],
+        ["un joueur réserve le dernier siège à son entraîneur","a player saves the last seat for their coach"],
+        ["un ballon trop usé revient au terrain par la porte du fond","a worn basketball returns through the back door"],
+        ["le carnet des tactiques porte une tache de boisson","the playbook has a soft drink stain"],
+        ["les remplaçants inventent leur propre cri d’équipe","the substitutes invent their own team chant"],
+        ["un match amical se prolonge après l’extinction des lumières","a friendly match goes on after the lights go out"]
+      ]
+    },
+    "astro-boy": {
+      "title": "Astro Boy",
+      "settings": [
+        ["Sous la course du monorail","Under the passing monorail"],
+        ["Dans le centre de robotique","Inside the robotics center"],
+        ["Sur le toit de l’hôpital","On the hospital roof"],
+        ["Près du passage des écoliers","Near the school crossing"],
+        ["Au bord du parc électrique","At the edge of the electric park"]
+      ],
+      "observations": [
+        ["un petit robot apprend pourquoi on garde des photos","a little robot learns why people keep photographs"],
+        ["une école inscrit son premier enfant mécanique","a school enrolls its first mechanical child"],
+        ["un ingénieur conserve la vis qui a lancé le projet","an engineer keeps the screw that started the project"],
+        ["un commerçant répare un jouet avec des pièces de navette","a shopkeeper repairs a toy with shuttle parts"],
+        ["un phare de sécurité reconnaît une voix enfantine","a safety beacon recognizes a child’s voice"],
+        ["une chaussure magnétique décolle une heure trop tôt","a magnetic shoe takes off an hour early"],
+        ["la pluie déclenche un arc-en-ciel dans un capteur","rain triggers a rainbow inside a sensor"],
+        ["un élève dessine des amis de métal dans son cahier","a pupil draws metal friends in their notebook"]
+      ]
+    }
+  }
+}

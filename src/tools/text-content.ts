@@ -1,3 +1,7 @@
+import filmsIpsum from './ipsum-films-80s.json' with { type: 'json' }
+import animeIpsum from './ipsum-anime-manga.json' with { type: 'json' }
+import seriesIpsum from './ipsum-series.json' with { type: 'json' }
+
 export const caseModes = ['MAJUSCULES', 'minuscules', 'Mots avec majuscule', 'Casse de phrase'] as const
 export type CaseMode = (typeof caseModes)[number]
 
@@ -93,7 +97,7 @@ function sentenceDeck({ sentences, settings, observations }: SentencePool) {
 
 export function loremIpsum(count: number, style: IpsumStyle = 'classic', locale = 'fr', previous = '') {
   const language = locale.toLowerCase().split('-')[0] === 'fr' ? 0 : 1
-  const theme = style === 'classic' ? classicIpsum : ipsumThemes[style][language]
+  const theme = (ipsumThemes[style] ?? popCulturePools.get(style))?.[language] ?? classicIpsum
   const deck = sentenceDeck(theme)
   const fresh = deck.filter((sentence) => !previous.includes(sentence))
   // Larger requests can use the whole deck after the fresh sentences are exhausted.
@@ -103,7 +107,7 @@ export function loremIpsum(count: number, style: IpsumStyle = 'classic', locale 
   let cursor = 0
 
   return paragraphs(count, (index) => {
-    const sentences = index === 0 && style === 'classic' ? [loremOpening] : []
+    const sentences = index === 0 && theme === classicIpsum ? [loremOpening] : []
     while (sentences.length < 4) {
       sentences.push(available[cursor % available.length])
       cursor += 1
@@ -125,7 +129,7 @@ export function fantasyText(count: number, language: FantasyLanguage) {
   }).join(' '))
 }
 
-export const ipsumStyles = {
+const originalIpsumStyles = {
   "classic": "Lorem ipsum classique",
   "batman": "Batman ipsum",
   "rpg": "RPG fantasy ipsum",
@@ -137,7 +141,7 @@ export const ipsumStyles = {
   "space": "Space opera ipsum"
 } as const
 
-export type IpsumStyle = keyof typeof ipsumStyles
+export type IpsumStyle = string
 type Line = readonly [french: string, english: string]
 
 type SentencePool = {
@@ -164,7 +168,7 @@ const classicIpsum: SentencePool = {
   observations: 'viverra ligula sed est aenean|aliquam volutpat integer a mattis lectus|semper mauris eget orci pellentesque|lacus suscipit libero nec augue finibus|nibh convallis ut felis interdum|enim varius dapibus arcu et blandit|posuere lectus nec dolor aliquet|lacinia tellus non mi sagittis|tincidunt metus quis lorem ultrices'.split('|'),
 }
 
-const ipsumThemes = {
+const ipsumThemes: Readonly<Partial<Record<string, readonly [SentencePool, SentencePool]>>> = {
   batman: bilingualPool(
     [
       ["Minuit sonne au-dessus des toits détrempés.", "Midnight strikes above the rain-soaked rooftops."],
@@ -406,3 +410,38 @@ const ipsumThemes = {
     ],
   ),
 }
+
+type StyleGroup = {
+  settings: readonly string[][]
+  observations: readonly string[][]
+  themes: Record<string, { title: string; settings: readonly string[][]; observations: readonly string[][] }>
+}
+
+const popCulture: readonly { label: string; group: StyleGroup }[] = [
+  { label: 'Films des années 80', group: filmsIpsum },
+  { label: 'Animés et mangas', group: animeIpsum },
+  { label: 'Séries TV', group: seriesIpsum },
+]
+
+export const ipsumStyleGroups = [
+  { label: 'Classique et gaming', styles: Object.entries(originalIpsumStyles) },
+  ...popCulture.map(({ label, group }) => ({
+    label,
+    styles: Object.entries(group.themes).map(([id, theme]): [string, string] => [id, theme.title]),
+  })),
+]
+
+export const ipsumStyles: Readonly<Record<IpsumStyle, string>> = Object.fromEntries(
+  ipsumStyleGroups.flatMap(({ styles }) => styles),
+)
+
+const popCulturePools = new Map(
+  popCulture.flatMap(({ group }) => Object.entries(group.themes).map(([id, theme]) => {
+    const localize = (language: 0 | 1): SentencePool => ({
+      sentences: [],
+      settings: [...theme.settings, ...group.settings].map((pair) => pair[language]),
+      observations: [...theme.observations, ...group.observations].map((pair) => pair[language]),
+    })
+    return [id, [localize(0), localize(1)] as const] as const
+  })),
+)

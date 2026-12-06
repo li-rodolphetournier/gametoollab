@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useLanguage } from './LanguageProvider'
-import { caseModes, convertCase, fantasyLanguages, fantasyText, ipsumStyles, loremIpsum, paragraphCounts, type CaseMode, type FantasyLanguage, type IpsumStyle } from './text-content'
+import { caseModes, convertCase, fantasyLanguages, fantasyText, ipsumStyleGroups, loremIpsum, paragraphCounts, type CaseMode, type FantasyLanguage, type IpsumStyle } from './text-content'
 
 function TextResult({ value }: { value: string }) {
   const { t } = useLanguage()
@@ -81,7 +81,11 @@ function ParagraphGenerator({ fictional = false }: { fictional?: boolean }) {
           ) : (
             <label>{t('Style de texte')}
               <select value={style} onChange={(event) => setStyle(event.target.value as IpsumStyle)}>
-                {Object.entries(ipsumStyles).map(([id, label]) => <option key={id} value={id}>{t(label)}</option>)}
+                {ipsumStyleGroups.map(({ label, styles }) => (
+                  <optgroup key={label} label={t(label)}>
+                    {styles.map(([id, name]) => <option key={id} value={id}>{t(name)}</option>)}
+                  </optgroup>
+                ))}
               </select>
             </label>
           )}

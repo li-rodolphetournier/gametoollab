@@ -1,0 +1,355 @@
+{
+  "settings": [
+    ["Au retour de la coupure","After the break"],
+    ["Dans la scène suivante","In the next scene"],
+    ["Au début du nouvel épisode","At the start of the new episode"],
+    ["Au milieu d’un silence","In the middle of a silence"],
+    ["Juste avant le générique","Just before the credits"]
+  ],
+  "observations": [
+    ["un détail du pilote reprend tout son sens","a detail from the pilot finally makes sense"],
+    ["un visiteur imprévu change le ton de la conversation","an unexpected visitor changes the tone of the conversation"]
+  ],
+  "themes": {
+    "x-files": {
+      "title": "X-Files",
+      "settings": [
+        ["Devant le motel désert","Outside the deserted motel"],
+        ["Sur la route départementale","On the back road"],
+        ["Dans le sous-sol des archives","In the archive basement"],
+        ["Au milieu du champ nocturne","In the field at night"],
+        ["À côté de la clôture du laboratoire","Beside the lab fence"]
+      ],
+      "observations": [
+        ["une lumière laisse une marque ronde dans les mauvaises herbes","a light leaves a round mark in the weeds"],
+        ["un magnétophone restitue une voix absente de la pièce","a recorder plays back a voice that was not in the room"],
+        ["le rapport local contredit l’heure indiquée par les montres","the local report conflicts with the time on the watches"],
+        ["une photo révèle un détail invisible à l’œil nu","a photo reveals a detail the eye cannot see"],
+        ["un témoin insiste pour dessiner ce qu’il a entendu","a witness insists on drawing what they heard"],
+        ["un badge temporaire porte un nom effacé","a temporary badge bears an erased name"],
+        ["un courrier anonyme contient un ticket de parking","an anonymous letter contains a parking receipt"],
+        ["une enquête disparue réapparaît sous un numéro différent","a missing case reappears under a different number"]
+      ]
+    },
+    "twin-peaks": {
+      "title": "Twin Peaks",
+      "settings": [
+        ["Dans le café aux nappes à carreaux","In the diner with checkered tablecloths"],
+        ["Au pied des pins","At the foot of the pines"],
+        ["Près de la scierie","Near the sawmill"],
+        ["Au bout de la route forestière","At the end of the forest road"],
+        ["Dans le couloir aux rideaux rouges","In the red-curtained hallway"]
+      ],
+      "observations": [
+        ["une tarte refroidit devant la place d’un absent","a pie cools in front of an absent guest’s seat"],
+        ["un rêve donne une autre voix au même témoin","a dream gives the same witness another voice"],
+        ["un enregistrement fait entendre un hibou très proche","a recording captures an owl very close by"],
+        ["un mot écrit à l’envers reste lisible dans une cuillère","a note written backwards is legible in a spoon"],
+        ["un camion chargé de bois passe à heure fixe","a logging truck passes at the same time each day"],
+        ["une tasse porte une trace qui ne ressemble pas à du café","a cup bears a mark that does not look like coffee"],
+        ["une barmaid réserve le dernier morceau de tarte à un inconnu","a server saves the last slice of pie for a stranger"],
+        ["une vieille cassette contient uniquement le bruit des arbres","an old cassette holds nothing but the sound of trees"]
+      ]
+    },
+    "stranger-things": {
+      "title": "Stranger Things",
+      "settings": [
+        ["Dans le sous-sol aménagé","In the furnished basement"],
+        ["Sur la piste cyclable","On the bike path"],
+        ["Sous les guirlandes du salon","Beneath the living room string lights"],
+        ["À l’entrée du tunnel communal","At the entrance to the town tunnel"],
+        ["Derrière les portes du laboratoire","Behind the laboratory doors"]
+      ],
+      "observations": [
+        ["un talkie-walkie reçoit une réponse dans un code inventé","a walkie-talkie gets a reply in a made-up code"],
+        ["un dé tombe sur un résultat qu’il n’est pas censé avoir","a die lands on a result it is not supposed to have"],
+        ["une gaufre refroidit à côté d’une carte du quartier","a waffle cools beside a map of the neighborhood"],
+        ["des amis retrouvent leur signal au milieu du bruit","friends find their signal in the noise"],
+        ["une boussole pointe vers le couloir au lieu du nord","a compass points down the hallway instead of north"],
+        ["un vélo fantôme laisse des traces sur le gravier","a ghost bike leaves tracks in the gravel"],
+        ["la guirlande s’allume chaque fois qu’un mot est prononcé","the string lights turn on whenever a word is spoken"],
+        ["une cassette se rembobine sans que le lecteur soit branché","a tape rewinds with the player unplugged"]
+      ]
+    },
+    "doctor-who": {
+      "title": "Doctor Who",
+      "settings": [
+        ["Dans le musée des objets perdus","In the museum of lost objects"],
+        ["En marge du prochain siècle","On the edge of the next century"],
+        ["Sous un clocher dérégulé","Under a malfunctioning clock tower"],
+        ["Dans la cabine au plan impossible","In the cabin with the impossible floor plan"],
+        ["Au bord d’une station hors du temps","At the edge of a station outside time"]
+      ],
+      "observations": [
+        ["un voyageur arrive avec une pièce de demain","a traveler arrives carrying a coin from tomorrow"],
+        ["une porte révèle une salle plus grande que le bâtiment","a door reveals a room bigger than the building"],
+        ["une horloge sonne pour un jour absent du calendrier","a clock chimes for a day missing from the calendar"],
+        ["un billet de train est composté par un siècle entier","a train ticket is stamped by an entire century"],
+        ["un marchand reconnaît la même personne à deux âges différents","a vendor recognizes the same person at two different ages"],
+        ["une théière siffle avant que l’eau chauffe","a kettle whistles before the water gets hot"],
+        ["le guide improvise une explication pour un monument encore inachevé","the guide improvises an explanation for a monument still being built"],
+        ["un appel interrompt la visite pour signaler un paradoxe","a call interrupts the tour to report a paradox"]
+      ]
+    },
+    "star-trek": {
+      "title": "Star Trek",
+      "settings": [
+        ["Sur le pont d’exploration","On the exploration bridge"],
+        ["Devant le hublot panoramique","In front of the panoramic window"],
+        ["Dans le laboratoire de xénologie","In the xenology lab"],
+        ["Au bord de la planète inconnue","At the edge of the unknown planet"],
+        ["À l’entrée de la salle des machines","At the engineering room entrance"]
+      ],
+      "observations": [
+        ["un équipage reçoit un salut dans une fréquence inconnue","a crew receives a greeting on an unknown frequency"],
+        ["un traducteur demande une minute pour comprendre un proverbe","a translator asks for a minute to understand a proverb"],
+        ["une sonde enregistre une mélodie sans source","a probe records a melody with no source"],
+        ["un conflit diplomatique s’apaise autour d’un jeu de cartes","a diplomatic dispute eases over a card game"],
+        ["un biologiste découvre que la planète attend de la pluie","a biologist discovers the planet is expecting rain"],
+        ["une carte stellaire révèle un monde absent des journaux de bord","a star chart reveals a world missing from the logs"],
+        ["la serre du vaisseau offre ses premières herbes fraîches","the ship’s greenhouse offers its first fresh herbs"],
+        ["un officier réécrit un discours pour un auditoire inconnu","an officer rewrites a speech for an unknown audience"]
+      ]
+    },
+    "stargate": {
+      "title": "Stargate SG-1",
+      "settings": [
+        ["À l’entrée de la salle de la porte","At the entrance to the gate room"],
+        ["Sur la rampe d’accès","On the access ramp"],
+        ["Au pied des ruines inhabitées","At the foot of the deserted ruins"],
+        ["À la console des coordonnées","At the address console"],
+        ["Près du camp de recherche","Beside the research camp"]
+      ],
+      "observations": [
+        ["un anneau de pierre s’éclaire à la lecture d’un symbole","a stone ring lights up when a symbol is read"],
+        ["une équipe retrouve des traces vieilles de plusieurs mondes","a team finds traces that are several worlds old"],
+        ["une destination familière affiche une adresse supplémentaire","a familiar destination shows an extra address"],
+        ["un dialecte ancien transforme une consigne en invitation","an ancient dialect turns an instruction into an invitation"],
+        ["une radio détecte un silence plus net que d’habitude","a radio detects an unusually clear silence"],
+        ["un archéologue rapporte une carte dessinée dans une assiette","an archaeologist brings back a map drawn on a plate"],
+        ["un sac de terrain contient un galet tiède à l’ombre","a field bag holds a pebble that stays warm in the shade"],
+        ["la porte se referme sur le bruit du vent","the gate closes on the sound of wind"]
+      ]
+    },
+    "a-team": {
+      "title": "L’Agence tous risques",
+      "settings": [
+        ["Dans le garage de fortune","In the makeshift garage"],
+        ["Sur la route hors de la ville","On the road out of town"],
+        ["Près du fourgon sans enseigne","Beside the unmarked van"],
+        ["Au fond du hangar loué","At the back of the rented hangar"],
+        ["Devant l’atelier improvisé","Outside the improvised workshop"]
+      ],
+      "observations": [
+        ["un client raconte son problème autour d’un café","a client explains a problem over coffee"],
+        ["un mécanicien déclare que la dernière pièce fera l’affaire","a mechanic says the last part will do"],
+        ["une vieille camionnette roule malgré sa peinture fraîche","an old van keeps running despite its fresh paint"],
+        ["un plan de sauvetage tient sur le dos d’une enveloppe","a rescue plan fits on the back of an envelope"],
+        ["un témoin échange un renseignement contre de l’aide","a witness trades information for help"],
+        ["une équipe se dispute l’itinéraire puis choisit le même raccourci","a team argues over the route then picks the same shortcut"],
+        ["un faux rendez-vous manque de devenir un vrai dîner","a fake appointment nearly turns into a real dinner"],
+        ["un ruban coloré sert d’emblème à un équipage de passage","a colored ribbon becomes the emblem of a temporary crew"]
+      ]
+    },
+    "macgyver": {
+      "title": "MacGyver",
+      "settings": [
+        ["Près de l’établi encombré","Near the cluttered workbench"],
+        ["Dans le hangar sans matériel","In the undersupplied hangar"],
+        ["Au bord du pont fermé","At the edge of the closed bridge"],
+        ["Derrière la cabine téléphonique","Behind the phone booth"],
+        ["À l’entrée de l’observatoire","At the observatory entrance"]
+      ],
+      "observations": [
+        ["un élastique porte le poids d’un prototype farfelu","a rubber band holds up an oddball prototype"],
+        ["un réparateur transforme des restes en signal de secours","a repairer turns leftovers into a distress signal"],
+        ["une horloge cassée devient une pièce de démonstration","a broken clock becomes part of a demonstration"],
+        ["un outil oublié dans une poche sauve la présentation","a tool forgotten in a pocket saves the presentation"],
+        ["une fiche technique ressemble davantage à un dessin d’enfant","a spec sheet looks more like a child’s sketch"],
+        ["un problème de laboratoire trouve une solution dans un placard","a lab problem finds its solution in a cupboard"],
+        ["un trombone dépasse d’une invention encore sans nom","a paperclip sticks out of an invention with no name yet"],
+        ["une batterie vide oblige toute l’équipe à improviser","a dead battery forces the whole team to improvise"]
+      ]
+    },
+    "knight-rider": {
+      "title": "K 2000",
+      "settings": [
+        ["Sur la route de nuit","On the road at night"],
+        ["Devant le garage mobile","Outside the mobile garage"],
+        ["Dans le parking illuminé","In the floodlit parking lot"],
+        ["À la sortie de l’autoroute","At the freeway exit"],
+        ["Près du bornier de contrôle","Beside the control terminal"]
+      ],
+      "observations": [
+        ["une voiture répond avec un humour inattendu","a car answers with unexpected humor"],
+        ["un bandeau rouge balaye la chaussée","a red strip scans the roadway"],
+        ["une carte embarquée signale une route effacée du tableau","an onboard map marks a road erased from the board"],
+        ["un véhicule se souvient du précédent conducteur","a vehicle remembers its previous driver"],
+        ["une voix synthétique conseille une pause café","a synthetic voice recommends a coffee break"],
+        ["un tableau de bord masque l’heure sous une énigme","a dashboard hides the time behind a riddle"],
+        ["un capteur refuse de distinguer deux panneaux identiques","a sensor refuses to distinguish two identical signs"],
+        ["un passager oublie que la voiture entend la conversation","a passenger forgets the car can hear the conversation"]
+      ]
+    },
+    "quantum-leap": {
+      "title": "Code Quantum",
+      "settings": [
+        ["Dans la chambre d’une autre époque","In a room from another era"],
+        ["Au milieu d’une réception ancienne","In the middle of an old reception"],
+        ["Derrière le rideau de scène","Behind the stage curtain"],
+        ["À la sortie d’une station inconnue","Outside an unfamiliar station"],
+        ["Au bord de la photo de classe","At the edge of the class photo"]
+      ],
+      "observations": [
+        ["un voyageur essaie de comprendre le métier inscrit sur sa carte","a traveler tries to understand the occupation on their card"],
+        ["un miroir révèle un autre visage au moment du réveil","a mirror reveals a different face on waking"],
+        ["un conseiller invisible reconnaît une chanson à la radio","an invisible adviser recognizes a song on the radio"],
+        ["une date connue cache un rendez-vous oublié","a familiar date hides a forgotten appointment"],
+        ["un costume trop grand correspond pourtant à la bonne personne","an oversized suit still belongs to the right person"],
+        ["une lettre inachevée attend une signature qui n’existe plus","an unfinished letter awaits a signature that no longer exists"],
+        ["une erreur mineure transforme une journée ordinaire","a small mistake changes an ordinary day"],
+        ["un badge donne accès à un événement déjà terminé","a badge grants access to an event that has already ended"]
+      ]
+    },
+    "friends": {
+      "title": "Friends",
+      "settings": [
+        ["Sur le canapé du café","On the coffeehouse couch"],
+        ["Dans le couloir des appartements","In the apartment hallway"],
+        ["Devant le comptoir des boissons","At the drinks counter"],
+        ["Au milieu du dîner partagé","In the middle of a shared dinner"],
+        ["Près du tableau des colocataires","Near the roommates’ noticeboard"]
+      ],
+      "observations": [
+        ["un grand mug revient à la mauvaise table","an oversized mug goes back to the wrong table"],
+        ["une plaisanterie de colocataire survit à trois déménagements","a roommate joke survives three moves"],
+        ["un acteur répète une phrase pendant que ses amis déjeunent","an actor rehearses a line while friends eat lunch"],
+        ["une dispute sur la vaisselle finit en jeu de société","an argument about dishes turns into a board game"],
+        ["un voisin accepte de garder un fauteuil pour une seule nuit","a neighbor agrees to keep an armchair for one night only"],
+        ["quelqu’un commande le même dessert pour la quatrième fois","someone orders the same dessert for the fourth time"],
+        ["une invitation au dîner circule sur un dessous de tasse","a dinner invitation makes the rounds on a coaster"],
+        ["un ami emprunte une chemise pour un rendez-vous déjà annulé","a friend borrows a shirt for a date that has already been canceled"]
+      ]
+    },
+    "the-office": {
+      "title": "The Office",
+      "settings": [
+        ["Dans la salle de pause","In the break room"],
+        ["À la photocopieuse","At the photocopier"],
+        ["Devant la caméra du bureau","In front of the office camera"],
+        ["Sous le calendrier des ventes","Under the sales calendar"],
+        ["Près des palettes de papier","Beside the paper pallets"]
+      ],
+      "observations": [
+        ["un employé fixe la caméra au milieu d’une réunion","an employee stares into the camera in the middle of a meeting"],
+        ["un trophée fait main récompense le meilleur classeur","a homemade trophy rewards the best file binder"],
+        ["une agrafeuse a changé de bureau sans explication","a stapler has moved desks without explanation"],
+        ["un comité rédige un formulaire pour choisir un encas","a committee writes a form to choose a snack"],
+        ["un message collectif est parti avant d’avoir un objet","a group email went out before it had a subject"],
+        ["le gâteau d’anniversaire porte le prénom du client","the birthday cake bears the client’s first name"],
+        ["un représentant répète sa blague à un public vide","a sales rep repeats a joke to an empty audience"],
+        ["un tableau blanc annonce une réunion sur les réunions","a whiteboard announces a meeting about meetings"]
+      ]
+    },
+    "lost": {
+      "title": "Lost",
+      "settings": [
+        ["Sur la plage des débris","On the beach among the wreckage"],
+        ["Au pied de la trappe","At the foot of the hatch"],
+        ["Dans la jungle brumeuse","In the foggy jungle"],
+        ["Au bord de l’ancien camp","At the edge of the old camp"],
+        ["Sous les feuilles du sentier","Beneath the leaves along the trail"]
+      ],
+      "observations": [
+        ["un poste grésille à intervalles trop réguliers","a radio crackles at intervals that are too regular"],
+        ["une carte griffonnée signale un endroit qui change de place","a scribbled map marks a place that keeps moving"],
+        ["une montre retrouvée est à l’heure d’un autre aéroport","a recovered watch shows the time at another airport"],
+        ["un registre associe un nom à une rangée vide","a register matches a name to an empty row"],
+        ["une réserve de nourriture porte une date trop récente","a food cache bears a date that is too recent"],
+        ["un grondement traverse l’île sans réveiller les oiseaux","a rumble crosses the island without waking the birds"],
+        ["une photo du littoral montre une seconde plage","a coastline photo shows a second beach"],
+        ["un survivant pose sa dernière question à un inconnu qui la connaît déjà","a survivor asks a stranger their last question and the stranger already knows it"]
+      ]
+    },
+    "dark": {
+      "title": "Dark",
+      "settings": [
+        ["À l’entrée de la grotte","At the mouth of the cave"],
+        ["Sous les pylônes électriques","Under the power pylons"],
+        ["Devant le plan de la ville","In front of the town map"],
+        ["Dans les archives de la mairie","In the town hall archives"],
+        ["Au bord du bois noyé de pluie","At the rain-soaked edge of the woods"]
+      ],
+      "observations": [
+        ["une photo de famille réunit des personnes d’âges impossibles","a family photo shows people at impossible ages"],
+        ["une vieille horloge décompte une génération entière","an old clock counts down an entire generation"],
+        ["une lettre décrit une visite plusieurs années à l’avance","a letter describes a visit years before it happens"],
+        ["un registre change la date de naissance d’un disparu","a register changes the birth date of a missing person"],
+        ["des enfants suivent des marques plus anciennes que leur ville","children follow markings older than their town"],
+        ["un téléphone sonne chez quelqu’un qui a déménagé depuis longtemps","a phone rings in the home of someone who moved away long ago"],
+        ["un manteau jaune réapparaît dans un casier fermé","a yellow coat reappears in a locked locker"],
+        ["un plan de maison semble s’appliquer à trois familles différentes","a house plan seems to fit three different families"]
+      ]
+    },
+    "sherlock": {
+      "title": "Sherlock",
+      "settings": [
+        ["Dans le salon encombré","In the cluttered sitting room"],
+        ["Sur le quai de Londres","On the London platform"],
+        ["Devant la vitrine du prêteur","Outside the pawnbroker’s shop"],
+        ["Sous l’auvent de la rue","Under the street awning"],
+        ["Au milieu des dossiers du commissariat","Among the police station files"]
+      ],
+      "observations": [
+        ["une tache de pluie contredit l’alibi le plus convaincant","a rain mark contradicts the strongest alibi"],
+        ["un message anodin révèle un itinéraire complet","an innocent message reveals a complete route"],
+        ["un visiteur prend les notes du détective pour une liste de courses","a visitor mistakes the detective’s notes for a shopping list"],
+        ["un chapeau déformé indique une habitude ancienne","a misshapen hat points to an old habit"],
+        ["une voisine remarque un détail que le dossier a oublié","a neighbor notices a detail the file forgot"],
+        ["la musique du trottoir accompagne une révélation impromptue","street music accompanies an unexpected revelation"],
+        ["une enveloppe porte l’empreinte d’un objet absent","an envelope bears the imprint of a missing object"],
+        ["un taxi refuse le raccourci prédit par tout le monde","a taxi refuses the shortcut everyone expected"]
+      ]
+    },
+    "severance": {
+      "title": "Severance",
+      "settings": [
+        ["Dans le couloir aux murs identiques","In the hallway of identical walls"],
+        ["À l’entrée de l’ascenseur","At the elevator entrance"],
+        ["Devant le terminal monochrome","In front of the monochrome terminal"],
+        ["Dans la salle des récompenses","In the rewards room"],
+        ["Près de la porte sans poignée","Beside the door with no handle"]
+      ],
+      "observations": [
+        ["un employé apprend qu’il existe déjà sur la liste des anciens","an employee learns they are already on the alumni list"],
+        ["un terminal demande si le travailleur connaît sa propre adresse","a terminal asks whether the worker knows their own address"],
+        ["un dessin enfantin reste affiché dans un bureau sans fenêtre","a childlike drawing stays on display in a windowless office"],
+        ["une récompense à base de melon ne fait rire personne","a melon-based reward makes nobody laugh"],
+        ["un classeur cache des instructions qui se contredisent","a binder hides instructions that contradict each other"],
+        ["une consigne de sourire est reportée sur le prochain trimestre","an instruction to smile is postponed to next quarter"],
+        ["deux bureaux attribuent le même souvenir à des personnes différentes","two desks attribute the same memory to different people"],
+        ["une plaque neuve porte déjà des rayures anciennes","a new nameplate already bears old scratches"]
+      ]
+    },
+    "mandalorian": {
+      "title": "The Mandalorian",
+      "settings": [
+        ["Sur la piste poussiéreuse","On the dusty landing strip"],
+        ["Devant le comptoir de la cantina","At the cantina counter"],
+        ["Dans le hangar des vaisseaux usés","In the hangar of worn-out ships"],
+        ["À l’entrée d’une colonie isolée","At the entrance to an isolated colony"],
+        ["Près des caisses de ravitaillement","Beside the supply crates"]
+      ],
+      "observations": [
+        ["un voyageur casqué reçoit une mission écrite au dos d’une facture","a helmeted traveler receives a job written on the back of an invoice"],
+        ["un petit passager réclame des provisions avant le départ","a small passenger asks for snacks before departure"],
+        ["un navigateur choisit la route que les autres évitent","a navigator chooses the route others avoid"],
+        ["un vieux droïde comprend une plaisanterie avec un temps de retard","an old droid understands a joke one beat late"],
+        ["un forgeur garde une place sur l’établi pour le métal rare","a smith saves room on the bench for the rare metal"],
+        ["la lumière du crépuscule se reflète dans un casque poli","twilight reflects in a polished helmet"],
+        ["un inconnu refuse une prime au nom d’une vieille promesse","a stranger refuses a bounty over an old promise"],
+        ["la poussière recouvre la ligne d’arrivée du dernier convoi","dust covers the last convoy’s arrival line"]
+      ]
+    }
+  }
+}
