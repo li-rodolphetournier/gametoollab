@@ -87,7 +87,6 @@ export function SiteHeader() {
               ))}
             </ul>
           </nav>
-          <a className="menu-gamefr" href="https://www.game.fr/">{t("Visiter Game.fr")} <span aria-hidden="true">?</span></a>
         </div>
       </dialog>
     </header>
