@@ -85,6 +85,30 @@ jobs:
           const created = await request('/api/users', { body: writer, cookie: adminCookie })
           assert.equal(created.status, 201, 'Account creation by admin')
           const writerCookie = await login(writer.email, writer.password, 'writer')
+          for (const cookie of [undefined, writerCookie]) {
+            const denied = await request('/api/seo-analysis', {
+              body: { kind: 'serp', keyword: 'gaming names', market: 'fr' }, cookie,
+            })
+            assert.equal(denied.status, 403)
+          }
+          const seo = await import('./src/tools/seo-analysis.ts')
+          const imported = seo.parseKeywords('gaming names | 100 | 0,35 | 0')
+          assert.equal(imported[0].difficulty, 0)
+          assert.equal(imported[0].cpc, 0.35)
+          const serpRows = seo.parseSerp([
+            'Sample answers | https://www.reddit.com/r/gaming/',
+            'Gaming names | https://game.fr/outils/',
+            'Gaming names | https://example.com/names/',
+            'Invalid result | javascript:alert(1)',
+          ].join('\n'))
+          const analyzed = seo.analyzeResults('gaming names', serpRows, 'game.fr')
+          assert.equal(analyzed.length, 3)
+          assert.equal(analyzed[0].discussion, true)
+          assert.equal(analyzed[1].ownResult, true)
+          assert.equal(seo.opportunityScore(analyzed), 33)
+          const [link] = seo.parseBacklinks('https://example.com/about/ | https://game.fr/ | Game.fr | nofollow | lost')
+          assert.equal(link.follow, false)
+          assert.equal(link.status, 'lost')
           const home = await (await request('/')).text()
           assert.ok(home.includes('Navigation principale'))
           assert.ok(home.includes('Ouvrir le menu'))
@@ -103,6 +127,7 @@ jobs:
             ['convertisseur-sensibilite-souris', '1.2727273'],
             ['calculateur-stockage-jeux', '105 Go libres'],
             ['generateur-bio-discord', 'Générer une bio Discord'],
+            ['analyse-serp-backlinks', 'Mots-clés et SERP'],
           ]
 
           for (const [slug, content] of tools) {
@@ -125,6 +150,7 @@ jobs:
             ['mouse-sensitivity-converter', 'Equivalent sensitivity'],
             ['game-storage-calculator', 'Storage summary'],
             ['discord-bio-generator', 'Generate a Discord bio'],
+            ['serp-backlink-analyzer', 'Keywords and SERP'],
           ]
 
           const englishHomeResponse = await request('/en')

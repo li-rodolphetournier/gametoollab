@@ -5,4 +5,5 @@ export const toolSections = [
   { id: 'creation', title: 'Création' },
   { id: 'peripheriques', title: 'Périphériques' },
   { id: 'decouverte', title: 'Découverte' },
+  { id: 'seo', title: 'SEO' },
 ] as const

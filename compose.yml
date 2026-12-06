@@ -18,6 +18,8 @@ services:
     working_dir: /app
     environment:
       WATCHPACK_POLLING: '1000'
+      DATAFORSEO_LOGIN: ${DATAFORSEO_LOGIN:-}
+      DATAFORSEO_PASSWORD: ${DATAFORSEO_PASSWORD:-}
       DATABASE_URI: postgresql://gametoollab:gametoollab@db:5432/gametoollab
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:?Renseigner PAYLOAD_SECRET dans .env}
     depends_on:

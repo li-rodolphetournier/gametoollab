@@ -107,8 +107,15 @@ export const toolCatalog = [
     englishTitle: 'Discord bio generator',
     englishDescription: 'Create a short gaming bio to personalize and copy into your Discord profile.',
   },
+  {
+    slug: 'analyse-serp-backlinks',
+    englishSlug: 'serp-backlink-analyzer',
+    category: 'SEO',
+    title: 'Analyseur SERP et backlinks',
+    description: 'Analyse les résultats Google, vérifie les balises d’une page et explore les liens entrants d’un site.',
+    englishTitle: 'SERP and backlink analyzer',
+    englishDescription: 'Review Google results, check page metadata and explore a website’s incoming links.',
+  },
 ] as const
 
 export type ToolSlug = (typeof toolCatalog)[number]['slug']
-
-

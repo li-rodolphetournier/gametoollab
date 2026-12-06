@@ -31,3 +31,15 @@ Sur Hostinger, importer ce dépôt via le déploiement d’application Node.js a
 la branche `main`, la version compatible de Node.js et le mode serveur Next.js.
 Configurer `DATABASE_URI` et `PAYLOAD_SECRET` dans les variables du projet.
 Le branchement à un domaine public intervient après validation sur une adresse de test.
+
+## Analyseur SERP et backlinks
+
+L’outil accepte les données importées sans clé. Le mode en direct est réservé aux
+administrateurs Payload. Pour l’activer, renseigner `DATAFORSEO_LOGIN` et
+`DATAFORSEO_PASSWORD` côté serveur, puis recréer le conteneur web si Docker est utilisé.
+
+Chaque analyse en direct soumet une requête à DataForSEO. Le tableau SERP affiche
+les résultats organiques récupérés dans les dix premières positions. Le tableau de
+backlinks affiche jusqu’à 100 liens issus de l’index du fournisseur pour le statut
+choisi. Le volume de recherche et les scores propriétaires de difficulté ne sont
+pas calculés.
