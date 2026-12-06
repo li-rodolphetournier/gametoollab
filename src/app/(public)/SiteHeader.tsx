@@ -7,6 +7,13 @@ import { alternateHref, catalogHref, homeHref } from '../../tools/routes'
 import { useRef, useState } from 'react'
 import { toolSections } from '../../tools/navigation'
 
+// Positions along each arc: Générateurs, Texte, Calculateurs, Performance.
+// Change offsets to slide a label; change the ellipse radii to adjust its distance from the logo.
+const menuArcs = [
+  { size: 'desktop', path: 'M 44,82 A 120,89 0 0 0 164,171 A 120,89 0 0 0 284,82', offsets: [26, 43, 59, 80] },
+  { size: 'mobile', path: 'M 56,80 A 108,88 0 0 0 164,168 A 108,88 0 0 0 272,80', offsets: [25, 43, 59, 80] },
+] as const
+
 export function SiteHeader() {
   const { language, options, t } = useLanguage()
   const pathname = usePathname()
@@ -48,24 +55,16 @@ export function SiteHeader() {
           <img className="medallion-logo" src="/branding/gametoollab-logo.webp" alt="" width={700} height={571} fetchPriority="high" />
         </Link>
         <nav className="nav-arc" aria-label={t("Navigation principale")}>
-          <svg viewBox="0 0 328 192" preserveAspectRatio="none" aria-hidden="false">
-            <defs>
-              <path id="medallion-menu-curve" d="M 12,84 C 25,141 96,166 164,166 C 232,166 303,141 316,84" />
-              <path id="medallion-menu-left" d="M 46,98 C 51,132 83,158 130,167" />
-              <path id="medallion-menu-right" d="M 203,167 C 251,158 283,132 289,98" />
-            </defs>
-            {toolSections.slice(0, 4).map(({ id, title }, index) => (
-              <a key={id} href={catalogHref(language, id)} aria-label={t(title)}>
-                <text>
-                  <textPath
-                    href={index === 0 ? '#medallion-menu-left' : index === 3 ? '#medallion-menu-right' : '#medallion-menu-curve'}
-                    startOffset={index === 0 || index === 3 ? '50%' : `${index === 1 ? 39 : 56}%`}
-                    textAnchor="middle"
-                  >{t(title)}</textPath>
-                </text>
-              </a>
-            ))}
-          </svg>
+          {menuArcs.map(({ size, path, offsets }) => (
+            <svg key={size} className={`nav-arc-${size}`} viewBox="0 0 328 192" preserveAspectRatio="none">
+              <defs><path id={`medallion-menu-${size}`} d={path} /></defs>
+              {toolSections.slice(0, 4).map(({ id, title }, index) => (
+                <a key={id} href={catalogHref(language, id)} aria-label={t(title)}>
+                  <text><textPath href={`#medallion-menu-${size}`} startOffset={`${offsets[index]}%`} textAnchor="middle">{t(title)}</textPath></text>
+                </a>
+              ))}
+            </svg>
+          ))}
         </nav>
       </div>
       <dialog className="menu-drawer" id="site-menu" ref={drawer} aria-labelledby="menu-title"

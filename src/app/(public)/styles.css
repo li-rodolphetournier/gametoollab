@@ -262,6 +262,7 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   pointer-events: none;
 }
 .nav-arc svg { width: 100%; height: 100%; overflow: visible; }
+.nav-arc-mobile { display: none; }
 .nav-arc a { pointer-events: visiblePainted; cursor: pointer; }
 .nav-arc text {
   fill: var(--text);
@@ -307,6 +308,8 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   .site-topbar, .header-inner { height: 58px; min-height: 58px; }
   .header-medallion { inset-block-start: 58px; width: min(280px, calc(100% - 24px)); height: 162px; }
   .medallion-brand { inset: 2px 38px 28px; }
+  .nav-arc-desktop { display: none; }
+  .nav-arc-mobile { display: block; }
   .nav-arc text { font-size: 10px; }
   .footer-inner { grid-template-columns: 1fr; }
 }
