@@ -69,7 +69,7 @@ function ParagraphGenerator({ fictional = false }: { fictional?: boolean }) {
     <section className="panel" aria-label={t(fictional ? 'Générateur de textes imaginaires' : 'Générateur de lorem ipsum')}>
       <form onSubmit={(event) => {
         event.preventDefault()
-        setResult(fictional ? fantasyText(count, language) : loremIpsum(count, style, locale))
+        setResult(fictional ? fantasyText(count, language) : loremIpsum(count, style, locale, result))
       }}>
         <div className="fields">
           {fictional ? (

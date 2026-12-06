@@ -124,6 +124,15 @@ jobs:
             const englishText = text.loremIpsum(10, style, 'en')
             assert.equal(frenchText.split('\n\n').length, 10)
             assert.equal(englishText.split('\n\n').length, 10)
+            for (const [locale, previous] of [['fr', frenchText], ['en', englishText]]) {
+              const next = text.loremIpsum(10, style, locale, previous)
+              const sentences = (value) => value.match(/[^.]+\./g).map((sentence) => sentence.trim())
+              const first = sentences(previous).slice(style === 'classic' ? 1 : 0)
+              const second = sentences(next).slice(style === 'classic' ? 1 : 0)
+              assert.equal(new Set(first).size, first.length)
+              assert.equal(new Set(second).size, second.length)
+              assert.equal(new Set([...first, ...second]).size, first.length + second.length)
+            }
             if (style !== 'classic') {
               assert.notEqual(frenchText, englishText)
               assert.ok(!frenchText.startsWith('Lorem ipsum'))
