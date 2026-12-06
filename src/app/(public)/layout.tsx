@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { SiteHeader } from './SiteHeader'
+import { SiteFooter } from './SiteFooter'
 import './styles.css'
 
 export const metadata: Metadata = {
@@ -12,15 +13,9 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr">
       <body>
-        <header className="site-header">
-          <div className="shell header-inner">
-            <Link className="brand" href="/">Game<span>Tool</span>Lab</Link>
-            <nav aria-label="Navigation principale">
-              <Link href="/#outils">Les outils</Link>
-            </nav>
-          </div>
-        </header>
+        <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   )

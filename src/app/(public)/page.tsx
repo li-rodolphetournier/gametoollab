@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { toolSections } from '../../tools/navigation'
 import { publishedTools } from '../../tools/public-catalog'
 
 export const dynamic = 'force-dynamic'
@@ -28,16 +29,25 @@ export default async function Home() {
       <section id="outils" className="catalog">
         <h2>Les outils</h2>
         {tools.length === 0 && <p>Aucun outil publié pour le moment.</p>}
-        <div className="tool-grid">
-          {tools.map((tool) => (
-            <Link className="tool-card" key={tool.slug} href={`/outils/${tool.slug}`}>
-              <span className="category">{tool.category}</span>
-              <h3>{tool.title}</h3>
-              <p>{tool.description}</p>
-              <span className="feature-link">Ouvrir <span aria-hidden>↗</span></span>
-            </Link>
-          ))}
-        </div>
+        {toolSections.map(({ id, title }) => {
+          const entries = tools.filter((tool) => tool.category === title)
+          if (entries.length === 0) return null
+
+          return (
+            <section id={id} key={id} className="catalog-section" aria-labelledby={`${id}-title`}>
+              <h3 id={`${id}-title`}>{title}</h3>
+              <div className="tool-grid">
+                {entries.map((tool) => (
+                  <Link className="tool-card" key={tool.slug} href={`/outils/${tool.slug}`}>
+                    <h4>{tool.title}</h4>
+                    <p>{tool.description}</p>
+                    <span className="feature-link">Ouvrir <span aria-hidden>↗</span></span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )
+        })}
       </section>
     </main>
   )

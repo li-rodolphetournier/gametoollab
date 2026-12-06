@@ -86,6 +86,10 @@ jobs:
           assert.equal(created.status, 201, 'Account creation by admin')
           await login(writer.email, writer.password, 'writer')
           const home = await (await request('/')).text()
+          assert.ok(home.includes('Navigation principale'))
+          assert.ok(home.includes('Ouvrir le menu'))
+          assert.ok(home.includes('site-footer'))
+          assert.ok(home.includes('id="generateurs"'))
           const tools = [
             ['generateur-pseudo-gaming', 'Générer des pseudos'],
             ['calculateur-temps-telechargement', '1 h 46 min 40 s'],

@@ -17,6 +17,7 @@ services:
     image: node:24
     working_dir: /app
     environment:
+      WATCHPACK_POLLING: '1000'
       DATABASE_URI: postgresql://gametoollab:gametoollab@db:5432/gametoollab
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:?Renseigner PAYLOAD_SECRET dans .env}
     depends_on:
@@ -27,10 +28,10 @@ services:
     volumes:
       - .:/app
       - node-modules:/app/node_modules
-      - next-cache:/app/.next
-    command: ["sh", "-ec", "npm install --no-package-lock && npm run dev -- --hostname 0.0.0.0"]
+      - next-dev-cache:/app/.next
+    command: ["sh", "-ec", "npm install --no-package-lock && npm run dev -- --webpack --hostname 0.0.0.0"]
 
 volumes:
   postgres-data:
   node-modules:
-  next-cache:
+  next-dev-cache:
