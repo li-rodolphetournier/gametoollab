@@ -34,7 +34,18 @@ export function SiteHeader() {
           >
             <span className="menu-lines" aria-hidden="true"><i /><i /><i /></span>
           </button>
-          <details className="language-switch">
+          <div className="header-actions">
+            <button type="button" className="theme-toggle" aria-label={t("Changer le thème")} title={t("Changer le thème")}
+              onClick={() => {
+                const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'
+                document.documentElement.dataset.theme = next
+                try { localStorage.setItem('gametoollab-theme', next) } catch { /* Storage may be disabled. */ }
+              }}
+            >
+              <span className="theme-sun" aria-hidden="true">☀</span>
+              <span className="theme-moon" aria-hidden="true">☾</span>
+            </button>
+            <details className="language-switch">
             <summary className="language-toggle" aria-label={t('Langue')}>
               {language.toUpperCase()} <span aria-hidden="true">?</span>
             </summary>
@@ -48,7 +59,8 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
-          </details>
+            </details>
+          </div>
         </div>
       </div>
       <div className="header-medallion">
