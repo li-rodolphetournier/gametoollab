@@ -9,7 +9,10 @@ import './styles.css'
 export async function PublicShell({ language, children }: { language: SiteLanguage; children: ReactNode }) {
   const options = (await availableLanguages()).map(({ code, name, direction }) => ({ code, name, direction }))
   return (
-    <html lang={language.code} dir={language.direction}>
+    <html lang={language.code} dir={language.direction} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try { document.documentElement.dataset.theme = localStorage.getItem('gametoollab-theme') === 'light' ? 'light' : 'dark' } catch { document.documentElement.dataset.theme = 'dark' }` }} />
+      </head>
       <body>
         <LanguageProvider language={language} options={options}>
           <SiteHeader />
