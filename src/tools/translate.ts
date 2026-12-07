@@ -1,6 +1,7 @@
 export type Language = string
 
 export const englishMessages: Record<string, string> = {
+  "Changer le thème": "Switch color theme",
   "Générateur d'anagrammes": "Anagram generator",
   "Mot ou expression": "Word or phrase",
   "Exemple : chien ou game tool": "Example: listen or game tool",
