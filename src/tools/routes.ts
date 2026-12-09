@@ -2,7 +2,7 @@ import { informationHref, informationPages, type InformationPage } from './infor
 import { toolCatalog, type ToolSlug } from './catalog'
 import type { Language } from './translate'
 
-export const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gametoollab.com')
+export const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gamertoollab.com')
 
 export function homeHref(language: Language) {
   return language === 'fr' ? '/' : `/${language}`
