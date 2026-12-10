@@ -20,6 +20,8 @@ import { publishedTools } from '../../tools/public-catalog'
 import { catalogHref, pageAlternates } from '../../tools/routes'
 import { translate } from '../../tools/translate'
 import { availableLanguages } from '../../tools/available-languages'
+import { seoMetadata } from '../../tools/seo-metadata'
+import { toolHref } from '../../tools/routes'
 import type { SiteLanguage } from '../../tools/site-languages'
 
 const components = {
@@ -54,12 +56,12 @@ export async function toolMetadata(slug: string, language: SiteLanguage): Promis
     .filter((entry) => entry.id === undefined || tool.translatedLanguageIds.includes(entry.id))
     .map((entry) => entry.code)
 
-  return {
-    title: tool.title,
-    description: tool.description,
-    alternates: pageAlternates(language.code, available, tool.slug),
-    robots: available.includes(language.code) ? undefined : { index: false, follow: true },
-  }
+  return seoMetadata({
+    title: tool.seoTitle || tool.title, description: tool.metaDescription || tool.description,
+    path: toolHref(tool, language.code), alternates: pageAlternates(language.code, available, tool.slug),
+    canonicalPath: tool.canonicalPath, socialTitle: tool.socialTitle, socialDescription: tool.socialDescription,
+    socialImagePath: tool.socialImagePath, index: tool.robotsIndex && available.includes(language.code),
+  })
 }
 
 export async function ToolPage({ slug, language }: { slug: string; language: SiteLanguage }) {
@@ -70,12 +72,12 @@ export async function ToolPage({ slug, language }: { slug: string; language: Sit
 
   return (
     <main className="shell tool-page">
-      <Link className="back-link" href={catalogHref(language.code)}>← {t("Tous les outils")}</Link>
+      <Link className="back-link" href={catalogHref(language.code)}> {t("Tous les outils")}</Link>
       <span className="category">{t(tool.category)}</span>
       <h1>{tool.title}</h1>
       <p className="tool-intro">{tool.description}</p>
       {language.id !== undefined && !tool.translatedLanguageIds.includes(language.id) && (
-        <p className="tool-intro" lang="en">This tool’s description is currently available in English.</p>
+        <p className="tool-intro" lang="en">This tool's description is currently available in English.</p>
       )}
       <Tool />
     </main>

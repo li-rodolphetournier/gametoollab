@@ -5,7 +5,7 @@ const adminOnly: NonNullable<GlobalConfig['access']>['read'] = ({ req }) => req.
 export const SitemapSettings: GlobalConfig = {
   slug: 'sitemap-settings',
   label: 'Sitemap',
-  admin: { group: 'Référencement' },
+  admin: { group: 'R�f�rencement' },
   access: { read: adminOnly, update: adminOnly },
   fields: [
     {
@@ -16,23 +16,23 @@ export const SitemapSettings: GlobalConfig = {
     {
       name: 'includeHomePages',
       type: 'checkbox',
-      label: 'Inclure les pages d’accueil',
+      label: 'Inclure les pages d'accueil',
       defaultValue: true,
-      admin: { description: 'Ajoute les accueils français et anglais au sitemap.' },
+      admin: { description: 'Ajoute les accueils fran�ais et anglais au sitemap.' },
     },
     {
       name: 'includeInformationPages',
       type: 'checkbox',
-      label: 'Inclure les pages d’information',
+      label: 'Inclure les pages d'information',
       defaultValue: true,
-      admin: { description: 'Ajoute Contact, Mentions légales et Confidentialité lorsque leurs informations ont été confirmées.' },
+      admin: { description: 'Ajoute Contact, Mentions l�gales et Confidentialit� lorsque leurs informations ont �t� confirm�es.' },
     },
     {
       name: 'includeToolPages',
       type: 'checkbox',
-      label: 'Inclure les outils publiés',
+      label: 'Inclure les outils et cat�gories publi�s',
       defaultValue: true,
-      admin: { description: 'Chaque fiche outil peut aussi être retirée du sitemap individuellement.' },
+      admin: { description: 'Chaque fiche outil peut aussi �tre retir�e du sitemap individuellement.' },
     },
   ],
 }

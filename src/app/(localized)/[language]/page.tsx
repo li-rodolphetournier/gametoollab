@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation'
 import { getSiteLanguage } from '../../../tools/available-languages'
-import { translate } from '../../../tools/translate'
 import { HomePage, homeMetadata } from '../../(public)/HomePage'
 
 export const dynamic = 'force-dynamic'
@@ -16,10 +15,7 @@ async function languageFor({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const language = await languageFor(props)
-  return {
-    ...await homeMetadata(language),
-    description: translate(language.code, 'La boîte à outils des joueurs.', undefined, language.translations),
-  }
+  return homeMetadata(language)
 }
 
 export default async function Page(props: Props) {

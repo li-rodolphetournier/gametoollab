@@ -28,9 +28,16 @@ export async function publishedTools(language: SiteLanguage) {
     return [{
       ...tool,
       includeInSitemap: doc.includeInSitemap !== false,
+      robotsIndex: doc.robotsIndex !== false,
       translatedLanguageIds: translations.map((entry) => translationId(entry.language)),
       title: localized?.title || doc.title || (language.code === 'fr' ? tool.title : tool.englishTitle),
       description: localized?.description ?? doc.description ?? (language.code === 'fr' ? tool.description : tool.englishDescription),
+      seoTitle: localized?.seoTitle || (language.id === undefined ? doc.seoTitle : undefined),
+      metaDescription: localized?.metaDescription || (language.id === undefined ? doc.metaDescription : undefined),
+      socialTitle: localized?.socialTitle || (language.id === undefined ? doc.socialTitle : undefined),
+      socialDescription: localized?.socialDescription || (language.id === undefined ? doc.socialDescription : undefined),
+      socialImagePath: localized?.socialImagePath || (language.id === undefined ? doc.socialImagePath : undefined),
+      canonicalPath: language.id === undefined ? doc.canonicalPath : undefined,
     }]
   })
 }

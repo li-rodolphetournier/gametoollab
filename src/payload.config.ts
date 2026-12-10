@@ -5,6 +5,7 @@ import { migrations } from './migrations'
 import { Users } from './collections/Users'
 import { SiteLanguages } from './collections/SiteLanguages'
 import { Tools } from './collections/Tools'
+import { SeoPages } from './collections/SeoPages'
 import { PublisherDetails } from './globals/PublisherDetails'
 import { SitemapSettings } from './globals/SitemapSettings'
 
@@ -27,7 +28,7 @@ export default buildConfig({
       views: { seo: { Component: '/admin/SeoAdminView#SeoAdminView', path: '/seo' } },
     },
   },
-  collections: [Users, Tools, SiteLanguages],
+  collections: [Users, Tools, SiteLanguages, SeoPages],
   globals: [SitemapSettings, PublisherDetails],
   localization: {
     locales: ['fr', 'en'],
