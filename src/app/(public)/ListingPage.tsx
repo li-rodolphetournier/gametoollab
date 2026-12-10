@@ -25,7 +25,7 @@ async function availableForListing(key: SeoPageKey) {
 }
 
 export async function listingMetadata(language: SiteLanguage, sectionId?: string): Promise<Metadata> {
-  const section = sectionId && sectionFor(sectionId)
+  const section = sectionId ? sectionFor(sectionId) : undefined
   if (sectionId && !section) notFound()
   const key: SeoPageKey = section?.id || 'catalog'
   const tools = await publishedTools(language)
@@ -42,7 +42,7 @@ export async function listingMetadata(language: SiteLanguage, sectionId?: string
 }
 
 export async function ListingPage({ language, sectionId }: { language: SiteLanguage; sectionId?: string }) {
-  const section = sectionId && sectionFor(sectionId)
+  const section = sectionId ? sectionFor(sectionId) : undefined
   if (sectionId && !section) notFound()
   const key: SeoPageKey = section?.id || 'catalog'
   const tools = await publishedTools(language)
