@@ -8,17 +8,6 @@ import { useRef, useState } from 'react'
 import { toolSections } from '../../tools/navigation'
 import { ClassicNavigation } from './ClassicNavigation'
 
-// Positions: Générateurs, Texte, Calculateurs, Performance.
-// Adjust radiusX/radiusY to fit the logo and offsets to slide words along the curve.
-const menuArcs = [
-  { size: 'desktop', centerY: 82, radiusX: 120, radiusY: 89, offsets: [16, 38, 58, 84] },
-  { size: 'mobile', centerY: 80, radiusX: 108, radiusY: 88, offsets: [15, 38, 58, 85] },
-] as const
-
-function menuArcPath(centerY: number, radiusX: number, radiusY: number) {
-  return `M ${164 - radiusX},${centerY} A ${radiusX},${radiusY} 0 0 0 164,${centerY + radiusY} A ${radiusX},${radiusY} 0 0 0 ${164 + radiusX},${centerY}`
-}
-
 export function SiteHeader({ variant = 'round' }: { variant?: 'round' | 'classic' }) {
   const { language, options, t } = useLanguage()
   const pathname = usePathname()
@@ -69,15 +58,8 @@ export function SiteHeader({ variant = 'round' }: { variant?: 'round' | 'classic
           <img className="medallion-logo" src="/branding/gamertoollab-color-logo.webp" alt="" width={2048} height={682} fetchPriority="high" />
         </Link>
         <nav className="nav-arc" aria-label={t("Navigation principale")}>
-          {menuArcs.map(({ size, centerY, radiusX, radiusY, offsets }) => (
-            <svg key={size} className={`nav-arc-${size}`} viewBox="0 0 328 192" preserveAspectRatio="none">
-              <defs><path id={`medallion-menu-${size}`} d={menuArcPath(centerY, radiusX, radiusY)} /></defs>
-              {toolSections.slice(0, 4).map(({ id, title }, index) => (
-                <a key={id} href={catalogHref(language, id)} aria-label={t(title)}>
-                  <text><textPath href={`#medallion-menu-${size}`} startOffset={`${offsets[index]}%`} textAnchor="middle">{t(title)}</textPath></text>
-                </a>
-              ))}
-            </svg>
+          {toolSections.slice(0, 4).map(({ id, title }) => (
+            <Link key={id} href={catalogHref(language, id)}>{t(title)}</Link>
           ))}
         </nav>
       </div>}

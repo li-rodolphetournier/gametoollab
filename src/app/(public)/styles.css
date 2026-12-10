@@ -253,7 +253,7 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   .storage-games li button { justify-self: start; }
 }
 
-.site-header { position: relative; min-height: 208px; }
+.site-header { position: relative; min-height: 196px; }
 .site-topbar {
   height: 96px;
   background: radial-gradient(ellipse at 50% 108%, var(--topbar-glow), transparent 65%), var(--chrome-bg);
@@ -285,17 +285,16 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 .header-medallion {
   position: absolute;
   inset: 12px auto auto 50%;
-  width: min(292px, calc(100% - 24px));
-  height: 192px;
+  width: min(440px, calc(100% - 24px));
+  height: 176px;
   transform: translateX(-50%);
 }
 .medallion-brand {
-  position: absolute;
-  inset: 5px 26px 34px;
+  position: relative;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: radial-gradient(ellipse closest-side at center, #000 70%, transparent 82%);
+  width: 100%;
+  height: 124px;
 }
 .medallion-logo {
   display: block;
@@ -318,20 +317,22 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   .header-classic nav a { padding: .4rem .5rem; font-size: .9rem; }
 }
 .nav-arc {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem .75rem;
+  padding-inline: .5rem;
 }
-.nav-arc svg { width: 100%; height: 100%; overflow: visible; }
-.nav-arc-mobile { display: none; }
-.nav-arc a { pointer-events: visiblePainted; cursor: pointer; }
-.nav-arc text {
-  fill: var(--text);
-  font-size: 10px;
+.nav-arc a {
+  color: var(--text);
+  font-size: 12px;
   font-weight: 780;
   text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
 }
-.nav-arc a:hover text, .nav-arc a:focus-visible text { fill: var(--accent); text-decoration: underline; }
+.nav-arc a:hover, .nav-arc a:focus-visible { color: var(--accent); text-decoration: underline; }
 .site-footer a:hover { color: var(--accent); }
 .menu-drawer {
   position: fixed;
@@ -365,13 +366,12 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 .footer-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .6rem; }
 
 @media (max-width: 660px) {
-  .site-header { min-height: 174px; }
+  .site-header { min-height: 164px; }
   .site-topbar, .header-inner { height: 58px; min-height: 58px; }
-  .header-medallion { inset-block-start: 5px; width: min(280px, calc(100% - 24px)); height: 162px; }
-  .medallion-brand { inset: 2px 24px 28px; }
-  .nav-arc-desktop { display: none; }
-  .nav-arc-mobile { display: block; }
-  .nav-arc text { font-size: 10px; }
+  .header-medallion { inset-block-start: 5px; width: min(360px, calc(100% - 16px)); height: 154px; }
+  .medallion-brand { height: 108px; }
+  .nav-arc { gap: .2rem .45rem; }
+  .nav-arc a { font-size: 10px; }
   .footer-inner { grid-template-columns: 1fr; }
 }
 
