@@ -2,9 +2,9 @@ export function LoginLogo() {
   return (
     <img
       alt="GamerToolLab"
-      src="/branding/gametoollab-logo.webp"
-      width={220}
-      height={180}
+      src="/branding/gamertoollab-color-logo.webp"
+      width={300}
+      height={100}
       style={{ display: 'block', width: 'min(220px, 100%)', height: 'auto', marginInline: 'auto' }}
     />
   )

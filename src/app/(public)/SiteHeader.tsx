@@ -6,6 +6,7 @@ import { useLanguage } from '../../tools/LanguageProvider'
 import { alternateHref, catalogHref, homeHref } from '../../tools/routes'
 import { useRef, useState } from 'react'
 import { toolSections } from '../../tools/navigation'
+import { ClassicNavigation } from './ClassicNavigation'
 
 // Positions: Générateurs, Texte, Calculateurs, Performance.
 // Adjust radiusX/radiusY to fit the logo and offsets to slide words along the curve.
@@ -18,14 +19,14 @@ function menuArcPath(centerY: number, radiusX: number, radiusY: number) {
   return `M ${164 - radiusX},${centerY} A ${radiusX},${radiusY} 0 0 0 164,${centerY + radiusY} A ${radiusX},${radiusY} 0 0 0 ${164 + radiusX},${centerY}`
 }
 
-export function SiteHeader() {
+export function SiteHeader({ variant = 'round' }: { variant?: 'round' | 'classic' }) {
   const { language, options, t } = useLanguage()
   const pathname = usePathname()
   const drawer = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="site-header">
+    <header className={`site-header${variant === 'classic' ? ' site-header--classic' : ''}`}>
       <div className="site-topbar">
         <div className="shell header-inner">
           <button type="button" className="menu-toggle" aria-label={t("Ouvrir le menu")}
@@ -63,9 +64,9 @@ export function SiteHeader() {
           </div>
         </div>
       </div>
-      <div className="header-medallion">
+      {variant === 'classic' ? <ClassicNavigation /> : <div className="header-medallion">
         <Link className="medallion-brand" href={homeHref(language)} aria-label={t("GamerToolLab - accueil")}>
-          <img className="medallion-logo" src="/branding/gametoollab-logo.webp" alt="" width={700} height={571} fetchPriority="high" />
+          <img className="medallion-logo" src="/branding/gamertoollab-color-logo.webp" alt="" width={2048} height={682} fetchPriority="high" />
         </Link>
         <nav className="nav-arc" aria-label={t("Navigation principale")}>
           {menuArcs.map(({ size, centerY, radiusX, radiusY, offsets }) => (
@@ -79,7 +80,7 @@ export function SiteHeader() {
             </svg>
           ))}
         </nav>
-      </div>
+      </div>}
       <dialog className="menu-drawer" id="site-menu" ref={drawer} aria-labelledby="menu-title"
         onClose={() => setOpen(false)}
         onClick={(event) => {

@@ -73,7 +73,7 @@ export async function ListingPage({ language, sectionId }: { language: SiteLangu
                 <Link className="tool-card" key={tool.slug} href={toolHref(tool, language.code)}>
                   <h3>{tool.title}</h3>
                   <p>{tool.description}</p>
-                  <span className="feature-link">{t('Ouvrir')} <span aria-hidden="true"></span></span>
+                  <span className="feature-link">{t('Ouvrir')} <span aria-hidden="true">→</span></span>
                 </Link>
               ))}
             </div>

@@ -1,7 +1,7 @@
 import * as migration_20261206_224426_initial_schema from './20261206_224426_initial_schema';
 
 import * as migration_20261207_000000_seed_catalog from './20261207_000000_seed_catalog';
-import * as migration_20261210_000000_seo_pages from './20261210_000000_seo_pages';
+import * as migration_20261206_230000_seo_pages from './20261206_230000_seo_pages';
 
 export const migrations = [
   {
@@ -10,14 +10,14 @@ export const migrations = [
     name: '20261206_224426_initial_schema'
   },
   {
+    up: migration_20261206_230000_seo_pages.up,
+    down: migration_20261206_230000_seo_pages.down,
+    name: '20261206_230000_seo_pages'
+  },
+  {
     up: migration_20261207_000000_seed_catalog.up,
     down: migration_20261207_000000_seed_catalog.down,
     name: '20261207_000000_seed_catalog'
-  },
-  {
-    up: migration_20261210_000000_seo_pages.up,
-    down: migration_20261210_000000_seo_pages.down,
-    name: '20261210_000000_seo_pages'
   },
 ];
 

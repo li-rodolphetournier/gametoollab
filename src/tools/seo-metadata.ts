@@ -6,7 +6,7 @@ export function localPath(value: string | null | undefined): string | undefined 
 }
 
 export function validateLocalPath(value: string | null | undefined) {
-  return !value || localPath(value) !== undefined || 'Indique un chemin local commen�ant par /, sans domaine, param�tres ni fragment.'
+  return !value || localPath(value) !== undefined || 'Indique un chemin local commençant par /, sans domaine, paramètres ni fragment.'
 }
 
 export function seoMetadata({

@@ -6,7 +6,7 @@ import { SiteHeader } from './SiteHeader'
 import { SiteFooter } from './SiteFooter'
 import './styles.css'
 
-export async function PublicShell({ language, children }: { language: SiteLanguage; children: ReactNode }) {
+export async function PublicShell({ language, children, headerVariant = 'round' }: { language: SiteLanguage; children: ReactNode; headerVariant?: 'round' | 'classic' }) {
   const options = (await availableLanguages()).map(({ code, name, direction }) => ({ code, name, direction }))
   return (
     <html lang={language.code} dir={language.direction} suppressHydrationWarning>
@@ -15,7 +15,7 @@ export async function PublicShell({ language, children }: { language: SiteLangua
       </head>
       <body>
         <LanguageProvider language={language} options={options}>
-          <SiteHeader />
+          <SiteHeader variant={headerVariant} />
           {children}
           <SiteFooter language={language} />
         </LanguageProvider>
