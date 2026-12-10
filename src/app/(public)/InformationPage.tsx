@@ -78,7 +78,7 @@ function LegalContent({ details, t }: { details: Details; t: Copy }) {
       </section>
       <section>
         <h2>{t('Utilisation des outils')}</h2>
-        <p>{t('GameToolLab propose des outils pratiques pour les joueuses et joueurs. Les résultats des calculateurs et des tests dépendent des paramètres renseignés, de l’appareil et du navigateur utilisés.')}</p>
+        <p>{t('GamerToolLab propose des outils pratiques pour les joueuses et joueurs. Les résultats des calculateurs et des tests dépendent des paramètres renseignés, de l’appareil et du navigateur utilisés.')}</p>
       </section>
     </>
   )

@@ -11,7 +11,7 @@ export function SiteFooter({ language }: { language: SiteLanguage }) {
     <footer className="site-footer">
       <div className="shell footer-inner">
         <div className="footer-identity">
-          <Link className="brand" href={homeHref(language.code)}>Game<span>Tool</span>Lab</Link>
+          <Link className="brand" href={homeHref(language.code)}>Gamer<span>Tool</span>Lab</Link>
           <p>{t("La boîte à outils des joueurs.")}</p>
         </div>
         <nav aria-label={t("Rubriques outils")}>

@@ -87,7 +87,7 @@ async function exportRanking(entries: Entry[], title: string) {
   const link = document.createElement('a')
   const filename = title.normalize('NFD').replace(/\p{M}/gu, '')
     .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
-  link.download = `${filename || 'gametoollab-tier-list'}.png`
+  link.download = `${filename || 'gamertoollab-tier-list'}.png`
   link.href = url
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 30_000)
@@ -214,7 +214,7 @@ export function TierList() {
   async function download() {
     setExporting(true)
     try {
-      await exportRanking(entries, title.trim() || t('Ma tier list · GameToolLab'))
+      await exportRanking(entries, title.trim() || t('Ma tier list · GamerToolLab'))
       setFeedback(t("Image PNG prête."))
     } catch {
       setFeedback(t("Impossible d’exporter le classement."))

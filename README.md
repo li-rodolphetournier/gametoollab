@@ -1,4 +1,4 @@
-# GameToolLab
+# GamerToolLab
 
 Squelette Next.js et Payload CMS pour le catalogue d’outils sur gamertoollab.com.
 

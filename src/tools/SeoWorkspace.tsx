@@ -103,7 +103,7 @@ function KeywordResearch({ live }: { live: boolean }) {
   }
 
   function copyMetrics() {
-    exportCsv('gametoollab-mots-cles.csv', [
+    exportCsv('gamertoollab-mots-cles.csv', [
       [t('Mot-clé'), t('Volume'), t('CPC'), t('Difficulté'), t('Score d’opportunité')],
       ...visible.map((row) => [
         row.keyword, row.volume ?? '', row.cpc ?? '', row.difficulty ?? '', opportunityScore(hints(row.keyword)) ?? '',
@@ -227,7 +227,7 @@ function KeywordResearch({ live }: { live: boolean }) {
             {live && !selected?.ranks && (
               <button type="button" className="button" disabled={busy} onClick={enrichRanks}>{t('Récupérer les rangs de domaines')}</button>
             )}
-            <button type="button" className="button" onClick={() => exportCsv('gametoollab-serp.csv', [
+            <button type="button" className="button" onClick={() => exportCsv('gamertoollab-serp.csv', [
               [t('Position'), t('Domaine'), t('Titre'), 'URL', t('Mots retrouvés dans le titre'), t('Discussion')],
               ...results.map((row) => [row.rank, row.host, row.title, row.url, `${row.matched}/${row.terms}`, row.discussion ? t('Oui') : t('Non')]),
             ])}>{t('Exporter la SERP')}</button>
@@ -342,7 +342,7 @@ function BacklinkResearch({ live }: { live: boolean }) {
               </div>
             ))}
           </div>
-          <button className="button" type="button" onClick={() => exportCsv('gametoollab-backlinks.csv', [
+          <button className="button" type="button" onClick={() => exportCsv('gamertoollab-backlinks.csv', [
             [t('Page source'), t('Page cible'), t('Ancre'), 'Follow', t('Statut')],
             ...rows.map((row) => [row.source, row.target, row.anchor, row.follow == null ? '' : row.follow ? 'follow' : 'nofollow', row.status]),
           ])}>{t('Exporter CSV')}</button>

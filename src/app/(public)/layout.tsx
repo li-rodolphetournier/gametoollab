@@ -6,7 +6,7 @@ import { PublicShell } from './PublicShell'
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: { default: 'GameToolLab', template: '%s | GameToolLab' },
+  title: { default: 'GamerToolLab', template: '%s | GamerToolLab' },
   description: 'Des outils pratiques pour les joueurs.',
 }
 

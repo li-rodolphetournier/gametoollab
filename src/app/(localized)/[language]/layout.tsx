@@ -7,7 +7,7 @@ import { PublicShell } from '../../(public)/PublicShell'
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: { default: 'GameToolLab', template: '%s | GameToolLab' },
+  title: { default: 'GamerToolLab', template: '%s | GamerToolLab' },
 }
 
 export default async function Layout({ children, params }: {

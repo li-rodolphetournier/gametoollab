@@ -64,7 +64,7 @@ export function SiteHeader() {
         </div>
       </div>
       <div className="header-medallion">
-        <Link className="medallion-brand" href={homeHref(language)} aria-label={t("GameToolLab - accueil")}>
+        <Link className="medallion-brand" href={homeHref(language)} aria-label={t("GamerToolLab - accueil")}>
           <img className="medallion-logo" src="/branding/gametoollab-logo.webp" alt="" width={700} height={571} fetchPriority="high" />
         </Link>
         <nav className="nav-arc" aria-label={t("Navigation principale")}>
@@ -88,7 +88,7 @@ export function SiteHeader() {
       >
         <div className="menu-drawer-content">
           <div className="menu-drawer-heading">
-            <h2 id="menu-title">GameToolLab</h2>
+            <h2 id="menu-title">GamerToolLab</h2>
             <button type="button" className="menu-toggle" onClick={() => drawer.current?.close()} aria-label={t("Fermer le menu")}>×</button>
           </div>
           <nav aria-label={t("Toutes les rubriques")}>
