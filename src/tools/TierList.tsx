@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { deleteTierList, readTierLists, saveTierList, type Entry, type Rank, type SavedList, type TierRow } from './tier-list-storage'
 import { defaultRows, imageTypes, isTierImage, maxEntries, maxLabelLength, maxRows, moveRow, placeEntry, removeRowEntries, rowTextColor, textCardLabels } from './tier-board'
 import { useTierDrag } from './use-tier-drag'
+import { genreTemplate } from './tier-template-genres'
 
 const emptyEntries: Entry[] = []
 
@@ -87,7 +88,8 @@ async function exportRanking(entries: Entry[], title: string, tiers: TierRow[]) 
 }
 
 export function TierList() {
-  const { t } = useLanguage()
+  const { language, t } = useLanguage()
+  const template = genreTemplate(language)
   const [library, setLibrary] = useState<SavedList[]>([])
   const [reading, setReading] = useState(true)
   const [writing, setWriting] = useState(false)
@@ -133,12 +135,12 @@ export function TierList() {
     return () => window.removeEventListener('beforeunload', warn)
   }, [changed, label, file, bulkText])
 
-  function open(list?: SavedList) {
+  function open(list?: SavedList, draft?: ReturnType<typeof genreTemplate>) {
     if (list && list.id === current?.id) return
     if ((changed || label || file || bulkText) && !window.confirm(t('Abandonner les modifications en cours ?'))) return
     setCurrent(list)
-    setTitle(list?.title ?? '')
-    setEntries(list?.entries ?? emptyEntries)
+    setTitle(draft?.title ?? list?.title ?? '')
+    setEntries(draft ? draft.entries() : list?.entries ?? emptyEntries)
     setRows(list?.rows ?? defaultRows)
     setBulkText('')
     setLabel('')
@@ -334,6 +336,12 @@ export function TierList() {
 
   return (
     <section className="panel" aria-label={t("Créateur de tier lists")}>
+      <section className="tier-library" aria-label={t('Partir d’un modèle')}>
+        <h2>{t('Partir d’un modèle')}</h2>
+        <p><strong>{template.title}</strong> · {t('16 cartes illustrées, de l’action à la stratégie.')}</p>
+        <button type="button" className="button" disabled={!canSwitch}
+          onClick={() => open(undefined, template)}>{t('Ouvrir comme nouvelle liste')}</button>
+      </section>
       <section className="tier-library">
         <h2>{t('Mes tier lists sauvegardées')}</h2>
         <p>{t('Tes listes et leurs images sont stockées dans ce navigateur.')}</p>
