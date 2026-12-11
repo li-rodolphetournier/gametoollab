@@ -3,6 +3,7 @@
 import { useLanguage } from './LanguageProvider'
 
 import { useEffect, useState } from 'react'
+import { TierTopNine } from './TierTopNine'
 import { deleteTierList, readTierLists, saveTierList, type Entry, type Rank, type SavedList } from './tier-list-storage'
 
 import { useTierDrag } from './use-tier-drag'
@@ -108,6 +109,7 @@ export function TierList() {
   const [feedback, setFeedback] = useState('')
   const [adding, setAdding] = useState(false)
   const [exporting, setExporting] = useState(false)
+  const [topNineSession, setTopNineSession] = useState(0)
 
   const { board, drag, start, move, finish } = useTierDrag((entry, rank) => {
     setEntryRank(entry.id, rank)
@@ -147,6 +149,7 @@ export function TierList() {
     setFile(undefined)
     setFileInputKey((key) => key + 1)
     setFeedback(list ? t('« {title} » ouverte.', { title: list.title }) : '')
+    setTopNineSession((version) => version + 1)
   }
 
   async function save() {
@@ -344,6 +347,7 @@ export function TierList() {
           <strong>{drag.entry.label}</strong>
         </div>
       )}
+      <TierTopNine key={topNineSession} entries={entries} title={title} />
       <p role="status">{feedback}</p>
     </section>
   )
