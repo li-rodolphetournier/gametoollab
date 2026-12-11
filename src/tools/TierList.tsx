@@ -2,6 +2,8 @@
 
 import { useLanguage } from './LanguageProvider'
 
+import { TierListPortable } from './TierListPortable'
+import { maxTierTransferBytes, parseTierTransfer, portableTierMaxEntries, serializeTierTransfer } from './tier-list-portable'
 import { useEffect, useState } from 'react'
 import { deleteTierList, readTierLists, saveTierList, type Entry, type Rank, type SavedList } from './tier-list-storage'
 
@@ -16,7 +18,7 @@ const tiers = [
 ] as const
 
 const emptyEntries: Entry[] = []
-const maxEntries = 24
+const maxEntries = portableTierMaxEntries
 
 function readImage(file: File) {
   return new Promise<string>((resolve, reject) => {
@@ -223,6 +225,47 @@ export function TierList() {
     }
   }
 
+  function downloadPortable() {
+    try {
+      const transfer = serializeTierTransfer(title.trim() || t('Ma tier list · GamerToolLab'), entries)
+      const url = URL.createObjectURL(new Blob([transfer.text], { type: 'application/json' }))
+      const link = document.createElement('a')
+      link.href = url
+      link.download = 'gamertoollab-tier-list.json'
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(url), 30_000)
+      setFeedback(transfer.omittedImages > 0
+        ? t('Fichier JSON prêt. Images non compatibles ignorées : {count}.', { count: transfer.omittedImages })
+        : t('Fichier JSON prêt.'))
+    } catch {
+      setFeedback(t('Impossible de créer le fichier JSON.'))
+    }
+  }
+
+  async function importPortable(transferFile: File) {
+    if (!canSwitch) return
+    if (transferFile.size > maxTierTransferBytes) {
+      setFeedback(t('Ce fichier dépasse la limite de 65 Mo.'))
+      return
+    }
+    setWriting(true)
+    try {
+      const imported = parseTierTransfer(await transferFile.text())
+      if ((changed || label || file) && !window.confirm(t('Abandonner les modifications en cours ?'))) return
+      setCurrent(undefined)
+      setTitle(imported.title)
+      setEntries(imported.entries.map((entry) => ({ ...entry, id: crypto.randomUUID() })))
+      setLabel('')
+      setFile(undefined)
+      setFileInputKey((key) => key + 1)
+      setFeedback(t('« {title} » importée comme nouvelle liste. Sauvegarde-la pour la conserver.', { title: imported.title }))
+    } catch {
+      setFeedback(t('Ce fichier JSON ne contient pas une tier list GamerToolLab compatible.'))
+    } finally {
+      setWriting(false)
+    }
+  }
+
   function setEntryRank(id: string, rank: Rank) {
     setEntries((items) => items.map((item) => item.id === id ? { ...item, rank } : item))
   }
@@ -292,6 +335,7 @@ export function TierList() {
           </ul>
         )}
       </section>
+      <TierListPortable canExport={!!title.trim() || entries.length > 0} importing={writing} disabled={!canSwitch} onExport={downloadPortable} onImport={(file) => void importPortable(file)} />
       <fieldset ref={board} disabled={writing}>
         <form className="tier-title" onSubmit={(event) => { event.preventDefault(); void save() }}>
           <label>{t('Titre de la tier list')}
