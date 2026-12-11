@@ -1,11 +1,16 @@
 'use client'
 
+import { TierListDuel } from './TierListDuel'
 import { useLanguage } from './LanguageProvider'
 
+import { TierListPortable } from './TierListPortable'
+import { maxTierTransferBytes, parseTierTransfer, portableTierMaxEntries, serializeTierTransfer } from './tier-list-portable'
 import { useEffect, useState } from 'react'
+import { TierTopNine } from './TierTopNine'
 import { deleteTierList, readTierLists, saveTierList, type Entry, type Rank, type SavedList } from './tier-list-storage'
 
 import { useTierDrag } from './use-tier-drag'
+import { illustratedTierTemplates } from './tier-template-genres'
 
 const tiers = [
   { id: 'S', color: '#f48187' },
@@ -16,7 +21,7 @@ const tiers = [
 ] as const
 
 const emptyEntries: Entry[] = []
-const maxEntries = 24
+const maxEntries = portableTierMaxEntries
 
 function readImage(file: File) {
   return new Promise<string>((resolve, reject) => {
@@ -94,7 +99,8 @@ async function exportRanking(entries: Entry[], title: string) {
 }
 
 export function TierList() {
-  const { t } = useLanguage()
+  const { language, t } = useLanguage()
+  const templates = illustratedTierTemplates(language)
   const [library, setLibrary] = useState<SavedList[]>([])
   const [reading, setReading] = useState(true)
   const [writing, setWriting] = useState(false)
@@ -108,6 +114,7 @@ export function TierList() {
   const [feedback, setFeedback] = useState('')
   const [adding, setAdding] = useState(false)
   const [exporting, setExporting] = useState(false)
+  const [topNineSession, setTopNineSession] = useState(0)
 
   const { board, drag, start, move, finish } = useTierDrag((entry, rank) => {
     setEntryRank(entry.id, rank)
@@ -137,16 +144,17 @@ export function TierList() {
     return () => window.removeEventListener('beforeunload', warn)
   }, [changed, label, file])
 
-  function open(list?: SavedList) {
+  function open(list?: SavedList, draft?: (typeof templates)[number]) {
     if (list && list.id === current?.id) return
     if ((changed || label || file) && !window.confirm(t('Abandonner les modifications en cours ?'))) return
     setCurrent(list)
-    setTitle(list?.title ?? '')
-    setEntries(list?.entries ?? emptyEntries)
+    setTitle(draft?.title ?? list?.title ?? '')
+    setEntries(draft ? draft.entries() : list?.entries ?? emptyEntries)
     setLabel('')
     setFile(undefined)
     setFileInputKey((key) => key + 1)
     setFeedback(list ? t('« {title} » ouverte.', { title: list.title }) : '')
+    setTopNineSession((version) => version + 1)
   }
 
   async function save() {
@@ -223,6 +231,48 @@ export function TierList() {
     }
   }
 
+  function downloadPortable() {
+    try {
+      const transfer = serializeTierTransfer(title.trim() || t('Ma tier list · GamerToolLab'), entries)
+      const url = URL.createObjectURL(new Blob([transfer.text], { type: 'application/json' }))
+      const link = document.createElement('a')
+      link.href = url
+      link.download = 'gamertoollab-tier-list.json'
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(url), 30_000)
+      setFeedback(transfer.omittedImages > 0
+        ? t('Fichier JSON prêt. Images non compatibles ignorées : {count}.', { count: transfer.omittedImages })
+        : t('Fichier JSON prêt.'))
+    } catch {
+      setFeedback(t('Impossible de créer le fichier JSON.'))
+    }
+  }
+
+  async function importPortable(transferFile: File) {
+    if (!canSwitch) return
+    if (transferFile.size > maxTierTransferBytes) {
+      setFeedback(t('Ce fichier dépasse la limite de 65 Mo.'))
+      return
+    }
+    setWriting(true)
+    try {
+      const imported = parseTierTransfer(await transferFile.text())
+      if ((changed || label || file) && !window.confirm(t('Abandonner les modifications en cours ?'))) return
+      setCurrent(undefined)
+      setTopNineSession((version) => version + 1)
+      setTitle(imported.title)
+      setEntries(imported.entries.map((entry) => ({ ...entry, id: crypto.randomUUID() })))
+      setLabel('')
+      setFile(undefined)
+      setFileInputKey((key) => key + 1)
+      setFeedback(t('« {title} » importée comme nouvelle liste. Sauvegarde-la pour la conserver.', { title: imported.title }))
+    } catch {
+      setFeedback(t('Ce fichier JSON ne contient pas une tier list GamerToolLab compatible.'))
+    } finally {
+      setWriting(false)
+    }
+  }
+
   function setEntryRank(id: string, rank: Rank) {
     setEntries((items) => items.map((item) => item.id === id ? { ...item, rank } : item))
   }
@@ -265,6 +315,22 @@ export function TierList() {
 
   return (
     <section className="panel" aria-label={t("Créateur de tier lists")}>
+      <section className="tier-library" aria-labelledby="illustrated-tier-templates">
+        <h2 id="illustrated-tier-templates">{t('Modèles illustrés')}</h2>
+        <p>{t('Chaque modèle ouvre une nouvelle liste sans modifier tes listes sauvegardées.')}</p>
+        <div className="tool-grid">
+          {templates.map((template) => (
+            <article key={template.id} className="tool-card">
+              <h3>{template.title}</h3>
+              <p>{t('{count} cartes illustrées', { count: template.count })}</p>
+              <button type="button" className="button" disabled={!canSwitch}
+                onClick={() => open(undefined, template)} aria-label={t('Ouvrir le modèle {title}', { title: template.title })}>
+                {t('Ouvrir le modèle')}
+              </button>
+            </article>
+          ))}
+        </div>
+      </section>
       <section className="tier-library">
         <h2>{t('Mes tier lists sauvegardées')}</h2>
         <p>{t('Tes listes et leurs images sont stockées dans ce navigateur.')}</p>
@@ -292,6 +358,7 @@ export function TierList() {
           </ul>
         )}
       </section>
+      <TierListPortable canExport={!!title.trim() || entries.length > 0} importing={writing} disabled={!canSwitch} onExport={downloadPortable} onImport={(file) => void importPortable(file)} />
       <fieldset ref={board} disabled={writing}>
         <form className="tier-title" onSubmit={(event) => { event.preventDefault(); void save() }}>
           <label>{t('Titre de la tier list')}
@@ -338,12 +405,14 @@ export function TierList() {
           {t("Exporter le classement en PNG")}
         </button>
       </fieldset>
+      <TierListDuel entries={entries} />
       {drag && (
         <div className="tier-entry tier-drag-preview" aria-hidden="true" style={{ left: drag.x, top: drag.y }}>
           {drag.entry.image && <img src={drag.entry.image} alt="" width={100} height={56} draggable={false} />}
           <strong>{drag.entry.label}</strong>
         </div>
       )}
+      <TierTopNine key={topNineSession} entries={entries} title={title} />
       <p role="status">{feedback}</p>
     </section>
   )
