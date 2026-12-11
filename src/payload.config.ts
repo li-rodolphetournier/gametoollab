@@ -21,6 +21,9 @@ export default buildConfig({
   db: postgresAdapter({ pool: { connectionString }, prodMigrations: migrations }),
   admin: {
     user: Users.slug,
+    meta: {
+      icons: [{ rel: 'icon', url: '/favicon.ico', type: 'image/x-icon' }],
+    },
     importMap: { baseDir: resolve('src') },
     components: {
       graphics: { Logo: '/admin/LoginLogo#LoginLogo' },
