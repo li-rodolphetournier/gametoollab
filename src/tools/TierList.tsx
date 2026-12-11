@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { deleteTierList, readTierLists, saveTierList, type Entry, type Rank, type SavedList } from './tier-list-storage'
 
 import { useTierDrag } from './use-tier-drag'
+import { illustratedTierTemplates } from './tier-template-genres'
 
 const tiers = [
   { id: 'S', color: '#f48187' },
@@ -94,7 +95,8 @@ async function exportRanking(entries: Entry[], title: string) {
 }
 
 export function TierList() {
-  const { t } = useLanguage()
+  const { language, t } = useLanguage()
+  const templates = illustratedTierTemplates(language)
   const [library, setLibrary] = useState<SavedList[]>([])
   const [reading, setReading] = useState(true)
   const [writing, setWriting] = useState(false)
@@ -137,12 +139,12 @@ export function TierList() {
     return () => window.removeEventListener('beforeunload', warn)
   }, [changed, label, file])
 
-  function open(list?: SavedList) {
+  function open(list?: SavedList, draft?: (typeof templates)[number]) {
     if (list && list.id === current?.id) return
     if ((changed || label || file) && !window.confirm(t('Abandonner les modifications en cours ?'))) return
     setCurrent(list)
-    setTitle(list?.title ?? '')
-    setEntries(list?.entries ?? emptyEntries)
+    setTitle(draft?.title ?? list?.title ?? '')
+    setEntries(draft ? draft.entries() : list?.entries ?? emptyEntries)
     setLabel('')
     setFile(undefined)
     setFileInputKey((key) => key + 1)
@@ -265,6 +267,22 @@ export function TierList() {
 
   return (
     <section className="panel" aria-label={t("Créateur de tier lists")}>
+      <section className="tier-library" aria-labelledby="illustrated-tier-templates">
+        <h2 id="illustrated-tier-templates">{t('Modèles illustrés')}</h2>
+        <p>{t('Chaque modèle ouvre une nouvelle liste sans modifier tes listes sauvegardées.')}</p>
+        <div className="tool-grid">
+          {templates.map((template) => (
+            <article key={template.id} className="tool-card">
+              <h3>{template.title}</h3>
+              <p>{t('{count} cartes illustrées', { count: template.count })}</p>
+              <button type="button" className="button" disabled={!canSwitch}
+                onClick={() => open(undefined, template)} aria-label={t('Ouvrir le modèle {title}', { title: template.title })}>
+                {t('Ouvrir le modèle')}
+              </button>
+            </article>
+          ))}
+        </div>
+      </section>
       <section className="tier-library">
         <h2>{t('Mes tier lists sauvegardées')}</h2>
         <p>{t('Tes listes et leurs images sont stockées dans ce navigateur.')}</p>
