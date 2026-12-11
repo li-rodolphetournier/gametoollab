@@ -496,3 +496,11 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   justify-self: start;
 }
 
+
+.tier-bulk, .tier-settings { margin-block: .9rem; }
+.tier-bulk > summary, .tier-settings > summary { cursor: pointer; font-weight: 650; }
+.tier-row-settings { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem; margin-block: .6rem; }
+.tier-row-settings input[type=color] { display: block; min-width: 3rem; padding: .2rem; }
+.tier-row h2 { overflow-wrap: anywhere; text-align: center; padding-inline: .12rem; }
+.tier-entry[data-insert=before] { box-shadow: -3px 0 var(--accent); }
+.tier-entry[data-insert=after] { box-shadow: 3px 0 var(--accent); }

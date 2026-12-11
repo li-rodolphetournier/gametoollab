@@ -1,6 +1,7 @@
-export type Rank = 'S' | 'A' | 'B' | 'C' | 'D' | 'pending'
+export type Rank = string
+export type TierRow = { id: Rank; label: string; color: string }
 export type Entry = { id: string; label: string; rank: Rank; image?: string }
-export type SavedList = { id: string; title: string; entries: Entry[]; updatedAt: number }
+export type SavedList = { id: string; title: string; entries: Entry[]; updatedAt: number; rows?: TierRow[] }
 
 const storeName = 'lists'
 

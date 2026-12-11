@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import type { Entry, Rank } from './tier-list-storage'
 
 type Point = { x: number; y: number }
-type Drag = Point & { entry: Entry; over?: Rank }
+type Target = { rank: Rank; card?: string; after?: boolean }
+type Drag = Point & { entry: Entry; over?: Rank; card?: string; after?: boolean }
 type Gesture = {
   entry: Entry
   pointerId: number
@@ -11,7 +12,7 @@ type Gesture = {
   moving: boolean
 }
 
-export function useTierDrag(onDrop: (entry: Entry, rank: Rank) => void) {
+export function useTierDrag(onDrop: (entry: Entry, target: Target) => void) {
   const board = useRef<HTMLFieldSetElement>(null)
   const gesture = useRef<Gesture | null>(null)
   const frame = useRef<number | null>(null)
@@ -21,14 +22,19 @@ export function useTierDrag(onDrop: (entry: Entry, rank: Rank) => void) {
     if (frame.current !== null) cancelAnimationFrame(frame.current)
   }, [])
 
-  function rankAt({ x, y }: Point) {
-    const target = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-tier-drop]')
-    if (target && board.current?.contains(target)) return target.dataset.tierDrop as Rank
+  function targetAt({ x, y }: Point): Target | undefined {
+    const element = document.elementFromPoint(x, y)
+    const target = element?.closest<HTMLElement>('[data-tier-drop]')
+    if (!target || !board.current?.contains(target) || !target.dataset.tierDrop) return
+    const card = element?.closest<HTMLElement>('[data-tier-card]')
+    const bounds = card?.getBoundingClientRect()
+    return { rank: target.dataset.tierDrop, card: card?.dataset.tierCard, after: bounds ? x >= bounds.left + bounds.width / 2 : undefined }
   }
 
   function showDrag({ entry, position }: Gesture) {
-    const rank = rankAt(position)
-    setDrag({ entry, ...position, over: rank === entry.rank ? undefined : rank })
+    const target = targetAt(position)
+    const usable = target && (target.rank !== entry.rank || (target.card && target.card !== entry.id))
+    setDrag({ entry, ...position, over: usable ? target.rank : undefined, card: usable ? target.card : undefined, after: usable ? target.after : undefined })
   }
 
   function scrollNearEdge() {
@@ -73,8 +79,8 @@ export function useTierDrag(onDrop: (entry: Entry, rank: Rank) => void) {
     }
     setDrag(null)
     if (dropped && active.moving) {
-      const rank = rankAt({ x: event.clientX, y: event.clientY })
-      if (rank && rank !== active.entry.rank) onDrop(active.entry, rank)
+      const target = targetAt({ x: event.clientX, y: event.clientY })
+      if (target && (target.rank !== active.entry.rank || (target.card && target.card !== active.entry.id))) onDrop(active.entry, target)
     }
   }
 
