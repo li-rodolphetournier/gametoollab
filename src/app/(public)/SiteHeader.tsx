@@ -37,7 +37,7 @@ export function SiteHeader({ variant = 'round' }: { variant?: 'round' | 'classic
             </button>
             <details className="language-switch">
             <summary className="language-toggle" aria-label={t('Langue')}>
-              {language.toUpperCase()} <span aria-hidden="true">?</span>
+              {language.toUpperCase()}
             </summary>
             <ul>
               {options.map(({ code, name, direction }) => (

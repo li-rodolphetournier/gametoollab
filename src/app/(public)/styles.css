@@ -1,58 +1,60 @@
 :root {
   color-scheme: dark;
-  --bg: #000000;
-  --surface: #111e30;
-  --line: #314863;
-  --text: #f4faff;
-  --muted: #bdcce1;
-  --accent: #65e6ff;
-  --accent-blue: #79aaff;
-  --accent-ink: #041626;
-  --hero-glow: #163f69;
-  --hero-base: #101d2e;
-  --feature-bg: #142b46;
-  --feature-border: #3f6b91;
-  --inner-bg: #0c1829;
-  --field-bg: #0b1728;
-  --field-border: #55718f;
-  --control-border: #5e7d9d;
-  --button-bg: #1c3551;
-  --stick-bg: #172b43;
-  --reaction-border: #6c88a5;
-  --reaction-bg: #1a3454;
-  --topbar-glow: #13365c;
-  --chrome-bg: #0c1726;
-  --chrome-border: #3c709b;
-  --menu-bg: #122842;
+  --bg: #071221;
+  --surface: #101F34;
+  --line: #2D4765;
+  --text: #F4FAFF;
+  --muted: #BECFE4;
+  --accent: #70D5FF;
+  --accent-blue: #58ABFF;
+  --primary-start: #70D5FF;
+  --accent-ink: #041425;
+  --hero-glow: #124578;
+  --hero-base: #101F34;
+  --feature-bg: #132B48;
+  --feature-border: #3F72A4;
+  --inner-bg: #0B192B;
+  --field-bg: #0A1728;
+  --field-border: #54769A;
+  --control-border: #5C80A7;
+  --button-bg: #193554;
+  --stick-bg: #142A44;
+  --reaction-border: #6C8AAC;
+  --reaction-bg: #183556;
+  --topbar-glow: #114475;
+  --chrome-bg: #0A192C;
+  --chrome-border: #3A6B99;
+  --menu-bg: #112842;
   --hover-bg: #183654;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f7fbff;
-  --surface: #ffffff;
-  --line: #b7c8d8;
-  --text: #152638;
-  --muted: #43566c;
-  --accent: #006c91;
-  --accent-blue: #79baff;
-  --hero-glow: #d3ecff;
-  --hero-base: #eff7ff;
-  --feature-bg: #e5f3ff;
-  --feature-border: #8db4d4;
-  --inner-bg: #edf5fc;
-  --field-bg: #ffffff;
-  --field-border: #819ab2;
-  --control-border: #819ab2;
-  --button-bg: #deedf9;
-  --stick-bg: #e2eff9;
-  --reaction-border: #708ca7;
-  --reaction-bg: #d5e9f8;
-  --topbar-glow: #c8e5fa;
-  --chrome-bg: #e8f3fc;
-  --chrome-border: #86a9c5;
-  --menu-bg: #e3f0fa;
-  --hover-bg: #d4e9f8;
+  --bg: #F4FAFF;
+  --surface: #FFFFFF;
+  --line: #B8CFE2;
+  --text: #13263D;
+  --muted: #425973;
+  --accent: #005986;
+  --accent-blue: #62B6FF;
+  --primary-start: #77D7FF;
+  --hero-glow: #D2EFFF;
+  --hero-base: #ECF7FF;
+  --feature-bg: #E5F4FF;
+  --feature-border: #86B7DB;
+  --inner-bg: #EAF5FE;
+  --field-bg: #FFFFFF;
+  --field-border: #6D8DAA;
+  --control-border: #6D8DAA;
+  --button-bg: #DEEEFC;
+  --stick-bg: #E1F0FC;
+  --reaction-border: #6D8DAA;
+  --reaction-bg: #D8EDFC;
+  --topbar-glow: #CAE9FD;
+  --chrome-bg: #E6F3FE;
+  --chrome-border: #79A8D0;
+  --menu-bg: #E0EFFC;
+  --hover-bg: #D1E9FB;
 }
 
 * { box-sizing: border-box; }
@@ -145,7 +147,7 @@ input, select {
   font-weight: 700;
   cursor: pointer;
 }
-.primary { background: linear-gradient(110deg, var(--accent), var(--accent-blue)); color: var(--accent-ink); border-color: var(--accent-blue); }
+.primary { background: linear-gradient(110deg, var(--primary-start), var(--accent-blue)); color: var(--accent-ink); border-color: var(--accent-blue); }
 .button:hover:not(:disabled) { filter: brightness(1.15); }
 .button:disabled { opacity: .58; cursor: default; }
 .results, .tier-row ul, .pending ul { padding: 0; list-style: none; }
@@ -350,6 +352,7 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 }
 .menu-drawer::backdrop { background: #020914b8; }
 .menu-drawer-content { padding: 1.25rem; }
+.menu-drawer-content .menu-toggle { border: 0; background: transparent; }
 .menu-drawer-heading { display: flex; align-items: center; justify-content: space-between; gap: .7rem; }
 .menu-drawer ul, .site-footer ul { list-style: none; padding: 0; }
 .menu-drawer li { border-bottom: 1px solid var(--line); }
@@ -390,6 +393,10 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   text-decoration: none;
 }
 .language-toggle:hover { background: var(--hover-bg); }
+
+.site-topbar .menu-toggle,
+.site-topbar .theme-toggle,
+.site-topbar .language-toggle { border: 0; background: transparent; }
 
 .language-switch { position: relative; z-index: 2; }
 .language-switch summary { cursor: pointer; list-style: none; gap: .3rem; }
