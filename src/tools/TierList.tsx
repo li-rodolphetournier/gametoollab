@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { deleteTierList, readTierLists, saveTierList, type Entry, type Rank, type SavedList } from './tier-list-storage'
 
 import { useTierDrag } from './use-tier-drag'
+import { TierListDuel } from './TierListDuel'
 
 const tiers = [
   { id: 'S', color: '#f48187' },
@@ -338,6 +339,7 @@ export function TierList() {
           {t("Exporter le classement en PNG")}
         </button>
       </fieldset>
+      <TierListDuel entries={entries} />
       {drag && (
         <div className="tier-entry tier-drag-preview" aria-hidden="true" style={{ left: drag.x, top: drag.y }}>
           {drag.entry.image && <img src={drag.entry.image} alt="" width={100} height={56} draggable={false} />}

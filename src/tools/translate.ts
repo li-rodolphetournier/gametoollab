@@ -2,6 +2,16 @@ export type Language = string
 
 export const englishMessages: Record<string, string> = {
   "Changer le thème": "Switch color theme",
+  "Duel 1 contre 1": "Head-to-head duel",
+  "Choisis ta carte préférée à chaque duel. Le résultat ne modifie pas les rangs de ta tier list.": "Choose your favourite card in each duel. The result does not change the tiers on your board.",
+  "Ajoute au moins deux cartes pour lancer un duel.": "Add at least two cards to start a duel.",
+  "Lancer le duel": "Start the duel",
+  "Recommencer le duel": "Restart the duel",
+  "Recommencer ce duel et effacer ses choix ?": "Restart this duel and clear your choices?",
+  "La reprise après fermeture est indisponible dans ce navigateur.": "This browser cannot resume the duel after closing the page.",
+  "Comparaison {n} : {left} ou {right} ?": "Match {n}: {left} or {right}?",
+  "Choix {n} : {name}": "Option {n}: {name}",
+  "Classement du duel": "Duel ranking",
   "Générateur d'anagrammes": "Anagram generator",
   "Mot ou expression": "Word or phrase",
   "Exemple : chien ou game tool": "Example: listen or game tool",
