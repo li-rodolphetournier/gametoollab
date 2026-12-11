@@ -445,6 +445,18 @@ export function TierList() {
             >
               <h2 style={{ backgroundColor: tier.color, color: rowTextColor(tier.color) }}>{tier.label}</h2>
               <ul>{renderEntries(tier.id)}</ul>
+              {entries.some((entry) => entry.rank === tier.id) && (
+                <div className="tier-row-tools">
+                  <button type="button" className="button" disabled={!canSwitch}
+                    aria-label={t('Vider le rang {rank}', { rank: tier.label })}
+                    onClick={() => {
+                      setEntries((items) => removeRowEntries(items, tier.id))
+                      setFeedback(t('Les cartes du rang {rank} sont de nouveau à classer.', { rank: tier.label }))
+                    }}>
+                    {t('Vider le rang')}
+                  </button>
+                </div>
+              )}
             </section>
           ))}
         </div>

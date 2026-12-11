@@ -156,6 +156,7 @@ input, select {
 .tier-board { display: grid; gap: .4rem; margin-block: 1.1rem; }
 .tier-row { display: grid; grid-template-columns: 2.7rem 1fr; min-height: 3.3rem; background: var(--inner-bg); border-radius: .4rem; overflow: hidden; }
 .tier-row h2 { display: grid; place-items: center; color: #161824; font-size: 1.25rem; }
+.tier-row-tools { grid-column: 2; padding: 0 .4rem .4rem; }
 .tier-row ul, .pending ul { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: .4rem; }
 .tier-entry { display: grid; gap: .25rem; padding: .4rem; border-radius: .4rem; background: var(--button-bg); min-width: 7rem; max-width: 12rem; }
 .tier-entry strong { overflow-wrap: anywhere; }
