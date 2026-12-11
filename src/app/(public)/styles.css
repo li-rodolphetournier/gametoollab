@@ -282,6 +282,9 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
   font-weight: 700;
   cursor: pointer;
 }
+.site-topbar .menu-toggle,
+.site-topbar .theme-toggle,
+.site-topbar .language-toggle { border: 0; }
 .menu-lines { display: grid; gap: 4px; }
 .menu-lines i { display: block; width: 14px; height: 2px; background: currentColor; }
 .header-medallion {

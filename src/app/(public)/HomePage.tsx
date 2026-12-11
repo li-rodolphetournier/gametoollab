@@ -2,12 +2,12 @@ import Link from 'next/link'
 import { toolSections } from '../../tools/navigation'
 import { publishedTools } from '../../tools/public-catalog'
 
-import { catalogHref, homeHref, pageAlternates, toolHref } from '../../tools/routes'
-import { translate } from '../../tools/translate'
 import { availableLanguages } from '../../tools/available-languages'
-import { getSeoPage } from '../../tools/seo-page-data'
+import { catalogHref, homeHref, pageAlternates, toolHref } from '../../tools/routes'
 import { seoMetadata } from '../../tools/seo-metadata'
+import { getSeoPage } from '../../tools/seo-page-data'
 import type { SiteLanguage } from '../../tools/site-languages'
+import { translate } from '../../tools/translate'
 
 export async function homeMetadata(language: SiteLanguage) {
   const seo = await getSeoPage('home', language)
@@ -31,7 +31,7 @@ export async function HomePage({ language }: { language: SiteLanguage }) {
     <main className="shell">
       <h1>{seo.heading}</h1>
       <section id="outils" className="catalog">
-        <h2>{t("Les outils")}</h2>
+        {/* <h2>{t("Les outils")}</h2> */}
         {tools.length === 0 && <p>{t("Aucun outil publié pour le moment.")}</p>}
         {toolSections.map(({ id, title }) => {
           const entries = tools.filter((tool) => tool.category === title)
