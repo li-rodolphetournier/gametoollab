@@ -1,12 +1,12 @@
 'use client'
 
+import { TierListDuel } from './TierListDuel'
 import { useLanguage } from './LanguageProvider'
 
 import { useEffect, useState } from 'react'
 import { deleteTierList, readTierLists, saveTierList, type Entry, type Rank, type SavedList } from './tier-list-storage'
 
 import { useTierDrag } from './use-tier-drag'
-import { TierListDuel } from './TierListDuel'
 
 const tiers = [
   { id: 'S', color: '#f48187' },
