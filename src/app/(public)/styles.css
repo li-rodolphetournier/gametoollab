@@ -374,6 +374,7 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 @media (max-width: 660px) {
   .site-header { min-height: 164px; }
   .site-topbar, .header-inner { height: 58px; min-height: 58px; }
+  .site-topbar .menu-toggle { position: relative; z-index: 3; }
   .header-medallion { inset-block-start: 5px; width: min(360px, calc(100% - 16px)); height: 154px; }
   .medallion-brand { height: 108px; }
   .nav-arc { gap: .2rem .45rem; }
