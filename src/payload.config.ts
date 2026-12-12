@@ -17,7 +17,7 @@ if (!secret || secret.length < 32 || !connectionString) {
 
 export default buildConfig({
   secret,
-  db: postgresAdapter({ pool: { connectionString }, push: false }),
+  db: postgresAdapter({ pool: { connectionString }, push: process.env.NODE_ENV !== 'production' }),
   admin: {
     user: Users.slug,
     meta: {
