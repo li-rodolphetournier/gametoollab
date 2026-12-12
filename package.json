@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "npm run generate && next dev",
     "generate": "payload generate:types && payload generate:importmap",
-    "prebuild": "payload migrate",
+    "migrate": "payload migrate",
     "build": "npm run generate && next build --webpack",
     "start": "next start",
     "typecheck": "npm run generate && tsc --noEmit",
