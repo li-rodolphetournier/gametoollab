@@ -15,10 +15,9 @@ export const publisherDetails = cache(async (language: string) => {
 })
 
 export function readyToIndex(page: InformationPage, details: Awaited<ReturnType<typeof publisherDetails>>) {
+  if (page === 'about' || page === 'contact') return true
   if (!details) return false
   switch (page) {
-    case 'contact':
-      return Boolean(details.contactEmail && details.publisherAddress)
     case 'legal':
       return Boolean(details.publisherName && details.legalForm && details.publisherAddress && details.contactEmail
         && details.publisherPhone && details.publicationDirector && details.hostingName && details.hostingAddress && details.hostingPhone)

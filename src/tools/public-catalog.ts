@@ -27,6 +27,7 @@ export async function publishedTools(language: SiteLanguage) {
     const localized = language.id === undefined ? undefined : translations.find((entry) => translationId(entry.language) === language.id)
     return [{
       ...tool,
+      updatedAt: doc.updatedAt,
       includeInSitemap: doc.includeInSitemap !== false,
       robotsIndex: doc.robotsIndex !== false,
       translatedLanguageIds: translations.map((entry) => translationId(entry.language)),

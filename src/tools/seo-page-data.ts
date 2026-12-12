@@ -18,6 +18,7 @@ export const getSeoPage = cache(async (key: SeoPageKey, language: SiteLanguage) 
   const localized = language.id === undefined || Boolean(translated?.heading && translated?.seoTitle && translated?.metaDescription)
 
   return {
+    updatedAt: doc?.updatedAt,
     heading: copy?.heading?.trim() || fallback.heading,
     intro: copy?.intro?.trim() || fallback.intro,
     seoTitle: copy?.seoTitle?.trim() || fallback.seoTitle,

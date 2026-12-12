@@ -4,6 +4,7 @@ import { informationHref, informationPages, type InformationPage as PageKey } fr
 import { publisherDetails, readyToIndex } from '../../tools/publisher-details'
 import type { SiteLanguage } from '../../tools/site-languages'
 import { translate } from '../../tools/translate'
+import { contactEmail } from '../../tools/site-identity'
 
 type Details = Awaited<ReturnType<typeof publisherDetails>>
 
@@ -31,20 +32,27 @@ function DetailsList({ items }: { items: Array<[string, ReactNode]> }) {
   )
 }
 
-function emailLink(details: Details) {
-  return details?.contactEmail
-    ? <a href={`mailto:${details.contactEmail}`}>{details.contactEmail}</a>
-    : null
+function emailLink() {
+  return <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
 }
 
 type Copy = (message: string, values?: Record<string, string | number>) => string
+
+function AboutContent({ t }: { details: Details; t: Copy }) {
+  return (
+    <>
+      <p>{t('GamerToolLab rassemble des outils gratuits pour les joueurs : générateurs de noms et de textes, calculateurs, classements et tests dans le navigateur.')}</p>
+      <p>{t('Les outils fonctionnent sans compte. Les résultats des calculateurs et des tests dépendent des paramètres renseignés, de l’appareil et du navigateur utilisés.')}</p>
+    </>
+  )
+}
 
 function ContactContent({ details, t }: { details: Details; t: Copy }) {
   return (
     <>
       <p>{t('Une question sur un outil, un bug à signaler ou une proposition de partenariat ? Écris-nous par e-mail.')}</p>
       <DetailsList items={[
-        [t('E-mail professionnel'), emailLink(details)],
+        [t('E-mail professionnel'), emailLink()],
         [t('Adresse professionnelle'), details?.publisherAddress],
         [t('Téléphone'), details?.publisherPhone],
       ]} />
@@ -62,7 +70,7 @@ function LegalContent({ details, t }: { details: Details; t: Copy }) {
           [t('Éditeur'), details?.publisherName],
           [t('Statut'), details?.legalForm],
           [t('Adresse professionnelle'), details?.publisherAddress],
-          [t('E-mail professionnel'), emailLink(details)],
+          [t('E-mail professionnel'), emailLink()],
           [t('Téléphone'), details?.publisherPhone],
           [t('Responsable de la publication'), details?.publicationDirector],
           [t('Immatriculation'), details?.registration],
@@ -89,7 +97,7 @@ function PrivacyContent({ details, t }: { details: Details; t: Copy }) {
     <>
       <section>
         <h2>{t('Responsable du traitement')}</h2>
-        <DetailsList items={[[t('Éditeur'), details?.publisherName], [t('E-mail professionnel'), emailLink(details)]]} />
+        <DetailsList items={[[t('Éditeur'), details?.publisherName], [t('E-mail professionnel'), emailLink()]]} />
       </section>
       <section>
         <h2>{t('Utilisation des outils et stockage local')}</h2>
@@ -122,7 +130,7 @@ function PrivacyContent({ details, t }: { details: Details; t: Copy }) {
 export async function InformationPage({ page, language }: { page: PageKey; language: SiteLanguage }) {
   const details = await publisherDetails(language.code)
   const t: Copy = (message, values) => translate(language.code, message, values, language.translations)
-  const Body = { legal: LegalContent, privacy: PrivacyContent, contact: ContactContent }[page]
+  const Body = { about: AboutContent, legal: LegalContent, privacy: PrivacyContent, contact: ContactContent }[page]
 
   return (
     <main className="shell tool-page information-page">
