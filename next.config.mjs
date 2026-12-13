@@ -1,3 +1,11 @@
 import { withPayload } from '@payloadcms/next/withPayload'
 
-export default withPayload({ poweredByHeader: false })
+export default withPayload({
+  poweredByHeader: false,
+  async headers() {
+    return [{
+      source: '/branding/gamertoollab-header-v1-:width(360|720|1080).webp',
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+    }]
+  },
+})

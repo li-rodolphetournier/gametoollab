@@ -12,8 +12,8 @@ import { translate } from '../../tools/translate'
 import { WebMcpCatalog } from './WebMcpCatalog'
 
 export async function homeMetadata(language: SiteLanguage) {
-  const seo = await getSeoPage('home', language)
-  const available = (await availableLanguages())
+  const [seo, languages] = await Promise.all([getSeoPage('home', language), availableLanguages()])
+  const available = languages
     .filter((entry) => entry.id === undefined || Object.keys(entry.translations ?? {}).length > 0)
     .map((entry) => entry.code)
   return seoMetadata({
@@ -25,8 +25,7 @@ export async function homeMetadata(language: SiteLanguage) {
 }
 
 export async function HomePage({ language }: { language: SiteLanguage }) {
-  const tools = await publishedTools(language)
-  const seo = await getSeoPage('home', language)
+  const [tools, seo] = await Promise.all([publishedTools(language), getSeoPage('home', language)])
   const t = (message: string) => translate(language.code, message, undefined, language.translations)
   const homeUrl = new URL(homeHref(language.code), siteUrl).href
   const organizationId = new URL('/#organization', siteUrl).href

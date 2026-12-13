@@ -128,11 +128,18 @@ jobs:
           const home = await (await request('/')).text()
           assert.ok(home.includes('Navigation principale'))
           assert.ok(!home.includes('Aucun outil publié pour le moment.'))
-          assert.ok(home.includes('src="/branding/gamertoollab-color-logo.webp"'))
-          const logo = await request('/branding/gamertoollab-color-logo.webp')
-          assert.equal(logo.status, 200)
-          assert.equal(logo.headers.get('content-type'), 'image/webp')
-          assert.equal(Buffer.from(await logo.arrayBuffer()).toString('ascii', 8, 12), 'WEBP')
+          assert.ok(home.includes('src="/branding/gamertoollab-header-v1-720.webp"'))
+          for (const width of [360, 720, 1080]) {
+            const path = '/branding/gamertoollab-header-v1-' + width + '.webp'
+            assert.ok(home.includes(path + ' ' + width + 'w'))
+            const logo = await request(path)
+            assert.equal(logo.status, 200)
+            assert.equal(logo.headers.get('content-type'), 'image/webp')
+            assert.match(logo.headers.get('cache-control') ?? '', /immutable/)
+            const image = Buffer.from(await logo.arrayBuffer())
+            assert.equal(image.toString('ascii', 8, 12), 'WEBP')
+            assert.ok(image.length < 100_000, 'Header asset stays under 100 kB')
+          }
           assert.ok(home.includes('Ouvrir le menu'))
           assert.ok(home.includes('site-footer'))
           assert.ok(home.includes('id="generateurs"'))
