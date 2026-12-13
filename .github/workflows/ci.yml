@@ -125,6 +125,20 @@ jobs:
           for (const result of [...anagrams.dictionaryAnagrams('game tool', 'en'), ...anagrams.creativeAnagrams('game tool')]) {
             assert.equal(anagrams.anagramLetters(result).split('').sort().join(''), 'aeglmoot')
           }
+          const aiCatalog = await request('/.well-known/ai-catalog.json')
+          assert.equal(aiCatalog.status, 200)
+          assert.equal(aiCatalog.headers.get('content-type'), 'application/ai-catalog+json')
+          const manifest = await aiCatalog.json()
+          const mcpEntry = manifest.entries.find(({ identifier }) => identifier === 'urn:air:gamertoollab.com:mcp:catalog')
+          assert.ok(mcpEntry?.displayName?.trim())
+          assert.equal(mcpEntry.type, 'application/mcp-server-card+json')
+          assert.ok(Array.isArray(mcpEntry.representativeQueries))
+          assert.ok(mcpEntry.representativeQueries.length >= 2 && mcpEntry.representativeQueries.length <= 5)
+          assert.ok(mcpEntry.representativeQueries.every(query => typeof query === 'string' && query.trim()))
+          const serverCard = await request(new URL(mcpEntry.url).pathname)
+          assert.equal(serverCard.status, 200)
+          assert.equal(serverCard.headers.get('content-type'), mcpEntry.type)
+
           const home = await (await request('/')).text()
           assert.ok(home.includes('Navigation principale'))
           assert.ok(!home.includes('Aucun outil publié pour le moment.'))
