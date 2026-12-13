@@ -39,6 +39,9 @@
     },
     "@esbuild-kit/core-utils": {
       "esbuild": "0.25.12"
+    },
+    "payload": {
+      "undici": "7.30.4"
     }
   }
 }
