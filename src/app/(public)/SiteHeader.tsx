@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { HeaderLogo } from './HeaderLogo'
 import { usePathname } from 'next/navigation'
 import { useLanguage } from '../../tools/LanguageProvider'
 import { alternateHref, catalogHref, homeHref } from '../../tools/routes'
@@ -55,7 +56,7 @@ export function SiteHeader({ variant = 'round' }: { variant?: 'round' | 'classic
       </div>
       {variant === 'classic' ? <ClassicNavigation /> : <div className="header-medallion">
         <Link className="medallion-brand" href={homeHref(language)} aria-label={t("GamerToolLab - accueil")}>
-          <img className="medallion-logo" src="/branding/gamertoollab-color-logo.webp" alt="" width={2048} height={682} fetchPriority="high" />
+          <HeaderLogo variant="round" />
         </Link>
         <nav className="nav-arc" aria-label={t("Navigation principale")}>
           {toolSections.slice(0, 4).map(({ id, title }) => (
