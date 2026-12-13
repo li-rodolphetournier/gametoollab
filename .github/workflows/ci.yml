@@ -51,6 +51,7 @@ jobs:
           curl --retry 20 --retry-connrefused --retry-delay 1 --max-time 10 --fail --silent --show-error http://127.0.0.1:3000/ > /dev/null
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict'
+          import { contactEmail } from './src/tools/site-identity.ts'
 
           const origin = 'http://127.0.0.1:3000'
 
@@ -302,7 +303,10 @@ jobs:
             assert.equal(response.status, 200, path)
             const html = await response.text()
             assert.ok(html.includes(title), path)
-            assert.ok(html.includes('noindex'), path + ' stays out of search until details are confirmed')
+            const noindex = /<meta name="robots" content="[^"]*noindex/.test(html)
+            const isContact = path === '/contact' || path === '/en/contact'
+            assert.equal(noindex, !isContact, path + ' robots metadata')
+            if (isContact) assert.ok(html.includes('mailto:' + contactEmail), path + ' shows the public email')
           }
 
           const publisher = await request('/api/globals/publisher-details', {
@@ -314,7 +318,8 @@ jobs:
           })
           assert.equal(publisher.status, 200, await publisher.text())
           const contact = await (await request('/contact')).text()
-          assert.ok(contact.includes('mailto:contact@example.test'))
+          assert.ok(contact.includes('mailto:' + contactEmail))
+          assert.ok(!contact.includes('mailto:contact@example.test'))
           assert.ok(contact.includes('1 rue Exemple'))
           assert.ok((await (await request('/sitemap.xml')).text()).includes('<loc>https://gamertoollab.com/contact</loc>'))
 
@@ -356,8 +361,21 @@ jobs:
           const germanHtml = await germanDownload.text()
           assert.ok(germanHtml.includes('Downloadzeit-Rechner'))
           assert.ok(germanHtml.includes('Geschätzte Zeit'))
+          const germanHomeUrl = '<loc>https://gamertoollab.com/de</loc>'
+          const unlocalizedSitemap = await (await request('/sitemap.xml')).text()
+          assert.ok(!unlocalizedSitemap.includes(germanHomeUrl), 'German home is excluded before its SEO fields are translated')
+          const homeSeo = seoPages.find((page) => page.key === 'home')
+          const localizedHome = await request('/api/seo-pages/' + homeSeo.id + '?locale=fr', {
+            method: 'PATCH',
+            cookie: adminCookie,
+            body: { additionalTranslations: [{
+              language: germanId, heading: 'Gaming-Werkzeuge', seoTitle: 'Gaming-Werkzeuge | GamerToolLab',
+              metaDescription: 'Kostenlose Werkzeuge für Spieler.',
+            }] },
+          })
+          assert.equal(localizedHome.status, 200, await localizedHome.text())
           const allLanguagesSitemap = await (await request('/sitemap.xml')).text()
-          assert.ok(allLanguagesSitemap.includes('<loc>https://gamertoollab.com/de</loc>'))
+          assert.ok(allLanguagesSitemap.includes(germanHomeUrl))
           assert.ok(allLanguagesSitemap.includes('/de/tools/download-time-calculator'))
           assert.ok(!allLanguagesSitemap.includes('/de/tools/gaming-name-generator'))
           assert.equal((await request('/de/tools/gaming-name-generator')).status, 200)
