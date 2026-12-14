@@ -13,7 +13,7 @@ export async function PublicShell({ language, children, headerVariant = 'round' 
       <head>
         <script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || []; function gtag(){window.dataLayer.push(arguments);} gtag('consent', 'default', {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}); gtag('js', new Date());` }} />
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TGF4Z6KK" />
-        <script dangerouslySetInnerHTML={{ __html: `try { document.documentElement.dataset.theme = localStorage.getItem('gametoollab-theme') === 'light' ? 'light' : 'dark' } catch { document.documentElement.dataset.theme = 'dark' }` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try { document.documentElement.dataset.theme = localStorage.getItem('gametoollab-theme') === 'dark' ? 'dark' : 'light' } catch { document.documentElement.dataset.theme = 'light' }` }} />
       </head>
       <body>
         <LanguageProvider language={language} options={options}>
