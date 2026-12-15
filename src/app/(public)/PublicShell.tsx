@@ -12,6 +12,11 @@ export async function PublicShell({ language, children, headerVariant = 'round' 
   return (
     <html lang={language.code} dir={language.direction} suppressHydrationWarning>
       <head>
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="GamerToolLab" />
+        <meta name="theme-color" content="#005986" />
         <script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || []; function gtag(){window.dataLayer.push(arguments);} gtag('consent', 'default', {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}); gtag('js', new Date());` }} />
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TGF4Z6KK" />
         <script dangerouslySetInnerHTML={{ __html: `try { document.documentElement.dataset.theme = localStorage.getItem('gametoollab-theme') === 'dark' ? 'dark' : 'light' } catch { document.documentElement.dataset.theme = 'light' }` }} />
@@ -26,3 +31,4 @@ export async function PublicShell({ language, children, headerVariant = 'round' 
     </html>
   )
 }
+

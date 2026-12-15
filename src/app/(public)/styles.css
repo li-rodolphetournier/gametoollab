@@ -79,6 +79,9 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .header-inner { @apply flex items-center justify-between; min-height: 96px; gap: .75rem; }
 .header-actions { @apply relative z-[2] flex items-center; gap: .5rem; }
+.install-app { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: .35rem .65rem; border: 0; border-radius: 999px; background: transparent; color: var(--accent); font-weight: 750; cursor: pointer; }
+.install-app:hover { background: var(--hover-bg); }
+@media (max-width: 430px) { .install-app span { display: none; } }
 .theme-toggle { @apply inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--chrome-border); border-radius: 999px; background: var(--menu-bg); color: var(--accent); cursor: pointer; font-size: 1.25rem; }
 .theme-toggle:hover { background: var(--hover-bg); transform: rotate(12deg) scale(1.08); }
 .theme-toggle svg { grid-area: 1 / 1; pointer-events: none; }
