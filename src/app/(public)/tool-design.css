@@ -1,0 +1,48 @@
+@reference 'tailwindcss';
+
+.tool-stage__masthead {
+  position: relative;
+  padding-block: .25rem 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.tool-stage__masthead::after {
+  content: '';
+  position: absolute;
+  inset: auto auto -1px 0;
+  width: 7rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), #9b75ff 68%, #ef6db0);
+}
+.tool-stage__copy .back-link { margin-bottom: .85rem; text-decoration: none; font-weight: 650; }
+.tool-stage__copy .back-link:hover { text-decoration: underline; }
+.tool-stage__eyebrow { @apply flex items-center; gap: .6rem; margin-bottom: .35rem; }
+.tool-stage__eyebrow .category { color: #6949b5; }
+:root[data-theme='dark'] .tool-stage__eyebrow .category { color: #bda7ff; }
+.tool-stage__mini {
+  position: relative;
+  width: 2.4rem;
+  height: 1.55rem;
+  flex: none;
+  border: 1px solid #8062dc;
+  border-radius: 40% 40% 35% 35% / 46% 46% 50% 50%;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 88%, #9b75ff), color-mix(in srgb, var(--surface) 85%, #55b8e4));
+}
+.tool-stage__mini i:first-child,
+.tool-stage__mini i:last-child { position: absolute; top: 50%; transform: translateY(-50%); }
+.tool-stage__mini i:first-child { left: 22%; width: .55rem; height: .55rem; }
+.tool-stage__mini i:first-child::before,
+.tool-stage__mini i:first-child::after { content: ''; position: absolute; border-radius: 1px; background: #8062dc; }
+.tool-stage__mini i:first-child::before { left: 38%; width: 24%; height: 100%; }
+.tool-stage__mini i:first-child::after { top: 38%; width: 100%; height: 24%; }
+.tool-stage__mini i:last-child { right: 24%; width: .28rem; height: .28rem; border-radius: 50%; background: #ef6db0; box-shadow: -.38rem .25rem 0 #55b8e4; animation: tool-led 2s ease-in-out 2; }
+.tool-stage__copy h1 { max-width: 22ch; text-wrap: balance; }
+.tool-stage__copy .tool-intro { max-width: 66ch; line-height: 1.7; }
+.tool-stage__workspace { padding-top: clamp(1.25rem, 3vw, 2rem); }
+.tool-stage__workspace > .panel { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.tool-stage__workspace .tool-card { padding: 1rem .25rem; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+.tool-stage__workspace .tool-card:hover { border-bottom-color: var(--accent); }
+
+@keyframes tool-led { 50% { opacity: .48; } }
+@media (prefers-reduced-motion: reduce) {
+  .tool-stage__mini i:last-child { animation: none; }
+}

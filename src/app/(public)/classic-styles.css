@@ -1,0 +1,15 @@
+@reference 'tailwindcss';
+
+.site-header.site-header--classic { min-height: 0; }
+.header-classic { @apply grid; justify-items: center; gap: .55rem; padding-block: .4rem 1rem; }
+.header-classic > a { @apply block; width: min(540px, 100%); }
+.header-classic img { @apply block; width: 100%; height: auto; }
+.header-classic nav { @apply flex; @apply flex-wrap; @apply justify-center; gap: .45rem .8rem; }
+.header-classic nav a { color: var(--text); padding: .5rem .65rem; border-radius: .6rem; font-weight: 700; text-decoration: none; }
+.header-classic nav a:hover, .header-classic nav a:focus-visible { background: var(--hover-bg); color: var(--accent); }
+@media (max-width: 660px) {
+  .header-classic { padding-block: .3rem .8rem; }
+  .header-classic > a { width: min(380px, 100%); }
+  .header-classic nav { gap: .15rem .3rem; }
+  .header-classic nav a { padding: .4rem .5rem; font-size: .9rem; }
+}

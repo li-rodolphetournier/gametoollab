@@ -1,0 +1,13 @@
+@reference 'tailwindcss';
+
+.information-page { max-width: 780px; }
+.information-page h1 { margin-bottom: 1rem; }
+.information-notice { border-inline-start: 3px solid var(--accent); color: var(--muted); padding: .5rem .85rem; margin-bottom: 1rem; }
+.information-panel section + section { border-top: 1px solid var(--line); margin-top: 1.3rem; padding-top: 1rem; }
+.information-panel h2 { font-size: 1.25rem; }
+.information-details { @apply grid; gap: .7rem; }
+.information-details dt { font-weight: 750; }
+.information-details dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; color: var(--muted); }
+.information-multiline { white-space: pre-line; }
+.information-links { @apply flex flex-wrap; gap: .5rem 1.2rem; }
+.information-links { margin-top: 1rem; color: var(--muted); }
