@@ -1,0 +1,11 @@
+@reference 'tailwindcss';
+
+.category, .back-link { color: var(--accent); }
+.category { @apply block; font-size: .79rem; font-weight: 750; letter-spacing: .075em; text-transform: uppercase; }
+.tool-page { padding-block: 2rem 4rem; }
+.tool-page h1 { font-size: clamp(2.15rem, 5vw, 3.65rem); line-height: 1.05; letter-spacing: -.055em; margin-block: .4rem; }
+.back-link { @apply inline-flex items-center gap-1; margin-bottom: 1.5rem; }
+.tool-intro, .panel p { color: var(--muted); }
+.tool-intro { margin-block: .7rem 1.45rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: .9rem; padding: clamp(.85rem, 3vw, 1.75rem); }
+.panel p:not(:empty) { margin-top: .85rem; }
