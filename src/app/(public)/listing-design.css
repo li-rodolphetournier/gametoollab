@@ -1,0 +1,10 @@
+@reference 'tailwindcss';
+
+.listing-page.home-design { padding-bottom: 3rem; }
+.home-design .listing-breadcrumb { padding-top: .35rem; color: var(--muted); font-size: .84rem; }
+.home-design .listing-breadcrumb a { text-decoration: none; }
+.home-design .listing-breadcrumb a:hover { color: var(--visual-violet); text-decoration: underline; }
+.listing-hero { padding: .8rem 0 1rem; border-bottom: 1px solid var(--line); }
+.listing-hero h1 { margin-block: .2rem .5rem; font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -.05em; }
+.listing-hero .tool-intro { max-width: 60ch; color: var(--muted); }
+.listing-page.home-design .catalog-section { margin-block: 1.2rem; }
