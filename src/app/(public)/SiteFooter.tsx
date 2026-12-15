@@ -4,7 +4,6 @@ import { catalogHref, homeHref } from '../../tools/routes'
 import { translate } from '../../tools/translate'
 import type { SiteLanguage } from '../../tools/site-languages'
 import { toolSections } from '../../tools/navigation'
-import { contactEmail } from '../../tools/site-identity'
 
 export function SiteFooter({ language }: { language: SiteLanguage }) {
   const t = (message: string) => translate(language.code, message, undefined, language.translations)
@@ -14,7 +13,6 @@ export function SiteFooter({ language }: { language: SiteLanguage }) {
         <div className="footer-identity">
           <Link className="brand" href={homeHref(language.code)}>Gamer<span>Tool</span>Lab</Link>
           <p>{t("La boîte à outils des joueurs.")}</p>
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
         </div>
         <nav aria-label={t("Rubriques outils")}>
           <h2>{t("Les outils")}</h2>
@@ -39,3 +37,4 @@ export function SiteFooter({ language }: { language: SiteLanguage }) {
     </footer>
   )
 }
+

@@ -79,9 +79,9 @@ export function SiteHeader({ variant = 'round' }: { variant?: 'round' | 'classic
           </div>
           <nav aria-label={t("Toutes les rubriques")}>
             <ul>
-              <li><Link href={catalogHref(language)} onClick={() => drawer.current?.close()}>{t("Tous les outils")}</Link></li>
+              <li><Link href={catalogHref(language)} aria-current={pathname === catalogHref(language) ? 'page' : undefined} onClick={() => drawer.current?.close()}>{t("Tous les outils")}</Link></li>
               {toolSections.map(({ id, title }) => (
-                <li key={id}><Link href={catalogHref(language, id)} onClick={() => drawer.current?.close()}><CatalogIcon name={id} size={19} />{t(title)}</Link></li>
+                <li key={id} className={`category-${id}`}><Link href={catalogHref(language, id)} aria-current={pathname === catalogHref(language, id) ? 'page' : undefined} onClick={() => drawer.current?.close()}><CatalogIcon name={id} size={19} />{t(title)}</Link></li>
               ))}
             </ul>
           </nav>
@@ -90,3 +90,4 @@ export function SiteHeader({ variant = 'round' }: { variant?: 'round' | 'classic
     </header>
   )
 }
+
