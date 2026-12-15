@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { CatalogIcon } from './CatalogIcon'
 import { HeaderLogo } from './HeaderLogo'
 import { useLanguage } from '../../tools/LanguageProvider'
 import { toolSections } from '../../tools/navigation'
@@ -16,7 +17,7 @@ export function ClassicNavigation() {
       <nav aria-label={t('Navigation principale')}>
         <Link href={catalogHref(language)}>{t('Tous les outils')}</Link>
         {toolSections.map(({ id, title }) => (
-          <Link key={id} href={catalogHref(language, id)}>{t(title)}</Link>
+          <Link key={id} className={`category-${id}`} href={catalogHref(language, id)}><CatalogIcon name={id} size={17} />{t(title)}</Link>
         ))}
       </nav>
     </div>

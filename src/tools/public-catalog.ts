@@ -20,6 +20,26 @@ export async function publishedTools(language: SiteLanguage) {
     },
   })
 
+  // A fresh local database has no seeded tools. Show the built-in catalog
+  // during development so the home, listings, and tool routes remain usable.
+  if (docs.length === 0 && process.env.NODE_ENV === 'development') {
+    return toolCatalog.map((tool) => ({
+      ...tool,
+      title: language.code === 'fr' ? tool.title : tool.englishTitle,
+      description: language.code === 'fr' ? tool.description : tool.englishDescription,
+      updatedAt: new Date().toISOString(),
+      includeInSitemap: false,
+      robotsIndex: false,
+      translatedLanguageIds: [] as number[],
+      seoTitle: undefined,
+      metaDescription: undefined,
+      socialTitle: undefined,
+      socialDescription: undefined,
+      socialImagePath: undefined,
+      canonicalPath: undefined,
+    }))
+  }
+
   return toolCatalog.flatMap((tool) => {
     const doc = docs.find((entry) => entry.slug === tool.slug)
     if (!doc) return []
