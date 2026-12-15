@@ -6,10 +6,14 @@ import { toolSections } from '../../tools/navigation'
 import { publishedTools } from '../../tools/public-catalog'
 import { getSeoPage } from '../../tools/seo-page-data'
 import { seoMetadata } from '../../tools/seo-metadata'
-import { catalogHref, homeHref, listingAlternates, toolHref } from '../../tools/routes'
+import { catalogHref, homeHref, listingAlternates } from '../../tools/routes'
 import { type SeoPageKey } from '../../tools/seo-page-defaults'
 import type { SiteLanguage } from '../../tools/site-languages'
 import { translate } from '../../tools/translate'
+import { CatalogCard } from './CatalogCard'
+import { CatalogIcon } from './CatalogIcon'
+import './home-design.css'
+import './listing-design.css'
 
 function sectionFor(id: string) {
   return toolSections.find((section) => section.id === id)
@@ -52,29 +56,28 @@ export async function ListingPage({ language, sectionId }: { language: SiteLangu
   const t = (message: string) => translate(language.code, message, undefined, language.translations)
 
   return (
-    <main className="shell listing-page">
+    <main className="shell listing-page home-design">
       <nav className="listing-breadcrumb" aria-label={t('Navigation principale')}>
         <Link href={homeHref(language.code)}>{t('Accueil')}</Link>
         <span aria-hidden="true"> / </span>
         {section ? <Link href={catalogHref(language.code)}>{t('Tous les outils')}</Link> : <span>{t('Tous les outils')}</span>}
       </nav>
-      <h1>{seo.heading}</h1>
-      <p className="tool-intro">{seo.intro || seo.metaDescription}</p>
+      <header className="listing-hero">
+        <h1>{seo.heading}</h1>
+        <p className="tool-intro">{seo.intro || seo.metaDescription}</p>
+      </header>
       {(section ? [section] : toolSections).map(({ id, title }) => {
         const categoryTools = entries.filter((tool) => tool.category === title)
         if (categoryTools.length === 0) return null
         return (
-          <section className="catalog-section" key={id} aria-labelledby={`${id}-title`}>
+          <section className={`catalog-section category-${id}`} key={id} aria-labelledby={`${id}-title`}>
             <h2 id={`${id}-title`}>
+              <span className="section-mark" aria-hidden="true"><CatalogIcon name={id} /></span>
               {section ? t(title) : <Link href={catalogHref(language.code, id)}>{t(title)}</Link>}
             </h2>
             <div className="tool-grid">
               {categoryTools.map((tool) => (
-                <Link className="tool-card" key={tool.slug} href={toolHref(tool, language.code)}>
-                  <h3>{tool.title}</h3>
-                  <p>{tool.description}</p>
-                  <span className="feature-link">{t('Ouvrir')} <span aria-hidden="true">→</span></span>
-                </Link>
+                <CatalogCard key={tool.slug} tool={tool} language={language.code} openLabel={t('Ouvrir')} />
               ))}
             </div>
           </section>
