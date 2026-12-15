@@ -5,6 +5,7 @@ import type { SiteLanguage } from '../../tools/site-languages'
 import { SiteHeader } from './SiteHeader'
 import { SiteFooter } from './SiteFooter'
 import './styles.css'
+import './catalog-design.css'
 
 export async function PublicShell({ language, children, headerVariant = 'round' }: { language: SiteLanguage; children: ReactNode; headerVariant?: 'round' | 'classic' }) {
   const options = (await availableLanguages()).map(({ code, name, direction }) => ({ code, name, direction }))
