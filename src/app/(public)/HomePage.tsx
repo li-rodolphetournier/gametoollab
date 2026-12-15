@@ -9,7 +9,10 @@ import { getSeoPage } from '../../tools/seo-page-data'
 import { contactEmail, siteDescription } from '../../tools/site-identity'
 import type { SiteLanguage } from '../../tools/site-languages'
 import { translate } from '../../tools/translate'
+import { CatalogCard } from './CatalogCard'
+import { CatalogIcon } from './CatalogIcon'
 import { WebMcpCatalog } from './WebMcpCatalog'
+import './home-design.css'
 
 export async function homeMetadata(language: SiteLanguage) {
   const [seo, languages] = await Promise.all([getSeoPage('home', language), availableLanguages()])
@@ -54,32 +57,51 @@ export async function HomePage({ language }: { language: SiteLanguage }) {
         })) },
     ],
   }
+  const discovery = toolSections.flatMap((section) => {
+    const tool = tools.find((entry) => entry.category === section.title)
+    return tool ? [{ section, tool }] : []
+  })
 
   return (
-    <main className="shell">
+    <main className="shell home-design">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
       <WebMcpCatalog tools={tools.map((tool) => ({
         title: tool.title, description: tool.description,
         url: new URL(toolHref(tool, language.code), siteUrl).href,
       }))} />
-      <h1>{seo.heading}</h1>
+      <header className="home-hero">
+        <h1>{seo.heading}</h1>
+      </header>
+      {discovery.length > 0 && <section className="discovery" aria-labelledby="discovery-title">
+        <div className="discovery-heading">
+          <h2 className="discovery-title" id="discovery-title">{t('À découvrir')}</h2>
+          <a href="#outils">{t('Tous les outils')} <span aria-hidden="true">↘</span></a>
+        </div>
+        <div className="discovery-grid">
+          {discovery.map(({ section, tool }) => <div className={`discovery-group discovery-group--${section.id} category-${section.id}`} key={section.id}>
+            <Link className="discovery-category" href={catalogHref(language.code, section.id)}>
+              <span className="discovery-group-icon" aria-hidden="true"><CatalogIcon name={section.id} size={18} /></span>{t(section.title)}
+            </Link>
+            <Link className="discovery-tool" href={toolHref(tool, language.code)}>
+              <span className="discovery-tool-icon" aria-hidden="true"><CatalogIcon name={tool.slug} kind="tool" size={18} /></span>
+              <span><strong>{tool.title}</strong><small>{tool.description}</small></span><span className="discovery-arrow" aria-hidden="true">↗</span>
+            </Link>
+          </div>)}
+        </div>
+      </section>}
       <section id="outils" className="catalog">
-        {/* <h2>{t("Les outils")}</h2> */}
+        <div className="home-catalog-heading"><h2>{t('Catalogue')}</h2></div>
         {tools.length === 0 && <p>{t("Aucun outil publié pour le moment.")}</p>}
         {toolSections.map(({ id, title }) => {
           const entries = tools.filter((tool) => tool.category === title)
           if (entries.length === 0) return null
 
           return (
-            <section id={id} key={id} className="catalog-section" aria-labelledby={`${id}-title`}>
-              <h3 id={`${id}-title`}><Link href={catalogHref(language.code, id)}>{t(title)}</Link></h3>
+            <section id={id} key={id} className={`catalog-section category-${id}`} aria-labelledby={`${id}-title`}>
+              <h3 id={`${id}-title`}><span className="section-mark" aria-hidden="true"><CatalogIcon name={id} /></span><Link href={catalogHref(language.code, id)}>{t(title)}</Link></h3>
               <div className="tool-grid">
                 {entries.map((tool) => (
-                  <Link className="tool-card" key={tool.slug} href={toolHref(tool, language.code)}>
-                    <h4>{tool.title}</h4>
-                    <p>{tool.description}</p>
-                    <span className="feature-link">{t("Ouvrir")} <span aria-hidden>↗</span></span>
-                  </Link>
+                  <CatalogCard key={tool.slug} tool={tool} language={language.code} openLabel={t('Ouvrir')} />
                 ))}
               </div>
             </section>
