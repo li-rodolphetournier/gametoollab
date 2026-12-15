@@ -7,7 +7,9 @@ import { useLanguage } from '../../tools/LanguageProvider'
 import { alternateHref, catalogHref, homeHref } from '../../tools/routes'
 import { useRef, useState } from 'react'
 import { toolSections } from '../../tools/navigation'
+import { CatalogIcon } from './CatalogIcon'
 import { ClassicNavigation } from './ClassicNavigation'
+import { Moon, Sun } from 'lucide-react'
 
 export function SiteHeader({ variant = 'round' }: { variant?: 'round' | 'classic' }) {
   const { language, options, t } = useLanguage()
@@ -33,8 +35,8 @@ export function SiteHeader({ variant = 'round' }: { variant?: 'round' | 'classic
                 try { localStorage.setItem('gametoollab-theme', next) } catch { /* Storage may be disabled. */ }
               }}
             >
-              <span className="theme-sun" aria-hidden="true">☀</span>
-              <span className="theme-moon" aria-hidden="true">☾</span>
+              <Sun className="theme-sun" size={20} aria-hidden="true" />
+              <Moon className="theme-moon" size={20} aria-hidden="true" />
             </button>
             <details className="language-switch">
             <summary className="language-toggle" aria-label={t('Langue')}>
@@ -59,8 +61,8 @@ export function SiteHeader({ variant = 'round' }: { variant?: 'round' | 'classic
           <HeaderLogo variant="round" />
         </Link>
         <nav className="nav-arc" aria-label={t("Navigation principale")}>
-          {toolSections.slice(0, 4).map(({ id, title }) => (
-            <Link key={id} href={catalogHref(language, id)}>{t(title)}</Link>
+          {toolSections.map(({ id, title }) => (
+            <Link key={id} className={`category-${id}`} href={catalogHref(language, id)}><CatalogIcon name={id} size={16} />{t(title)}</Link>
           ))}
         </nav>
       </div>}
@@ -79,7 +81,7 @@ export function SiteHeader({ variant = 'round' }: { variant?: 'round' | 'classic
             <ul>
               <li><Link href={catalogHref(language)} onClick={() => drawer.current?.close()}>{t("Tous les outils")}</Link></li>
               {toolSections.map(({ id, title }) => (
-                <li key={id}><Link href={catalogHref(language, id)} onClick={() => drawer.current?.close()}>{t(title)}</Link></li>
+                <li key={id}><Link href={catalogHref(language, id)} onClick={() => drawer.current?.close()}><CatalogIcon name={id} size={19} />{t(title)}</Link></li>
               ))}
             </ul>
           </nav>
