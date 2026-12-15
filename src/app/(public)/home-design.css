@@ -29,7 +29,7 @@
   letter-spacing: -.055em;
   text-align: left;
   white-space: nowrap;
-  overflow-x: auto;
+  overflow: hidden;
 }
 .discovery-tool small { display: block; margin-top: .3rem; color: var(--muted); font-size: .85rem; font-weight: 400; line-height: 1.45; }
 .home-hero-link {
@@ -130,3 +130,4 @@
   .home-hero-link span, .home-design .feature-link span, .section-mark, .home-design .tool-card { transition: none; }
   .discovery-group-icon, .discovery-tool-icon { transition: none; }
 }
+
