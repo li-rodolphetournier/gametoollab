@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { toolSections } from '../../tools/navigation'
+import { CatalogIcon } from './CatalogIcon'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import { DownloadCalculator } from '../../tools/DownloadCalculator'
@@ -23,6 +25,9 @@ import { availableLanguages } from '../../tools/available-languages'
 import { seoMetadata } from '../../tools/seo-metadata'
 import { toolHref } from '../../tools/routes'
 import type { SiteLanguage } from '../../tools/site-languages'
+import './detail-styles.css'
+import './tool-styles.css'
+import './tool-design.css'
 
 const components = {
   'generateur-pseudo-gaming': NameGenerator,
@@ -71,15 +76,22 @@ export async function ToolPage({ slug, language }: { slug: string; language: Sit
   const t = (message: string) => translate(language.code, message, undefined, language.translations)
 
   return (
-    <main className="shell tool-page">
-      <Link className="back-link" href={catalogHref(language.code)}>← {t("Tous les outils")}</Link>
-      <span className="category">{t(tool.category)}</span>
-      <h1>{tool.title}</h1>
-      <p className="tool-intro">{tool.description}</p>
-      {language.id !== undefined && !tool.translatedLanguageIds.includes(language.id) && (
-        <p className="tool-intro" lang="en">This tool’s description is currently available in English.</p>
-      )}
-      <Tool />
+    <main className={`shell tool-page tool-stage category-${toolSections.find((section) => section.title === tool.category)?.id ?? "decouverte"}`}>
+      <header className="tool-stage__masthead">
+        <div className="tool-stage__copy">
+          <Link className="back-link" href={catalogHref(language.code)}>← {t("Tous les outils")}</Link>
+          <div className="tool-stage__eyebrow">
+            <span className="catalog-icon tool-category-icon" aria-hidden="true"><CatalogIcon name={tool.slug} kind="tool" /></span>
+            <span className="category">{t(tool.category)}</span>
+          </div>
+          <h1>{tool.title}</h1>
+          <p className="tool-intro">{tool.description}</p>
+          {language.id !== undefined && !tool.translatedLanguageIds.includes(language.id) && (
+            <p className="tool-intro" lang="en">This tool’s description is currently available in English.</p>
+          )}
+        </div>
+      </header>
+      <div className="tool-stage__workspace"><Tool /></div>
     </main>
   )
 }
