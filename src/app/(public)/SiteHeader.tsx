@@ -10,6 +10,7 @@ import { toolSections } from '../../tools/navigation'
 import { CatalogIcon } from './CatalogIcon'
 import { ClassicNavigation } from './ClassicNavigation'
 import { Moon, Sun } from 'lucide-react'
+import { InstallApp } from './InstallApp'
 
 export function SiteHeader({ variant = 'round' }: { variant?: 'round' | 'classic' }) {
   const { language, options, t } = useLanguage()
@@ -28,6 +29,7 @@ export function SiteHeader({ variant = 'round' }: { variant?: 'round' | 'classic
             <span className="menu-lines" aria-hidden="true"><i /><i /><i /></span>
           </button>
           <div className="header-actions">
+            <InstallApp />
             <button type="button" className="theme-toggle" aria-label={t("Changer le thème")} title={t("Changer le thème")}
               onClick={() => {
                 const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'
