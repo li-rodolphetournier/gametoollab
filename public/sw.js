@@ -1,4 +1,4 @@
-const CACHE = 'gamertoollab-offline-v1'
+const CACHE = 'gamertoollab-offline-v2'
 const OFFLINE = '/offline.html'
 
 self.addEventListener('install', event => {
