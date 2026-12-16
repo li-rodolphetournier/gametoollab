@@ -1,8 +1,8 @@
-const CACHE = 'gamertoollab-offline-v2'
+const CACHE = 'gamertoollab-offline-v3'
 const OFFLINE = '/offline.html'
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll([OFFLINE, '/pwa/icon-192.png'])))
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll([OFFLINE, '/pwa/icon-192-v2.png'])))
   self.skipWaiting()
 })
 
