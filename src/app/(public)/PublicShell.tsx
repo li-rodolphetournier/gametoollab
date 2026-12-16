@@ -12,8 +12,8 @@ export async function PublicShell({ language, children, headerVariant = 'round' 
   return (
     <html lang={language.code} dir={language.direction} suppressHydrationWarning>
       <head>
-        <link rel="manifest" href="/manifest.webmanifest" />
-        <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png" />
+        <link rel="manifest" href="/manifest.webmanifest?v=2" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/pwa/apple-touch-icon-v2.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content="GamerToolLab" />
         <meta name="theme-color" content="#005986" />
