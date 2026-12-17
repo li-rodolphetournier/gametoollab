@@ -3,6 +3,7 @@ import { informationHref, informationPages, type InformationPage } from '../../t
 import { catalogHref, homeHref } from '../../tools/routes'
 import { translate } from '../../tools/translate'
 import type { SiteLanguage } from '../../tools/site-languages'
+import { guideCollectionPath } from '../../tools/practical-guides'
 import { toolSections } from '../../tools/navigation'
 
 export function SiteFooter({ language }: { language: SiteLanguage }) {
@@ -24,6 +25,7 @@ export function SiteFooter({ language }: { language: SiteLanguage }) {
           <h2>{t("À découvrir")}</h2>
           <ul>
             <li><Link href={catalogHref(language.code)}>{t("Tout le catalogue")}</Link></li>
+            {language.code === 'fr' && <li><Link href={guideCollectionPath}>Guides pratiques</Link></li>}
           </ul>
         </nav>
         <nav className="footer-legal" aria-label={t('Informations du site')}>

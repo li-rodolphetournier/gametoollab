@@ -2,6 +2,14 @@ import { withPayload } from '@payloadcms/next/withPayload'
 
 export default withPayload({
   poweredByHeader: false,
+  async redirects() {
+    return [{
+      source: '/:path*',
+      has: [{ type: 'host', value: 'www\\.gamertoollab\\.com' }],
+      destination: 'https://gamertoollab.com/:path*',
+      permanent: true,
+    }]
+  },
   async headers() {
     return [{
       source: '/branding/gamertoollab-header-v1-:width(360|720|1080).webp',

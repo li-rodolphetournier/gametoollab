@@ -8,6 +8,7 @@ import { catalogHref, homeHref, siteUrl, toolHref } from '../tools/routes'
 import { publishedTools } from '../tools/public-catalog'
 import { french } from '../tools/site-languages'
 import { toolSections } from '../tools/navigation'
+import { guideCollectionPath, guideHref, practicalGuides } from '../tools/practical-guides'
 import { getSeoPage } from '../tools/seo-page-data'
 
 export const dynamic = 'force-dynamic'
@@ -75,6 +76,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  return groups.flatMap(({ languages, lastModified }) => Object.values(languages)
+  const entries = groups.flatMap(({ languages, lastModified }) => Object.values(languages)
     .map((url) => ({ url, lastModified, alternates: { languages } })))
+  const guides = settings.includeToolPages !== false ? [
+    { url: new URL(guideCollectionPath, siteUrl).href },
+    ...practicalGuides.map(({ slug, checkedAt }) => ({
+      url: new URL(guideHref(slug), siteUrl).href, lastModified: new Date(checkedAt),
+    })),
+  ] : []
+  return [...entries, ...guides]
 }
