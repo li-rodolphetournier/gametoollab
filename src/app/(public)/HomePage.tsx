@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { toolSections } from '../../tools/navigation'
+import { guideCollectionPath, guideHref, practicalGuides } from '../../tools/practical-guides'
 import { publishedTools } from '../../tools/public-catalog'
 
 import { availableLanguages } from '../../tools/available-languages'
@@ -89,6 +90,29 @@ export async function HomePage({ language }: { language: SiteLanguage }) {
           </div>)}
         </div>
       </section>}
+      {language.code === 'fr' && (
+        <section className="home-guide-box" aria-labelledby="home-guides-title">
+          <div className="home-guide-box__heading">
+            <div>
+              <h2 id="home-guides-title">Guides pratiques</h2>
+              <p>Un problème concret, un guide et un outil pour le résoudre.</p>
+            </div>
+            <Link href={guideCollectionPath}>Tous les guides <span aria-hidden="true">→</span></Link>
+          </div>
+          <ul className="home-guide-box__list">
+            {practicalGuides.map((guide) => (
+              <li key={guide.slug}>
+                <Link href={guideHref(guide.slug)}>
+                  <span className="home-guide-box__icon" aria-hidden="true">
+                    <CatalogIcon name={guide.toolSlug} kind="tool" size={18} />
+                  </span>
+                  <span>{guide.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section id="outils" className="catalog">
         <div className="home-catalog-heading"><h2>{t('Catalogue')}</h2></div>
         {tools.length === 0 && <p>{t("Aucun outil publié pour le moment.")}</p>}
