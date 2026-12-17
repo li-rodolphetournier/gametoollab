@@ -84,5 +84,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: new URL(guideHref(slug), siteUrl).href, lastModified: new Date(checkedAt),
     })),
   ] : []
-  return [...entries, ...guides]
+  const translated = await payload.find({
+    collection: 'guide-translations', overrideAccess: true, pagination: false, depth: 0,
+    where: { and: [{ status: { equals: 'published' } }, { robotsIndex: { equals: true } }, { includeInSitemap: { equals: true } }] },
+  })
+  const translatedGuides = translated.docs.map((guide) => ({
+    url: new URL(`/en/guides/${guide.translatedSlug}`, siteUrl).href,
+    lastModified: new Date(guide.updatedAt),
+    alternates: { languages: {
+      fr: new URL(guideHref(guide.sourceSlug), siteUrl).href,
+      en: new URL(`/en/guides/${guide.translatedSlug}`, siteUrl).href,
+    } },
+  }))
+  return [...entries, ...guides, ...translatedGuides]
 }
