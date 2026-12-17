@@ -3,9 +3,12 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { findGuide, frenchToolHref, guideCollectionPath, guideHref, practicalGuides } from '../../../../tools/practical-guides'
 import { GuideToolLink } from '../GuideToolLink'
+import { englishGuideFor } from '../../../../tools/guide-translation-data'
 import '../guides.css'
 
 type Props = { params: Promise<{ slug: string }> }
+
+export const dynamic = 'force-dynamic'
 
 export function generateStaticParams() {
   return practicalGuides.map(({ slug }) => ({ slug }))
@@ -14,10 +17,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = findGuide((await params).slug)
   if (!guide) return {}
+  const english = await englishGuideFor(guide.slug)
+  const enPath = english && english.robotsIndex !== false ? `/en/guides/${english.translatedSlug}` : undefined
   return {
     title: guide.title,
     description: guide.description,
-    alternates: { canonical: guideHref(guide.slug) },
+    alternates: { canonical: guideHref(guide.slug), ...(enPath ? { languages: { fr: guideHref(guide.slug), en: enPath, 'x-default': guideHref(guide.slug) } } : {}) },
     openGraph: { type: 'article', title: guide.title, description: guide.description,
       url: guideHref(guide.slug) },
   }
@@ -26,11 +31,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PracticalGuidePage({ params }: Props) {
   const guide = findGuide((await params).slug)
   if (!guide) notFound()
+  const english = await englishGuideFor(guide.slug)
   const date = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(guide.checkedAt))
   return (
     <main className="shell tool-page gt-guides">
       <article className="gt-guide">
-        <nav aria-label="Fil d’Ariane"><Link href={guideCollectionPath}>← Guides pratiques</Link></nav>
+        <nav aria-label="Fil d’Ariane"><Link href={guideCollectionPath}>← Guides pratiques</Link>{english && <>{' · '}<Link href={`/en/guides/${english.translatedSlug}`}>English</Link></>}</nav>
         <header>
           <h1>{guide.title}</h1>
           <p>Rédaction GamerToolLab · Vérifié le <time dateTime={guide.checkedAt}>{date}</time></p>
