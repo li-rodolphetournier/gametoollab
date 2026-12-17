@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { getPayload } from 'payload'
+import config from '@payload-config'
 import { toolSections } from '../../tools/navigation'
 import { guideCollectionPath, guideHref, practicalGuides } from '../../tools/practical-guides'
 import { publishedTools } from '../../tools/public-catalog'
@@ -29,7 +31,11 @@ export async function homeMetadata(language: SiteLanguage) {
 }
 
 export async function HomePage({ language }: { language: SiteLanguage }) {
-  const [tools, seo] = await Promise.all([publishedTools(language), getSeoPage('home', language)])
+  const [tools, seo, homeSettings] = await Promise.all([
+    publishedTools(language),
+    getSeoPage('home', language),
+    getPayload({ config }).then((payload) => payload.findGlobal({ slug: 'home-settings', overrideAccess: true })),
+  ])
   const t = (message: string) => translate(language.code, message, undefined, language.translations)
   const homeUrl = new URL(homeHref(language.code), siteUrl).href
   const organizationId = new URL('/#organization', siteUrl).href
@@ -90,7 +96,7 @@ export async function HomePage({ language }: { language: SiteLanguage }) {
           </div>)}
         </div>
       </section>}
-      {language.code === 'fr' && (
+      {language.code === 'fr' && homeSettings.showPracticalGuides !== false && (
         <section className="home-guide-box" aria-labelledby="home-guides-title">
           <div className="home-guide-box__heading">
             <div>
