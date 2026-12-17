@@ -7,6 +7,7 @@ import { Tools } from './collections/Tools'
 import { SeoPages } from './collections/SeoPages'
 import { PublisherDetails } from './globals/PublisherDetails'
 import { SitemapSettings } from './globals/SitemapSettings'
+import { HomeSettings } from './globals/HomeSettings'
 
 const secret = process.env.PAYLOAD_SECRET
 const connectionString = process.env.DATABASE_URI
@@ -31,7 +32,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Tools, SiteLanguages, SeoPages],
-  globals: [SitemapSettings, PublisherDetails],
+  globals: [SitemapSettings, PublisherDetails, HomeSettings],
   localization: {
     locales: ['fr', 'en'],
     defaultLocale: 'fr',
