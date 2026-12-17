@@ -26,7 +26,7 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
     CREATE UNIQUE INDEX "guide_translations_translated_slug_idx" ON "guide_translations" USING btree ("translated_slug");
     CREATE INDEX "guide_translations_updated_at_idx" ON "guide_translations" USING btree ("updated_at");
     CREATE INDEX "guide_translations_created_at_idx" ON "guide_translations" USING btree ("created_at");
-    ALTER TABLE "payload_locked_documents_rels" ADD COLUMN "guide_translations_id" integer;
+    ALTER TABLE "payload_locked_documents_rels" ADD COLUMN IF NOT EXISTS "guide_translations_id" integer;
     ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_guide_translations_fk" FOREIGN KEY ("guide_translations_id") REFERENCES "public"."guide_translations"("id") ON DELETE cascade ON UPDATE no action;
     CREATE INDEX "payload_locked_documents_rels_guide_translations_id_idx" ON "payload_locked_documents_rels" USING btree ("guide_translations_id");
   `)
