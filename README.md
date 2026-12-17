@@ -53,3 +53,36 @@ Payload. Sur une base déjà créée, exécuter la commande idempotente suivante
 ```powershell
 docker compose exec -e NODE_ENV=development app npm run payload -- run ./src/scripts/seed-tools.ts
 ```
+
+## SEO des guides pratiques
+
+Les trois guides français sont définis dans `src/tools/practical-guides.ts`
+et reliés à leurs outils. L’index `/guides` et les articles sont dans le
+sitemap si « Inclure les outils et catégories publiés » est actif. Les URLs
+des outils et les pages anglaises ne changent pas.
+
+Après mise en ligne :
+
+1. Vérifier la redirection 308 du domaine `www.gamertoollab.com` vers
+   `gamertoollab.com` sur l’accueil, un outil et une URL avec paramètres.
+   Si le proxy renvoie lui-même une erreur ou remplace l’hôte avant Next.js,
+   configurer la même redirection côté hébergement, avec chemin et paramètres.
+2. Vérifier les réponses 200, les canoniques et les quatre nouvelles entrées
+   dans `/sitemap.xml`. Contrôler dans Google Search Console les guides et,
+   en priorité, les outils de stockage, de test manette et de création de tier list.
+3. Vérifier la propriété canonique et le sitemap dans Bing Webmaster Tools.
+   IndexNow est facultatif : ne notifier que les nouvelles URL publiques ou celles
+   réellement modifiées, après validation de la clé. Une notification ne garantit
+   pas l’indexation.
+4. Si GA4 collecte correctement après consentement, configurer dans GTM le
+   déclencheur d’événement personnalisé `guide_tool_click` et la balise GA4
+   correspondante. Exiger explicitement `analytics_storage` dans les paramètres
+   de consentement de la balise, et valider avec GTM Preview et GA4 DebugView.
+   Seuls `guide_slug` et `tool_slug` sont transmis au dataLayer, jamais les
+   valeurs saisies dans les outils. Ne pas publier cette balise avant validation
+   du consentement et du flux GA4 du site.
+5. Comparer les impressions et clics par URL dans Search Console après 28 jours,
+   puis les clics guide → outil dans GA4 séparément. Ne pas confondre clics et
+   utilisations de l’outil.
+
+Tests des liens et de la redirection : `node --test tests/practical-guides.test.mjs`.

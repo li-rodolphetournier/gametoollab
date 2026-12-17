@@ -16,6 +16,8 @@ import { GamepadTester } from '../../tools/GamepadTester'
 import { CharacterNameGenerator, ClanNameGenerator, NameGenerator } from '../../tools/NameGenerator'
 import { FantasyTextGenerator, LoremIpsumGenerator, TextCaseConverter } from '../../tools/TextTools'
 import { TierList } from '../../tools/TierList'
+import { guideForTool, guideHref } from '../../tools/practical-guides'
+import { frenchToolSearchCopy } from '../../tools/tool-search-copy'
 import { toolCatalog } from '../../tools/catalog'
 import { publishedTools } from '../../tools/public-catalog'
 
@@ -25,6 +27,7 @@ import { availableLanguages } from '../../tools/available-languages'
 import { seoMetadata } from '../../tools/seo-metadata'
 import { toolHref } from '../../tools/routes'
 import type { SiteLanguage } from '../../tools/site-languages'
+import './guides/guides.css'
 import './detail-styles.css'
 import './tool-styles.css'
 import './tool-design.css'
@@ -61,8 +64,10 @@ export async function toolMetadata(slug: string, language: SiteLanguage): Promis
     .filter((entry) => entry.id === undefined || tool.translatedLanguageIds.includes(entry.id))
     .map((entry) => entry.code)
 
+  const copy = language.code === 'fr' ? frenchToolSearchCopy[tool.slug] : undefined
   return seoMetadata({
-    title: tool.seoTitle || tool.title, description: tool.metaDescription || tool.description,
+    title: copy?.title ?? (tool.seoTitle || tool.title),
+    description: copy?.description ?? (tool.metaDescription || tool.description),
     path: toolHref(tool, language.code), alternates: pageAlternates(language.code, available, tool.slug),
     canonicalPath: tool.canonicalPath, socialTitle: tool.socialTitle, socialDescription: tool.socialDescription,
     socialImagePath: tool.socialImagePath, index: tool.robotsIndex && available.includes(language.code),
@@ -73,6 +78,8 @@ export async function ToolPage({ slug, language }: { slug: string; language: Sit
   const tool = await getTool(slug, language)
   if (!tool) notFound()
   const Tool = components[tool.slug]
+  const copy = language.code === 'fr' ? frenchToolSearchCopy[tool.slug] : undefined
+  const guide = copy ? guideForTool(tool.slug) : undefined
   const t = (message: string) => translate(language.code, message, undefined, language.translations)
 
   return (
@@ -84,14 +91,19 @@ export async function ToolPage({ slug, language }: { slug: string; language: Sit
             <span className="catalog-icon tool-category-icon" aria-hidden="true"><CatalogIcon name={tool.slug} kind="tool" /></span>
             <span className="category">{t(tool.category)}</span>
           </div>
-          <h1>{tool.title}</h1>
-          <p className="tool-intro">{tool.description}</p>
+          <h1>{copy?.heading ?? tool.title}</h1>
+          <p className="tool-intro">{copy?.description ?? tool.description}</p>
           {language.id !== undefined && !tool.translatedLanguageIds.includes(language.id) && (
             <p className="tool-intro" lang="en">This tool’s description is currently available in English.</p>
           )}
         </div>
       </header>
       <div className="tool-stage__workspace"><Tool /></div>
+      {copy && <section className="panel gt-tool-explainer">
+        <h2>Comment lire le résultat</h2>
+        <p>{copy.example}</p>
+        {guide && <p>Voir le guide : <Link href={guideHref(guide.slug)}>{guide.title}</Link></p>}
+      </section>}
     </main>
   )
 }
