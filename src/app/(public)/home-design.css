@@ -147,8 +147,54 @@
 .home-guide-box a { color: var(--text); text-decoration: underline; text-underline-offset: .18em; }
 .home-guide-box a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: .2rem; }
 .home-guide-box__heading > a { font-size: .88rem; font-weight: 700; }
-.home-guide-box__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .5rem 1.1rem; padding: 0; margin: .8rem 0 0; list-style: none; }
-.home-guide-box__list li { min-width: 0; border-top: 1px solid var(--line); }
-.home-guide-box__list a { display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding-block: .35rem; font-size: .9rem; font-weight: 650; }
+.home-guide-box__list {
+  display: flex;
+  gap: .65rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: .2rem;
+  scrollbar-width: thin;
+  padding: .2rem .2rem .7rem;
+  margin: .8rem 0 0;
+  list-style: none;
+}
+.home-guide-box__list:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: .2rem; }
+.home-guide-box__list li {
+  flex: 0 0 43%;
+  min-width: 0;
+  display: flex;
+  scroll-snap-align: start;
+}
+.home-guide-box__list a {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  width: 100%;
+  min-height: 3.9rem;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: color-mix(in srgb, var(--visual-violet) 7%, var(--surface));
+  font-size: .9rem;
+  font-weight: 650;
+}
+.home-guide-box__list a:hover { border-color: var(--visual-violet); }
+.home-guide-carousel__controls { display: flex; justify-content: flex-end; gap: .5rem; margin-block-start: .25rem; }
+.home-guide-carousel__controls button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.home-guide-carousel__controls button[aria-disabled="true"] { opacity: .48; cursor: default; }
+.home-guide-carousel__controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 40rem) {
+  .home-guide-box__list li { flex-basis: 84%; }
+}
 .home-guide-box__list a > span:last-child { overflow-wrap: anywhere; }
 .home-guide-box__icon { display: grid; place-items: center; flex: 0 0 1.6rem; color: color-mix(in srgb, var(--visual-violet) 45%, var(--text)); }

@@ -13,6 +13,7 @@ import { translate } from '../../tools/translate'
 import { CatalogCard } from './CatalogCard'
 import { CatalogIcon } from './CatalogIcon'
 import { WebMcpCatalog } from './WebMcpCatalog'
+import { HomeGuideCarousel } from './HomeGuideCarousel'
 import './home-design.css'
 
 export async function homeMetadata(language: SiteLanguage) {
@@ -99,7 +100,7 @@ export async function HomePage({ language }: { language: SiteLanguage }) {
             </div>
             <Link href={guideCollectionPath}>Tous les guides <span aria-hidden="true">→</span></Link>
           </div>
-          <ul className="home-guide-box__list">
+          <HomeGuideCarousel>
             {practicalGuides.map((guide) => (
               <li key={guide.slug}>
                 <Link href={guideHref(guide.slug)}>
@@ -110,7 +111,7 @@ export async function HomePage({ language }: { language: SiteLanguage }) {
                 </Link>
               </li>
             ))}
-          </ul>
+          </HomeGuideCarousel>
         </section>
       )}
       <section id="outils" className="catalog">
