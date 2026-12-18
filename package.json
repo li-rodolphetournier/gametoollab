@@ -10,7 +10,6 @@
     "dev": "npm run generate && next dev",
     "generate": "payload generate:types && payload generate:importmap",
     "migrate": "payload migrate",
-    "prebuild": "NODE_ENV=production npm run migrate",
     "build": "npm run generate && next build --webpack",
     "start": "next start",
     "typecheck": "npm run generate && tsc --noEmit",
