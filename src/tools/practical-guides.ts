@@ -122,6 +122,41 @@ export const practicalGuides = [
       { label: 'Steam : ralentissements liés au processeur et au disque', href: 'https://help.steampowered.com/en/faqs/view/3548-a9f4-02a3-940f' },
     ],
   },
+  {
+    slug: 'comment-departager-jeux-tier-list',
+    toolSlug: 'createur-tier-list',
+    title: 'Comment départager deux jeux dans une Tier List ?',
+    description: 'Une méthode simple pour comparer deux jeux à égalité et construire une Tier List cohérente, sans confondre préférences personnelles et qualité technique.',
+    answer: 'Choisis tes critères avant de classer les jeux, note chacun de 0 à 5 et compare les scores pondérés. Si les scores restent proches, garde les deux jeux dans le même tier ou départage-les selon ton critère prioritaire.',
+    action: 'Créer ma Tier List de jeux',
+    checkedAt: '2026-12-18',
+    sections: [
+      {
+        title: 'Définis ce que ton classement mesure',
+        paragraphs: ['Une Tier List personnelle ne répond pas à la même question qu’un classement technique. Précise si tu compares le plaisir de jeu, la qualité de réalisation ou la valeur de rejouabilité. Compare des jeux selon des critères identiques et indique les versions testées.'],
+        steps: ['Choisis trois ou quatre critères adaptés aux jeux.', 'Fixe les poids avant de noter.', 'Attribue une note de 0 à 5 à chaque critère.'],
+      },
+      {
+        title: 'Exemple de comparaison pondérée',
+        paragraphs: ['Dans cet exemple fictif, le gameplay compte pour 40 %, la rejouabilité pour 30 %, la technique pour 20 % et la présentation pour 10 %. Multiplie chaque note par son poids, puis additionne les résultats.'],
+        table: {
+          caption: 'Exemple de notes sur 5 pour deux jeux fictifs',
+          headers: ['Critère et poids', 'Jeu A / Jeu B'],
+          rows: [['Gameplay (40 %)', '5 / 4'], ['Rejouabilité (30 %)', '3 / 5'], ['Technique (20 %)', '4 / 4'], ['Présentation (10 %)', '4 / 4'], ['Score pondéré', '4,1 / 4,3']],
+        },
+      },
+      {
+        title: 'Que faire si les deux jeux restent proches ?',
+        paragraphs: ['Un écart de 0,2 point ne prouve pas qu’un jeu est objectivement meilleur. Si le gameplay est ta priorité, tu peux préférer le jeu A malgré le score global du jeu B. Tu peux aussi garder les deux dans le même tier et expliquer ton choix.'],
+      },
+      {
+        title: 'Construis ton classement',
+        paragraphs: ['Utilise le créateur de Tier List pour organiser les jeux par niveau, puis relis ton classement en vérifiant que tu appliques les mêmes critères à chaque jeu.'],
+        steps: ['Ajoute les jeux à comparer.', 'Place les jeux dans les niveaux S à D selon tes critères.', 'Vérifie les égalités avant de partager ton classement.'],
+      },
+    ],
+    sources: [],
+  },
 ] satisfies Guide[]
 
 export const guideHref = (slug: string) => `${guideCollectionPath}/${slug}`
