@@ -72,6 +72,10 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
     CREATE INDEX "payload_locked_documents_rels_seo_pages_id_idx" ON "payload_locked_documents_rels" USING btree ("seo_pages_id");
   `)
 
+  // Payload queries all registered collections while seeding SEO pages.
+  // Ensure the newer guide translation relation is visible during this earlier migration.
+  await db.execute(sql`ALTER TABLE "payload_locked_documents_rels" ADD COLUMN IF NOT EXISTS "guide_translations_id" integer;`)
+
   for (const page of seoPageDefaults) {
     const created = await payload.create({
       collection: 'seo-pages', locale: 'fr', req, overrideAccess: true,

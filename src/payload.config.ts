@@ -5,8 +5,10 @@ import { Users } from './collections/Users'
 import { SiteLanguages } from './collections/SiteLanguages'
 import { Tools } from './collections/Tools'
 import { SeoPages } from './collections/SeoPages'
+import { GuideTranslations } from './collections/GuideTranslations'
 import { PublisherDetails } from './globals/PublisherDetails'
 import { SitemapSettings } from './globals/SitemapSettings'
+import { HomeSettings } from './globals/HomeSettings'
 
 const secret = process.env.PAYLOAD_SECRET
 const connectionString = process.env.DATABASE_URI
@@ -30,8 +32,8 @@ export default buildConfig({
       views: { seo: { Component: '/admin/SeoAdminView#SeoAdminView', path: '/seo' } },
     },
   },
-  collections: [Users, Tools, SiteLanguages, SeoPages],
-  globals: [SitemapSettings, PublisherDetails],
+  collections: [Users, Tools, SiteLanguages, SeoPages, GuideTranslations],
+  globals: [SitemapSettings, PublisherDetails, HomeSettings],
   localization: {
     locales: ['fr', 'en'],
     defaultLocale: 'fr',
