@@ -160,3 +160,46 @@
 @media (max-width: 640px) {
   .home-guide-box__list { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Practical guides: theme-aware accents, without a surrounding card. */
+.home-design .home-guide-box__list li {
+  --guide-accent: #006597;
+  border: 0;
+}
+.home-design .home-guide-box__list li:nth-child(4n + 2) { --guide-accent: #b42338; }
+.home-design .home-guide-box__list li:nth-child(4n + 3) { --guide-accent: #18764b; }
+.home-design .home-guide-box__list li:nth-child(4n + 4) { --guide-accent: #7147c9; }
+:root[data-theme='dark'] .home-design .home-guide-box__list li { --guide-accent: #70d5ff; }
+:root[data-theme='dark'] .home-design .home-guide-box__list li:nth-child(4n + 2) { --guide-accent: #ff8296; }
+:root[data-theme='dark'] .home-design .home-guide-box__list li:nth-child(4n + 3) { --guide-accent: #75dfa7; }
+:root[data-theme='dark'] .home-design .home-guide-box__list li:nth-child(4n + 4) { --guide-accent: #b59aff; }
+.home-design .home-guide-box__list a {
+  color: var(--guide-accent);
+  text-decoration: none;
+  padding: .6rem .35rem;
+  min-height: 3rem;
+  border-radius: .5rem;
+  line-height: 1.4;
+  transition: background-color .2s ease;
+}
+.home-design .home-guide-box__icon {
+  flex: 0 0 2rem;
+  height: 2rem;
+  border-radius: .5rem;
+  color: var(--guide-accent);
+  background: color-mix(in srgb, var(--guide-accent) 12%, transparent);
+  transition: transform .2s ease;
+}
+.home-design .home-guide-box__heading > a { color: var(--visual-blue); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  .home-design .home-guide-box__list a:hover {
+    background: color-mix(in srgb, var(--guide-accent) 7%, transparent);
+  }
+  .home-design .home-guide-box__list a:hover .home-guide-box__icon { transform: translateY(-2px); }
+  .home-design .home-guide-box__heading > a:hover { text-decoration: underline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-design .home-guide-box__list a,
+  .home-design .home-guide-box__icon { transition: none; }
+  .home-design .home-guide-box__list a:hover .home-guide-box__icon { transform: none; }
+}
