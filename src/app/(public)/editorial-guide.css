@@ -1,0 +1,33 @@
+.editorial-guide {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 76ch;
+  margin-block: 2rem;
+  color: inherit;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.editorial-guide h2,
+.editorial-guide h3 {
+  line-height: 1.25;
+  margin: 0 0 .65rem;
+}
+.editorial-guide h3 {
+  margin-top: 1.25rem;
+}
+.editorial-guide p,
+.editorial-guide dl,
+.editorial-guide ol {
+  margin: 0 0 .9rem;
+}
+.editorial-guide ol {
+  padding-inline-start: 1.45rem;
+  list-style: decimal;
+}
+.editorial-guide li + li,
+.editorial-guide dl > div + div {
+  margin-top: .6rem;
+}
+.editorial-guide dt { font-weight: 700; }
+.editorial-guide dd { margin-inline-start: 0; }
+.editorial-guide a { text-decoration: underline; text-underline-offset: .17em; }
