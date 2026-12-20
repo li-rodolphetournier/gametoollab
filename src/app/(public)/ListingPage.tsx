@@ -12,6 +12,7 @@ import type { SiteLanguage } from '../../tools/site-languages'
 import { translate } from '../../tools/translate'
 import { CatalogCard } from './CatalogCard'
 import { CatalogIcon } from './CatalogIcon'
+import { CategoryEditorialGuide } from './EditorialGuide'
 import './home-design.css'
 import './listing-design.css'
 
@@ -83,6 +84,7 @@ export async function ListingPage({ language, sectionId }: { language: SiteLangu
           </section>
         )
       })}
+      {section && <CategoryEditorialGuide section={section.id} language={language.code} slugs={entries.map((tool) => tool.slug)} />}
     </main>
   )
 }
