@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { toolSections } from '../../tools/navigation'
 import { CatalogIcon } from './CatalogIcon'
+import { ToolEditorialGuide } from './EditorialGuide'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import { DownloadCalculator } from '../../tools/DownloadCalculator'
@@ -99,6 +100,7 @@ export async function ToolPage({ slug, language }: { slug: string; language: Sit
         </div>
       </header>
       <div className="tool-stage__workspace"><Tool /></div>
+      <ToolEditorialGuide slug={tool.slug} language={language.code} />
       {copy && <section className="panel gt-tool-explainer">
         <h2>Comment lire le résultat</h2>
         <p>{copy.example}</p>
