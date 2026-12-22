@@ -157,6 +157,83 @@ export const practicalGuides = [
     ],
     sources: [],
   },
+  {
+    "slug": "convertir-sensibilite-cs2-valorant",
+    "toolSlug": "convertisseur-sensibilite-souris",
+    "title": "Sensibilité CS2 → Valorant : comment garder les mêmes cm/360 ?",
+    "description": "Convertis ta sensibilité CS2 pour Valorant avec un exemple à 800 DPI, puis vérifie la distance à la souris sans zoom dans le stand de tir.",
+    "answer": "À 800 DPI, une sensibilité de 1,50 dans CS2 correspond à environ 0,471 dans Valorant, soit 34,6 cm de déplacement pour faire un tour complet sans zoom. Si tu gardes les mêmes DPI, multiplie ta sensibilité CS2 par 0,3143. Si tu changes de DPI en même temps, utilise les deux valeurs dans le convertisseur.",
+    "action": "Convertir ma sensibilité CS2 → Valorant",
+    "checkedAt": "2026-12-22",
+    "sections": [
+      {
+        "title": "Convertis ta sensibilité en trois étapes",
+        "paragraphs": [
+          "Repars de la sensibilité de base que tu utilises vraiment dans CS2, pas du multiplicateur du zoom. Si ta souris change de profil entre les jeux, relève les DPI actifs dans chacun."
+        ],
+        "steps": [
+          "Dans « Réglage actuel », sélectionne Counter-Strike 2 et indique tes DPI.",
+          "Dans « Réglage cible », sélectionne VALORANT et indique les DPI que tu utiliseras. Saisis ensuite ta sensibilité CS2 dans « Sensibilité actuelle ».",
+          "Reporte la « Sensibilité équivalente » dans le réglage de visée de base de Valorant et note les cm affichés pour un tour complet."
+        ]
+      },
+      {
+        "title": "Exemples calculés à 800 DPI",
+        "paragraphs": [
+          "Les cm/360 mesurent la distance physique sur le tapis pour faire un tour complet. Le convertisseur utilise les coefficients horizontaux de ses préréglages : 0,022 pour CS2 et 0,07 pour Valorant. Il compare une rotation sans zoom, avec le coefficient CS2 par défaut. Les chiffres ci-dessous sont calculés, pas mesurés en jeu."
+        ],
+        "table": {
+          "caption": "Sensibilité équivalente sans zoom, à 800 DPI dans les deux jeux",
+          "headers": [
+            "Sensibilité CS2",
+            "Sensibilité Valorant et distance"
+          ],
+          "rows": [
+            [
+              "1,00",
+              "0,314 · 52,0 cm/360"
+            ],
+            [
+              "1,25",
+              "0,393 · 41,6 cm/360"
+            ],
+            [
+              "1,50",
+              "0,471 · 34,6 cm/360"
+            ],
+            [
+              "2,00",
+              "0,629 · 26,0 cm/360"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Tu changes aussi de DPI ?",
+        "paragraphs": [
+          "Le raccourci × 0,3143 suppose que les DPI restent identiques. Sinon, multiplie aussi par DPI de départ ÷ DPI d’arrivée. Avec 1,50 à 800 DPI sur CS2 et 1 600 DPI dans Valorant, le résultat passe de 0,471 à environ 0,236 pour garder les mêmes 34,6 cm par tour, avant arrondi.",
+          "Ne recopie pas ton eDPI d’un jeu vers l’autre. DPI × sensibilité aide à comparer deux réglages dans le même jeu, mais n’intègre pas la différence de coefficient entre CS2 et Valorant."
+        ]
+      },
+      {
+        "title": "Vérifie le résultat avec un demi-tour",
+        "paragraphs": [
+          "Dans une partie d’entraînement sur CS2 puis au stand de tir de Valorant, choisis deux repères opposés. Place la souris au bord d’une règle, vise un repère puis fais un demi-tour sans zoom. Pour l’exemple à 34,6 cm/360, tu devrais déplacer la souris d’environ 17,3 cm dans chacun des deux jeux. Répète plusieurs fois sans soulever la souris.",
+          "Si les distances diffèrent nettement, vérifie d’abord les DPI actifs, le réglage de base et un éventuel coefficient horizontal personnalisé sur CS2. Si elles coïncident mais que le jeu paraît plus rapide, c’est possible : le champ de vision et la façon dont les cibles bougent à l’écran changent la perception. Tu peux conserver le réglage de base et ajuster le zoom séparément."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Aimlabs : étude de la sensibilité et vérification en cm/360",
+        "href": "https://support.aimlabs.com/hc/en-us/articles/38493112353815-PC-Sensitivity-Guide"
+      },
+      {
+        "label": "Wiki VALORANT : le stand de tir",
+        "href": "https://wiki.playvalorant.com/en-us/Range"
+      }
+    ]
+  },
 ] satisfies Guide[]
 
 export const guideHref = (slug: string) => `${guideCollectionPath}/${slug}`
