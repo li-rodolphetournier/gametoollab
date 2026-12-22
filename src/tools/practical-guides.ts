@@ -15,6 +15,9 @@ type Guide = {
   action: string
   sections: { title: string; paragraphs: string[]; table?: FactTable; steps?: string[] }[]
   sources: { label: string; href: string }[]
+
+  illustration?: { src: string; alt: string; caption: string; width: number; height: number }
+  relatedLinks?: { href: string; label: string; detail: string }[]
   checkedAt: string
 }
 
@@ -165,6 +168,17 @@ export const practicalGuides = [
     "answer": "À 800 DPI, une sensibilité de 1,50 dans CS2 correspond à environ 0,471 dans Valorant, soit 34,6 cm de déplacement pour faire un tour complet sans zoom. Si tu gardes les mêmes DPI, multiplie ta sensibilité CS2 par 0,3143. Si tu changes de DPI en même temps, utilise les deux valeurs dans le convertisseur.",
     "action": "Convertir ma sensibilité CS2 → Valorant",
     "checkedAt": "2026-12-22",
+    "illustration": {
+      "src": "/guides/convertisseur-cs2-valorant-800-dpi.webp",
+      "alt": "Convertisseur GamerToolLab : Counter-Strike 2 à 1,50 et 800 DPI vers Valorant à 800 DPI, résultat 0,47142857 et 34,64 cm par tour.",
+      "caption": "Exemple vérifié dans le convertisseur GamerToolLab : 1,50 dans CS2 donne 0,47142857 dans Valorant, à 800 DPI dans les deux jeux.",
+      "width": 1120,
+      "height": 564
+    },
+    "relatedLinks": [
+      { "href": "/outils/test-de-reflexes", "label": "Mesurer mes réflexes", "detail": "Le temps de réaction ne mesure pas la sensibilité de la souris. Compare tes essais dans les mêmes conditions." },
+      { "href": "/outils/categories/performance", "label": "Voir les outils de performance", "detail": "Retrouve les outils pour mesurer un temps de réaction ou comparer un réglage de souris." }
+    ],
     "sections": [
       {
         "title": "Convertis ta sensibilité en trois étapes",
@@ -237,6 +251,6 @@ export const practicalGuides = [
 ] satisfies Guide[]
 
 export const guideHref = (slug: string) => `${guideCollectionPath}/${slug}`
-export const findGuide = (slug: string) => practicalGuides.find((guide) => guide.slug === slug)
+export const findGuide = (slug: string): Guide | undefined => practicalGuides.find((guide) => guide.slug === slug)
 export const guideForTool = (toolSlug: string) => practicalGuides.find((guide) => guide.toolSlug === toolSlug)
 export const frenchToolHref = (slug: string) => `/outils/${slug}`

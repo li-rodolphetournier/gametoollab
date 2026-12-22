@@ -80,7 +80,7 @@ export async function ToolPage({ slug, language }: { slug: string; language: Sit
   if (!tool) notFound()
   const Tool = components[tool.slug]
   const copy = language.code === 'fr' ? frenchToolSearchCopy[tool.slug] : undefined
-  const guide = copy ? guideForTool(tool.slug) : undefined
+  const guide = language.code === 'fr' ? guideForTool(tool.slug) : undefined
   const t = (message: string) => translate(language.code, message, undefined, language.translations)
 
   return (
@@ -101,9 +101,9 @@ export async function ToolPage({ slug, language }: { slug: string; language: Sit
       </header>
       <div className="tool-stage__workspace"><Tool /></div>
       <ToolEditorialGuide slug={tool.slug} language={language.code} />
-      {copy && <section className="panel gt-tool-explainer">
-        <h2>Comment lire le résultat</h2>
-        <p>{copy.example}</p>
+      {(copy || guide) && <section className="panel gt-tool-explainer">
+        <h2>{copy ? 'Comment lire le résultat' : 'Du calcul au réglage en jeu'}</h2>
+        {copy && <p>{copy.example}</p>}
         {guide && <p>Voir le guide : <Link href={guideHref(guide.slug)}>{guide.title}</Link></p>}
       </section>}
     </main>
